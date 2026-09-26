@@ -21,9 +21,9 @@ This port keeps the core Tetris loop intact — seven tetrominoes, line clears, 
 
 ## Status
 
-🟠 **In Progress — functional prototype.**
+🟢 **Released** — 2026-09-26, by the owner's decision.
 
-The engine, settings screen, eight board presets, Marathon/Survival modes, next-piece preview, and touch controls are implemented and passing smoke tests. Port-specific screenshots and a live deploy URL are still pending.
+The engine, settings screen, eight board presets, Marathon/Survival modes, next-piece preview, and touch controls are implemented and passing smoke tests. Screenshots are in [`media/`](./media/); a live deploy URL is still pending.
 
 ## How to Run
 
@@ -75,7 +75,7 @@ bsdgames/tetris/ports/fancy-web/
 ├── docs/
 │   ├── diff-log.md     # Original → this port
 │   └── decisions/      # Port-specific ADRs
-├── media/              # Port screenshots (pending capture)
+├── media/              # Port screenshots
 └── package.json        # Serve / test scripts
 ```
 
@@ -108,4 +108,6 @@ Agun — port implementation for BSDGames Reborn.
 
 ## Media
 
-Screenshots will be added to [`media/`](./media/) once the visual polish is finalized.
+| | | |
+|---|---|---|
+| ![The settings screen: board preset, width and height, starting-stack height and hole density, mode and starting level](./media/01-settings.png) *Settings: pick the well and the starting stack.* | ![Marathon on the normal 10×20 well with a random starting stack and the next-piece preview](./media/02-marathon.png) *Marathon, normal well, random stack.* | ![The Hourglass preset: blocked cells narrow the middle of the well to a neck four cells wide](./media/03-hourglass.png) *The Hourglass preset.* |

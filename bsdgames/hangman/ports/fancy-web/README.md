@@ -11,6 +11,11 @@
 [![style](https://img.shields.io/badge/style-fancy--web-ff00ff)](../../../../docs/decisions/006-multi-port-architecture.md)
 [![license](https://img.shields.io/badge/license-MIT-blue)](../../../../LICENSE)
 
+| | |
+|---|---|
+| ![Level 1, the Pirate's Hold: Captain Blackrot in a ship's hold lit by torches, water on the floor, nine blank letters and an on-screen keyboard](./media/01-pirates-hold.png) *Level 1, the Pirate's Hold.* | ![The same hold two misses later: the water has risen, five letters found](./media/02-guessing.png) *Two wrong guesses: the tide creeps up.* |
+| ![Level 3, the Pharaoh's Tomb: figures before hieroglyph walls, a mummy approaching, sand pouring](./media/03-pharaohs-tomb.png) *Level 3, the Pharaoh's Tomb: pouring sand.* | ![Level 5, the Void Vessel: a spaceship bridge above a blue planet, an oxygen gauge at 50 %](./media/04-void-vessel.png) *Level 5, the Void Vessel: airlock decompression.* |
+
 ## Play
 
 Open [`index.html`](./index.html) in any modern browser.

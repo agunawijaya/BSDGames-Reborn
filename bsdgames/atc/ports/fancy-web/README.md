@@ -6,9 +6,13 @@
 > that expects you to think like a controller — not click like a
 > mobile-game player.
 
-[![status](https://img.shields.io/badge/status-in--progress-orange)](../../../../docs/progress.md)
+[![status](https://img.shields.io/badge/status-released-brightgreen)](../../../../docs/progress.md)
 [![style](https://img.shields.io/badge/style-fancy--web-ff00ff)](../../../../docs/decisions/006-multi-port-architecture.md)
 [![license](https://img.shields.io/badge/license-MIT-blue)](../../../../LICENSE)
+
+| | |
+|---|---|
+| ![Title screen: ATC, Control Room · 1986, the Easy / Default / Killer sector picker and a Begin Shift button](./media/01-title.png) *The title screen: pick a sector, begin the shift.* | ![The radar during a shift: sweep line, range rings, exits and airports, two planes with data blocks; the traffic list and event log on the right, the command line below](./media/02-radar.png) *On shift: the phosphor radar, the traffic strips, the typed command line.* |
 
 ## Play
 

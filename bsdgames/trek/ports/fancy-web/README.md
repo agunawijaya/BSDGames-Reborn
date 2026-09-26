@@ -5,9 +5,15 @@
 > USS Enterprise, hunt Klingons across an 8×8 galaxy, refuel at starbases,
 > and beat the stardate clock before the Federation falls.
 
-[![status](https://img.shields.io/badge/status-in--progress-orange)](../../../../docs/progress.md)
+[![status](https://img.shields.io/badge/status-released-brightgreen)](../../../../docs/progress.md)
 [![style](https://img.shields.io/badge/style-fancy--web-ff00ff)](../../../../docs/decisions/006-multi-port-architecture.md)
 [![license](https://img.shields.io/badge/license-MIT-blue)](../../../../LICENSE)
+
+![The tactical view: the Enterprise over a spiral galaxy, ship status and systems panels, sector contacts, the bridge log and the command line](./media/02-tactical.png)
+
+| | |
+|---|---|
+| ![Title screen: TREK, Command Deep Space, Novice / Standard / Expert and a Begin Mission button](./media/01-title.png) *The title screen: pick a difficulty.* | ![The galaxy chart: the 8×8 quadrant grid, the Enterprise's quadrant highlighted, two Klingon contacts beside it](./media/03-galaxy-chart.png) *The galaxy chart (`V` switches views).* |
 
 ## Play
 
