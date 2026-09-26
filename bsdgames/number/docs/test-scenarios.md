@@ -26,15 +26,25 @@ number 101
 number 1234567
 ```
 
-**Expected:** `one million two hundred thirty-four thousand five hundred sixty-seven.`
+**Expected:**
+```
+one million.
+two hundred thirty-four thousand.
+five hundred sixty-seven.
+```
 
 ## Scenario 4: Negative Number
 
 ```sh
-number -5
+number -- -5
 ```
 
-**Expected:** `minus five.`
+**Expected:**
+```
+minus
+five.
+```
+(Without `--`, `number -5` is parsed as an option and prints the usage message.)
 
 ## Scenario 5: Decimal Fraction
 
@@ -42,7 +52,13 @@ number -5
 number 3.14
 ```
 
-**Expected:** `three and fourteen hundredths.`
+**Expected:**
+```
+three.
+and
+fourteen.
+hundredths.
+```
 
 ## Scenario 6: Line Mode
 

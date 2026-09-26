@@ -6,7 +6,7 @@
 
 - `wtf.in` is a POSIX `/bin/sh` script, not C.
 - `wtf.6.in` is the man page source.
-- `acronyms` contains 252 general/chat acronyms.
+- `acronyms` contains 250 general/chat acronyms (252 lines, counting its `$NetBSD$` header and a blank line).
 - `acronyms.comp` contains computer/technical acronyms.
 - The install-time placeholders (`@wtf_acronymfile@`) are replaced by
   the BSD build system.

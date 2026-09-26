@@ -2,8 +2,8 @@
 
 > **Be obnoxious about how much mail you have.**
 
-**Category:** Fun / Info  
-**Status:** 🟠 In Progress — documentation done, awaiting language ADR  
+**Category:** Fun / Fortune / Info  
+**Status:** 📖 Docs only — port skipped by [ADR countmail-001](./docs/decisions/countmail-001-skip-port.md) (owner's decision, 2026-09-26)  
 **Original author(s):** Noah Friedman (1993); NetBSD version by Charles M. Hannum  
 **First released:** NetBSD 1.3 (1998)
 
@@ -11,7 +11,7 @@
 
 ## About This Folder
 
-This folder is the modernised port of **`countmail`** from the original
+This folder documents **`countmail`** from the original
 BSDGames package. `countmail` counts the messages in your mailbox and
 announces the total in loud, all-caps English, ending with maniacal
 laughter. It is a self-contained learning artifact — code + history +
@@ -34,9 +34,9 @@ design record + technical breakdown.
 | [`docs/lineage.md`](./docs/lineage.md) | Genre siblings and modern descendants |
 | [`docs/references.md`](./docs/references.md) | Sources & citations |
 
-## Running the Port
+## Running the Original
 
-*(Add build/run instructions once implementation exists.)*
+*No port is planned — see [ADR countmail-001](./docs/decisions/countmail-001-skip-port.md). The example below is the original program.*
 
 ```
 $ countmail

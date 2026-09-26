@@ -1,5 +1,7 @@
 # `caesar` — Diff Log
 
+> **No port is planned** — see [ADR caesar-001](./decisions/caesar-001-skip-port.md) (2026-09-26). The "port" side of this log records a plan that was not carried out.
+
 ---
 
 ## Documentation Phase (current)

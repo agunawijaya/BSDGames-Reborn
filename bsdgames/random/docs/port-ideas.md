@@ -1,5 +1,7 @@
 # Port Ideas for `random`
 
+> **No port is planned** — see [ADR random-001](./decisions/random-001-skip-port.md) (2026-09-26). These ideas are kept as the record of what a port could have been.
+
 > Modernisation brainstorm for the `random` utility.
 
 ---

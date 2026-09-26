@@ -16,11 +16,11 @@ Ken Arnold decoupled the index from the text:
 Text File (fortunes):       [Variable length strings delimited by '%']
 Binary Index (fortunes.dat): [Header] + [Offset 0][Offset 1][Offset 2]...
 ```
-Because every offset in `.dat` is a fixed-width 32-bit integer (4 bytes), seeking to quote $k$ is
+Because every offset in `.dat` is a fixed-width 64-bit integer (8 bytes), seeking to quote $k$ is
 a trivial arithmetic multiplication:
-$$\text{Offset Address} = \text{sizeof}(\text{STRFILE}) + (k \times 4)$$
+$$\text{Offset Address} = \text{sizeof}(\text{STRFILE}) + (k \times 8)$$
 The application performs exactly two seeks:
-1. `fseek(dat_fp, offset_address, SEEK_SET)` $\rightarrow$ reads 4-byte byte offset $P$.
+1. `fseek(dat_fp, offset_address, SEEK_SET)` $\rightarrow$ reads 8-byte byte offset $P$.
 2. `fseek(txt_fp, P, SEEK_SET)` $\rightarrow$ reads the raw quotation.
 
 ### Why It Matters
@@ -30,25 +30,26 @@ an expensive sequential disk scan into two instantaneous constant-time seeks.
 
 ---
 
-## 2. Endianness Portability in Binary Formats (`strfile.c:250`, `strfile.h:45`)
+## 2. Endianness Portability in Binary Formats (`strfile.c:69-82, 266-276, 498-510`, `strfile.h:45`)
 
 ### The Technique
 Early binary file formats often failed when transferred across different CPU architectures:
 - Big-Endian (Motorola 68000, SPARC): Most significant byte stored first.
 - Little-Endian (Intel x86, VAX): Least significant byte stored first.
 
-To make `.dat` files portable across all hardware running BSD, Arnold enforced **Network Byte Order**
-(Big-Endian standard):
+To make `.dat` files portable across all hardware running BSD, the upstream `strfile` enforces **Network Byte Order**
+(Big-Endian standard) — 32-bit header fields and 64-bit seek offsets:
 - **When writing (`strfile.c`):**
   ```c
-  header.str_numstr = htonl(num_strings);
-  offset = htonl(ftell(fp));
-  fwrite(&offset, sizeof(offset), 1, dat_fp);
+  Tbl.str_numstr = h2nl(Num_pts - 1);     /* h2nl(): a hand-rolled htonl() */
+  (void) fwrite((char *) &Tbl, sizeof Tbl, 1, outf);
+  fwrite_be_offt(*p, outf);               /* each offset: 8 bytes, big-endian */
   ```
 - **When reading (`fortune.c`):**
   ```c
-  fread(&offset, sizeof(offset), 1, dat_fp);
-  offset = ntohl(offset);
+  BE32TOH(fp->tbl.str_numstr);
+  read(fp->datfd, Seekpts, sizeof Seekpts);
+  BE64TOH(Seekpts[0]);
   ```
 
 ### Why It Matters
@@ -58,7 +59,7 @@ on one machine and deployed onto any architecture worldwide.
 
 ---
 
-## 3. The Involutory Symmetry of ROT13 (`fortune.c:1200`, `strfile.c:310`)
+## 3. The Involutory Symmetry of ROT13 (`fortune.c:280-294`)
 
 ### The Technique
 To prevent casual viewing of sensitive fortunes without burdening systems with key-management
@@ -67,13 +68,22 @@ cryptography, Arnold used ROT13 (Caesar rotation by 13 positions in the 26-lette
 Because $13 + 13 = 26 \equiv 0 \pmod{26}$, ROT13 is an **involution**:
 $$f(f(x)) = x$$
 ```c
-/* Upstream ROT13 transform in fortune.c */
-char rot13(char c) {
-    if (c >= 'a' && c <= 'z')
-        return 'a' + ((c - 'a' + 13) % 26);
-    if (c >= 'A' && c <= 'Z')
-        return 'A' + ((c - 'A' + 13) % 26);
-    return c;
+/* Upstream ROT13 transform, fortune.c:280-294: rotates a string in place */
+void
+rot13(line, len)
+	char *line;
+	int len;
+{
+	char	*p, ch;
+
+	if (len == 0)
+		len = strlen(line);
+
+	for (p = line; (ch = *p) != 0; ++p)
+		if (isupper((unsigned char)ch))
+			*p = 'A' + (ch - 'A' + 13) % 26;
+		else if (islower((unsigned char)ch))
+			*p = 'a' + (ch - 'a' + 13) % 26;
 }
 ```
 

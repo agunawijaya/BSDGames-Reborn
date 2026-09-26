@@ -19,7 +19,10 @@
 ### T-02 — Auto-detect
 
 **Setup:** `printf 'Khoor Zruog\n' | caesar`
-**Expected:** Output is `Hello World`.
+**Expected:** Output is `Ebiil Tloia`, as the original prints (`media/01-start.txt`).
+`Khoor Zruog` is `Hello World` rotated by 3, but ten letters are too few for
+frequency analysis, so auto-detect picks the wrong rotation. A sentence decodes
+correctly: `Wkh txlfn eurzq ira mxpsv ryhu wkh odcb grj.` → `The quick brown fox jumps over the lazy dog.`
 
 ### T-03 — Non-letter preservation
 

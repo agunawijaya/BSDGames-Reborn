@@ -19,7 +19,7 @@
 *Reading text from standard input.*
 
 ![Longer text](../media/03-long.png)
-*A 48-character line showing the full card width.*
+*`bcd THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG`: nine one-word cards, one per argument.*
 
 ## Authors & Publisher
 

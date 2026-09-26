@@ -3,7 +3,7 @@
 > **"Shall we play a game?" — the famous BSDGames Easter egg from the movie *WarGames*.**
 
 **Category:** Simulation & Strategy / Easter egg
-· **Status:** 🟠 In Progress
+· **Status:** 📖 Docs only — port skipped by [ADR wargames-001](./docs/decisions/wargames-001-skip-port.md) (owner's decision, 2026-09-26)
 · **Original author(s):** University of California, Berkeley (shell script); Joey Hess (man page)
 · **First released:** 1993 (script), 1998 (man page)
 
@@ -11,7 +11,7 @@
 
 ## About This Folder
 
-This folder is the modernised port of **`wargames`** from the original
+This folder documents **`wargames`** from the original
 BSDGames package. It is a self-contained learning artifact — code +
 history + design record + technical breakdown.
 
@@ -32,9 +32,9 @@ history + design record + technical breakdown.
 | [`docs/lineage.md`](./docs/lineage.md) | Genre siblings and modern descendants |
 | [`docs/references.md`](./docs/references.md) | Sources & citations |
 
-## Running the Port
+## Running the Original
 
-*(Add build/run instructions once implementation exists.)*
+*No port is planned — see [ADR wargames-001](./docs/decisions/wargames-001-skip-port.md). The example below is the original program.*
 
 ```
 $ wargames

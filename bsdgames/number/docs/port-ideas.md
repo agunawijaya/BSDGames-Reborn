@@ -1,5 +1,7 @@
 # Port Ideas for `number`
 
+> **No port is planned** — see [ADR number-001](./decisions/number-001-skip-port.md) (2026-09-26). These ideas are kept as the record of what a port could have been.
+
 > Modernisation brainstorm for the `number` utility.
 
 ---

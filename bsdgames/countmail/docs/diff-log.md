@@ -1,5 +1,7 @@
 # `countmail` — Original → Port Diff Log
 
+> **No port is planned** — see [ADR countmail-001](./decisions/countmail-001-skip-port.md) (2026-09-26). The "port" side of this log records a plan that was not carried out.
+
 Tracks every deliberate change from the original BSDGames `countmail`
 to the modern port.
 

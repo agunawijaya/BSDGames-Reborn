@@ -37,7 +37,7 @@ admits defeat.*
   committing a rewrite in 2003, but the utility existed earlier in the
   public-domain BSDGames collection.
 - **Publisher / distributor:** NetBSD / BSDGames package.
-- **Release year:** First appeared in NetBSD 1.5 (1998).
+- **Release year:** First appeared in NetBSD 1.5 (in NetBSD CVS since July 1999, per its `Makefile` RCS ID; in bsd-games since 2.8, 1999-09-26).
 - **Language:** POSIX shell (`/bin/sh`).
 
 ## The Era

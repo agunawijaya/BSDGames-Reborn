@@ -56,10 +56,10 @@ The [BSD Arcade Hall](../arcade-hall/) reads this file to decide what is playabl
 
 | Game | Status | Owner | Complexity | Notes |
 |---|:---:|:---:|:---:|---|
-| arithmetic | 🟠 | Agun (Kimi) | XS | Docs done; ready to implement (ADR-005 accepted) |
+| arithmetic | 🟠 | Agun (Kimi) | XS | Docs-only; port **skipped** by ADR [`arithmetic-001`](../bsdgames/arithmetic/docs/decisions/arithmetic-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
 | boggle | 🟠 | AntiGravity & Agun | M | Dictionary + word-find algorithm |
 | hangman | 🟢 | Agun (Claude) & Kimi | XS | **Released 2026-09-22** — canonical docs complete + `fancy-web` port at Released status (see Port Tracking). |
-| quiz | 🟠 | Agun (Kimi) | S | Docs done; ready to implement (ADR-005 accepted) |
+| quiz | 🟠 | Agun (Kimi) | S | Docs-only; port **skipped** by ADR [`quiz-001`](../bsdgames/quiz/docs/decisions/quiz-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
 | wump | 🟢 | AntiGravity & Agun | S | **Released 2026-09-18** — canonical docs complete + `fancy-web` port at Released status (see Port Tracking). |
 
 ## Arcade & Action
@@ -78,33 +78,33 @@ The [BSD Arcade Hall](../arcade-hall/) reads this file to decide what is playabl
 |---|:---:|:---:|:---:|---|
 | atc | 🟠 | Agun (Claude) | L | Docs done; `fancy-web` port 🟢 Released 2026-09-21 (see Port Tracking) |
 | trek | 🟠 | Agun (Claude) | L | Docs in progress; `fancy-web` port 🟢 Released 2026-09-22 (see Port Tracking) |
-| wargames | 🟠 | Agun (Kimi) | XS | Docs done; ready to implement (ADR-005 accepted) |
+| wargames | 🟠 | Agun (Kimi) | XS | Docs-only; port **skipped** by ADR [`wargames-001`](../bsdgames/wargames/docs/decisions/wargames-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
 
 ## Cryptography / Text-Transform
 
 | Utility | Status | Owner | Complexity | Notes |
 |---|:---:|:---:|:---:|---|
-| caesar | 🟠 | Agun | XS | Docs done; ready to implement (ADR-005 accepted) |
-| morse | 🟠 | Agun | XS | Docs done; ready to implement (ADR-005 accepted) |
-| pig | 🟠 | Agun | XS | Docs done; ready to implement (ADR-005 accepted) |
-| wtf | 🟠 | Agun (Kimi) | XS | Docs done; ready to implement (ADR-005 accepted) |
+| caesar | 🟠 | Agun | XS | Docs-only; port **skipped** by ADR [`caesar-001`](../bsdgames/caesar/docs/decisions/caesar-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
+| morse | 🟠 | Agun | XS | Docs-only; port **skipped** by ADR [`morse-001`](../bsdgames/morse/docs/decisions/morse-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
+| pig | 🟠 | Agun | XS | Docs-only; port **skipped** by ADR [`pig-001`](../bsdgames/pig/docs/decisions/pig-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
+| wtf | 🟠 | Agun (Kimi) | XS | Docs-only; port **skipped** by ADR [`wtf-001`](../bsdgames/wtf/docs/decisions/wtf-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
 
 ## Math / Number
 
 | Utility | Status | Owner | Complexity | Notes |
 |---|:---:|:---:|:---:|---|
-| factor | 🟠 | Agun | XS | Docs done; ready to implement (ADR-005 accepted) |
-| number | 🟠 | Agun | XS | Docs done; ready to implement (ADR-005 accepted) |
-| primes | 🟠 | Agun | XS | Docs done; ready to implement (ADR-005 accepted) |
-| random | 🟠 | Agun | XS | Docs done; ready to implement (ADR-005 accepted) |
+| factor | 🟠 | Agun | XS | Docs-only; port **skipped** by ADR [`factor-001`](../bsdgames/factor/docs/decisions/factor-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
+| number | 🟠 | Agun | XS | Docs-only; port **skipped** by ADR [`number-001`](../bsdgames/number/docs/decisions/number-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
+| primes | 🟠 | Agun | XS | Docs-only; port **skipped** by ADR [`primes-001`](../bsdgames/primes/docs/decisions/primes-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
+| random | 🟠 | Agun | XS | Docs-only; port **skipped** by ADR [`random-001`](../bsdgames/random/docs/decisions/random-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
 
 ## Display Toys
 
 | Toy | Status | Owner | Complexity | Notes |
 |---|:---:|:---:|:---:|---|
-| banner | 🟠 | Agun | XS | Docs done; ready to implement (ADR-005 accepted) |
-| bcd | 🟠 | Agun | XS | Docs done; ready to implement (ADR-005 accepted) |
-| ppt | 🟠 | Agun | XS | Docs done; ready to implement (ADR-005 accepted) |
+| banner | 🟠 | Agun | XS | Docs-only; port **skipped** by ADR [`banner-001`](../bsdgames/banner/docs/decisions/banner-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
+| bcd | 🟠 | Agun | XS | Docs-only; port **skipped** by ADR [`bcd-001`](../bsdgames/bcd/docs/decisions/bcd-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
+| ppt | 🟠 | Agun | XS | Docs-only; port **skipped** by ADR [`ppt-001`](../bsdgames/ppt/docs/decisions/ppt-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
 | rain | 🟠 | Agun | XS | Docs done; ready to implement (ADR-005 accepted) |
 | worms | 🟢 | Agun & Claude | XS | **Released 2026-09-24** — canonical docs complete (replay semantics corrected against the original binary, port-style catalog) + `fancy-web` port at Released status (see Port Tracking). |
 
@@ -112,8 +112,8 @@ The [BSD Arcade Hall](../arcade-hall/) reads this file to decide what is playabl
 
 | Utility | Status | Owner | Complexity | Notes |
 |---|:---:|:---:|:---:|---|
-| fortune | 🟠 | AntiGravity & Agun | S | Random quotes DB; strfile/unstr O(1) indexer; ROT13 |
-| countmail | 🟠 | Agun (Kimi) | XS | Docs done; ready to implement (ADR-005 accepted) |
+| fortune | 🟠 | AntiGravity & Agun | S | Docs-only; port **skipped** by ADR [`fortune-001`](../bsdgames/fortune/docs/decisions/fortune-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
+| countmail | 🟠 | Agun (Kimi) | XS | Docs-only; port **skipped** by ADR [`countmail-001`](../bsdgames/countmail/docs/decisions/countmail-001-skip-port.md) (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall |
 | pom | 🟢 | Agun (Kimi) & Claude | XS | **Released 2026-09-24** — canonical docs complete (spec parsing table, port-style catalog, test scenarios re-verified on the real binary) + `fancy-web` port at Released status (see Port Tracking). |
 
 ## Administration

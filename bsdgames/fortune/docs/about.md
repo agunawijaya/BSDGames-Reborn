@@ -1,7 +1,7 @@
 # About Fortune
 
-> *"You will be recognized and honored as a fitting leader.
-> -- Fortune Cookie"*
+> *"Trying to define yourself is like trying to bite your own teeth.
+> -- Alan Watts"*
 
 ---
 
@@ -60,25 +60,28 @@ cultural compromise:
 
 ## 3. Visual Tour
 
-Below are text captures demonstrating the primary operational modes of BSD Fortune.
+Below are text captures demonstrating the primary operational modes of BSD Fortune. They are the
+upstream binary's own output, re-captured on 2026-09-26 with
+`bash docs/scripts/capture-screenshots.sh fortune`, which builds `fortune`, `strfile` and the data
+files from `BSDGames-master/fortune/`.
 
-### Standard and Length-Filtered Invocations
-Executing standard random selection, short adages (`-s`), and multi-line long dictums (`-l`):
+### A Plain Invocation
+Executing standard random selection, which draws from the default `fortunes` file:
 
-![Standard and Length Filters](../media/01-fortune.txt)
-*Figure 1: Invocations showing default selection, short filter (< 160 chars), and long FORTRAN dictum (>= 160 chars).*
+![A plain fortune run](../media/01-fortune.txt)
+*Figure 1: `fortune` with no arguments. The capture routine re-runs it until the fortune is at most two lines long, so that it fits the glass case.*
 
 ### ROT13 Obfuscation & Decoding
 Demonstration of the offensive database stored obfuscated on disk and rendered in cleartext via `-o`:
 
 ![ROT13 Offensive Database](../media/02-offensive.txt)
-*Figure 2: Comparing raw disk-level ROT13 cipher in fortunes-o with real-time on-the-fly terminal decoding.*
+*Figure 2: A mild entry of the offensive set, a political quip. The first three lines are the entry as stored on disk in the installed `fortunes-o` (generated from the plain-text `fortunes-o.real` by `tr a-zA-Z n-za-mN-ZA-M`), printed with `grep`; the rest is the output of `fortune -o -m 'friendly dog'`. On disk, `fortunes-o` is stored obfuscated with ROT13; `fortune -o` decodes it on the fly.*
 
 ### Regular Expression Pattern Query
-Utilizing `-m pattern` to search for specific authors or topics across all indexed databases:
+Utilizing `-m pattern` to search for specific authors or topics in the selected files (by default only `fortunes`):
 
 ![Regex Search](../media/03-search.txt)
-*Figure 3: Searching for "Ken Thompson" quotes using the built-in regex query engine.*
+*Figure 3: `fortune -m 'Ken Thompson'`. Each match follows a `%%` line, and the file name `(fortunes)` is printed once, after the first match. Only the default `fortunes` file is searched.*
 
 ---
 
@@ -102,9 +105,9 @@ hierarchy:
 
 | Categorization Mode | Flag / Syntax | Selection Behavior |
 |---|---|---|
-| **Clean / Standard** | Default | Selects uniformly from non-offensive databases (`fortunes`, `fortunes2`). |
+| **Clean / Standard** | Default | Selects uniformly from the `fortunes` file only; other files are read only when named (or with `-a`). |
 | **Offensive Only** | `-o` | Selects strictly from ROT13-obfuscated databases (`fortunes-o`). |
-| **All Fortunes** | `-a` | Blends clean and offensive databases into a single unified pool. |
+| **All Fortunes** | `-a` | Blends clean and offensive databases into a single unified pool: every file in the fortune directory. |
 | **Short Maxims** | `-s` | Filters for dictums strictly shorter than **160 characters**. |
 | **Long Dictums** | `-l` | Filters for dictums of **160 characters or longer**. |
 | **Weighted Probabilities** | `N% file` | Allows users to allocate explicit probabilities (e.g. `40% humor 60% science`). |
@@ -114,10 +117,11 @@ hierarchy:
 
 ## 6. Known Bugs and Historical Quirks
 
-1. **Host Endianness in Binary `.dat` Files:**
-   The original `strfile` wrote 32-bit integers (`int32_t`) in host byte order. A `.dat` index
-   generated on a big-endian architecture (such as Motorola 68000 or SPARC) caused segmentation faults
-   or garbage text when read by an x86 little-endian CPU. (Modern versions resolve this via `htonl`/`ntohl`).
+1. **Byte Order in Binary `.dat` Files:**
+   The upstream `strfile` writes every header field as a 32-bit big-endian (network-order) integer
+   through its own `h2nl()`, and every seek offset as a 64-bit big-endian number (`fwrite_be_offt()`);
+   `fortune` reads them back with `BE32TOH`/`BE64TOH`, and `strfile(8)` states that "all fields are
+   written in big-endian byte order". A `.dat` index built on any CPU therefore reads correctly on any other.
 2. **Single-Byte ASCII Assumptions:**
    In 1979, the ROT13 implementation assumed standard 7-bit ASCII characters (`'a'`–`'z'`, `'A'`–`'Z'`).
    Applying ROT13 to multi-byte UTF-8 sequences corrupted high-order byte characters.

@@ -7,7 +7,7 @@
 
 ## What Is `morse`?
 
-A tiny Unix utility that translates text to and from International Morse code. Letters, digits, and common punctuation become sequences of dots and dashes; with the `-s` flag it even prints `dit` and `daw` so you can read the rhythm aloud.
+A tiny Unix utility that translates text to and from International Morse code. Letters, digits, and common punctuation become Morse symbols, spelled out by default as `dit` and `daw` so you can read the rhythm aloud; with the `-s` flag it prints plain dots and dashes instead.
 
 ## Screenshots
 
@@ -17,11 +17,11 @@ A tiny Unix utility that translates text to and from International Morse code. L
 ![Encode text](../media/01-start.png)
 *Piping a word into `morse` produces one Morse symbol per line.*
 
-![Decode Morse](../media/02-midgame.png)
-*Using `morse -d` converts dots and dashes back into letters.*
+![Dots and dashes](../media/02-midgame.png)
+*The `-s` flag prints `.` / `-` instead of the default `dit`/`daw`.*
 
-![Spoken style](../media/03-gameover.png)
-*The `-s` flag prints `dit`/`daw` instead of `.` / `-`.*
+![Decode Morse](../media/03-gameover.png)
+*Using `morse -d` converts dots and dashes back into letters.*
 
 ## Authors & Publisher
 

@@ -3,7 +3,7 @@
 > **A probabilistic line filter and random exit-code generator.**
 
 **Category:** Utility / Filter
-· **Status:** 🟠 In Progress
+· **Status:** 📖 Docs only — port skipped by [ADR random-001](./docs/decisions/random-001-skip-port.md) (owner's decision, 2026-09-26)
 · **Original author(s):** Guy Harris (Network Appliance Corp.)
 · **First released:** 1994 (4.4BSD-Lite)
 
@@ -11,7 +11,7 @@
 
 ## About This Folder
 
-This folder is the modernised port of **`random`** from the original BSDGames package. It is a self-contained learning artifact — code + history + design record + technical breakdown.
+This folder documents **`random`** from the original BSDGames package. It is a self-contained learning artifact — code + history + design record + technical breakdown.
 
 ## Documentation
 
@@ -30,9 +30,9 @@ This folder is the modernised port of **`random`** from the original BSDGames pa
 | [`docs/lineage.md`](./docs/lineage.md) | Genre siblings and modern descendants |
 | [`docs/references.md`](./docs/references.md) | Sources & citations |
 
-## Running the Port
+## Running the Original
 
-*(Add build/run instructions once implementation exists.)*
+*No port is planned — see [ADR random-001](./docs/decisions/random-001-skip-port.md). The example below is the original program.*
 
 ```
 $ cat words.txt | random 10

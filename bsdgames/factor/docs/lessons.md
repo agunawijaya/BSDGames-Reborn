@@ -6,9 +6,9 @@ Upstream tree: <https://github.com/vattam/BSDGames/tree/master/factor>.
 
 ---
 
-## 1. Build-Time Sieving Beats Runtime Sieving
+## 1. Pre-Computed Tables Beat Runtime Sieving
 
-The prime table in `primes.h` is generated once at build time, not at runtime. This keeps the executable fast and self-contained.
+The prime table in `primes/pr_tbl.c` (shared with `primes`) is written out in the source as a static array, not computed at runtime. This keeps the executable fast and self-contained.
 
 - **Why it matters:** For a fixed problem domain (here, 32-bit integers), pre-computing data is often cheaper than computing it on demand.
 - **Reference:** `factor.c:96-98` explains why the table limit `65537` is sufficient.

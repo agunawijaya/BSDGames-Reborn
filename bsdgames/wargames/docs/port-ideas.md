@@ -1,5 +1,7 @@
 # `wargames` — Port Ideas
 
+> **No port is planned** — see [ADR wargames-001](./decisions/wargames-001-skip-port.md) (2026-09-26). These ideas are kept as the record of what a port could have been.
+
 `wargames` is an Easter egg, so modernisation is about tone, UX, and
 preservation rather than deep mechanics.
 

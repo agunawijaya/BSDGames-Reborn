@@ -1,5 +1,7 @@
 # `ppt` — Original → Port Diff Log
 
+> **No port is planned** — see [ADR ppt-001](./decisions/ppt-001-skip-port.md) (2026-09-26). The "port" side of this log records a plan that was not carried out.
+
 > Feature-by-feature comparison of the original BSD `ppt` and the modern port.
 
 ---

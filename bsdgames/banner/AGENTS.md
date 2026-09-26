@@ -17,7 +17,10 @@ For repository-wide instructions, see the **root
 
 ## 2. Port Status
 
-- **Current status:** 🟠 Docs done; awaiting language ADR
+- **Current status:** 📖 Docs only — port **skipped** by
+  [`docs/decisions/banner-001-skip-port.md`](./docs/decisions/banner-001-skip-port.md)
+  (owner's decision, 2026-09-26). Do not start a port unless a new ADR
+  supersedes it.
 - **Owner:** Agun
 - **Baseline released?** no
 
@@ -43,14 +46,15 @@ banner/
 as ADRs in [`docs/decisions/`](./docs/decisions/). Silence = defer to
 root defaults.*
 
-- *(No per-game overrides yet.)*
+- [`docs/decisions/banner-001-skip-port.md`](./docs/decisions/banner-001-skip-port.md) — skip the port; the program is a museum piece in the
+  Arcade Hall (accepted 2026-09-26).
 
 ## 5. Gotchas & Non-Obvious Notes
 
 - The glyph data is stored in a single large byte array (`data_table`, ~9 KB) with a run-length encoding scheme.
 - Default output width is 132 columns; `-w` scrunches it down for narrower terminals.
 - Several characters are not defined: `< > [ ] \ ^ _ { } | ~`.
-- `-d` and `-t` flags are accepted but their exact effect depends on the specific BSD variant.
+- `-d` and `-t` flags are accepted but undocumented (the man page lists only `-w`): `-d` first dumps the glyph tables `asc_ptr` and `data_table` as C source, `-t` traces the decoder step by step (`banner.c:1041-1048`).
 
 ## 6. Workflow
 

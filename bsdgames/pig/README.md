@@ -1,6 +1,6 @@
 # `pig` — BSDGames Reborn
 
-> A spiritual-successor port of the classic BSD Pig Latin translator.
+> The classic BSD Pig Latin translator — documented, not ported.
 
 ---
 
@@ -24,9 +24,9 @@ A stream filter that translates English text into Pig Latin.
 
 ## Status
 
-- **Current status:** 🟠 In Progress — documentation phase.
+- **Current status:** 📖 Docs only — port skipped by [ADR pig-001](./docs/decisions/pig-001-skip-port.md) (owner's decision, 2026-09-26).
 - **Owner:** Agun.
-- **Baseline released?** No — implementation pending root language ADR.
+- **Baseline released?** No — no port is planned.
 
 ## Original Source
 

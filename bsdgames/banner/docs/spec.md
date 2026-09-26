@@ -29,7 +29,7 @@ Given a message, render each character as a large ASCII-art glyph and print the 
 - Message length is limited to 1024 characters.
 - Default output width is 132 columns.
 - Each glyph is rendered from the encoded data table.
-- Characters without glyph definitions render as blank space.
+- A message containing a character without a glyph definition is rejected: no banner is printed, stderr gets one line per such character (e.g. `banner: The character '~' is not in my character set`), and the exit status is 1.
 - `-w` scales the output by skipping rows and columns.
 
 ## RNG Usage / Distributions
@@ -40,6 +40,7 @@ None. `banner` is fully deterministic.
 
 - The program exits after printing the rendered banner.
 - It exits on invalid option usage.
+- It exits with status 1, printing nothing, if the message contains a character without a glyph definition.
 
 ## Difficulty Levels & Setup Configuration
 

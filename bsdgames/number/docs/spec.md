@@ -14,7 +14,7 @@ Given one or more decimal numbers, print each number as English words.
 
 | Variable | Meaning |
 |---|---|
-| `lflag` | Output mode: `0` = sentence style, `1` = single-line |
+| `lflag` | Output mode: `0` = one line per 10^3 magnitude, each ending in `.`; `1` = single-line |
 | `line` / `argv` | Current input string |
 | `fraction` | Pointer to fractional digits after `.` |
 | `singular` | Grammar flag for fractional pluralisation |
@@ -31,7 +31,7 @@ Given one or more decimal numbers, print each number as English words.
 - Maximum 65 digits for integer part and 65 digits for fractional part.
 - Negative inputs are prefixed with `minus` in output.
 - Fractions are pronounced with ordinal suffixes (`tenths`, `hundredths`, ...).
-- Multiple command-line inputs are separated by `...` in default mode.
+- Multiple inputs (arguments or stdin lines) are separated by a `...` line in both modes.
 - `0` prints `zero.` in default mode and `zero` in `-l` mode.
 
 ## RNG Usage / Distributions

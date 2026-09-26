@@ -23,14 +23,14 @@ morse [-ds] [string ...]
 
 The `morse` utility translates text to or from International Morse code.
 
-By default, it encodes text into Morse. With `-d`, it decodes Morse back into text. With `-s`, it prints dots and dashes literally (`dit`/`daw` audio notation) instead of `.` / `-` characters.
+By default, it encodes text into Morse. With `-d`, it decodes Morse back into text. By default each symbol is spelled in `dit`/`daw` audio notation; with `-s`, it prints dots and dashes literally (`.` / `-` characters) instead.
 
 ## Options
 
 | Flag | Meaning |
 |---|---|
 | `-d` | Decode Morse input into text. |
-| `-s` | Use spoken-style output (`dit` / `daw`) instead of dots and dashes. |
+| `-s` | Print dots and dashes instead of the default spoken-style output (`dit` / `daw`). |
 
 ## Supported Characters
 

@@ -32,7 +32,11 @@ Out of range or invalid input results in an appropriate error message being writ
 
 ## Annotation
 
-The man page correctly describes the interface but does not explain the segmented sieve, wheel pattern, or prime table. Those implementation details are covered in [`architecture.md`](./architecture.md).
+The man page describes the interface but does not explain the segmented sieve, wheel pattern, or prime table. Those implementation details are covered in [`architecture.md`](./architecture.md).
+
+Two stdin details disagree with this source. `read_num_buf()` reads into a 100-byte buffer (`primes.c:195`), so the input line holds at most 98 characters plus the newline, not 255. And the number must be followed directly by the newline: any other trailing character (`53 `, `53x`) is an `illegal numeric format.` (`primes.c:212-213`).
+
+The 4294967295 cap reflects the original's 32-bit `unsigned long`: `BIG` is `ULONG_MAX` (`primes.h:47`), so a 64-bit build accepts larger values and defaults `stop` to 2^64−1, printing correct primes below 4295098368 (65537² − 1) but crashing with a floating-point exception when a range reaches that bound, as the sieve loop runs past the end of the 65537 prime table (`primes.c:308-322`).
 
 ## See Also
 

@@ -28,11 +28,11 @@ Print all prime numbers `p` such that `start <= p < stop`, one per line, in asce
 ## Legal Rules & Invariants
 
 - `start` and `stop` are non-negative integers.
-- `start < stop` must hold; otherwise the program exits with an error.
+- `start <= stop` must hold; `start > stop` exits with the error `start value must be less than stop value.` (`start == stop` prints nothing and exits 0).
 - `stop` must not exceed 4294967295.
 - Negative inputs are rejected.
 - Output is one prime per line, ascending.
-- If `stop <= 3`, no primes are printed.
+- If `stop <= 2`, no primes are printed (`stop = 3` prints `2`).
 
 ## RNG Usage / Distributions
 

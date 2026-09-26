@@ -28,6 +28,17 @@ pig
 
 ## Description
 
+*This section is an English rendering. The original `pig.6` is written entirely in Pig Latin, from its NAME line ("eformatray inputway asway Igpay Atinlay") to its last line. Its description reads verbatim:*
+
+```
+Ethay igpay utilityway eadsray ethay andardstay inputway andway iteswray itway
+outway otay andardstay outputway inway Igpay Atinlay.
+
+Usefulway orfay eneratinggay onthlymay eportsray.
+```
+
+*In English:*
+
 The `pig` utility reads the standard input and writes it out to standard output in Pig Latin.
 
 Useful for generating monthly reports.

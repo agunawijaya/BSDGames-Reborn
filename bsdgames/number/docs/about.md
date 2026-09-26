@@ -6,7 +6,7 @@
 
 ## What Is `number`?
 
-`number` converts decimal numbers into their English-language equivalents. Ask it for `123` and it prints `one hundred twenty-three`. Feed it `3.14` and it replies `three and fourteen hundredths`. It is a small, deterministic text filter that turns cold digits into something a human can read aloud.
+`number` converts decimal numbers into their English-language equivalents. Ask it for `123` and it prints `one hundred twenty-three`. Feed it `3.14` and it replies `three.`, `and`, `fourteen.`, `hundredths.` — one piece per line, unless `-l` puts them on a single line. It is a small, deterministic text filter that turns cold digits into something a human can read aloud.
 
 ## Screenshots
 
@@ -15,11 +15,11 @@
 ![A simple integer](../media/01-command.png)
 *Converting a modest integer to English words.*
 
-![Decimal fraction](../media/02-example.png)
-*Handling a fractional value with proper "hundredths" suffix.*
+![Line mode](../media/02-example.png)
+*`number -l 12345` — the same number on a single line, without periods.*
 
-![Large number](../media/03-large.png)
-*Pronouncing a number with millions and thousands.*
+![Decimal fraction](../media/03-large.png)
+*`number 3.14` — integer part, `and`, fraction and its "hundredths" suffix, one piece per line.*
 
 ## Authors & Publisher
 
@@ -53,9 +53,9 @@ The program's scale-name table (`name3[]`) reaches `vigintillion` (10^63), which
 
 ## Known Bugs (Historical)
 
-- **Zero handling:** `0` prints `zero.` even in `-l` mode, where the trailing period is suppressed for other values.
+- **Zero handling:** `0` prints `zero.` (and `zero` in `-l` mode, like other values), but a negative zero keeps its sign: `number -- -0` prints `minus` / `zero.`.
 - **Whitespace handling:** Leading whitespace is skipped; embedded whitespace is treated as an error.
-- **Line length:** Stdin lines are limited to 256 characters.
+- **Line length:** A stdin line holds at most 254 characters plus its newline (a 256-byte buffer); a longer line, or a last line with no newline at all, stops the program with `line too long.`
 
 ## See Also
 

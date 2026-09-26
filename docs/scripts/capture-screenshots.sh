@@ -769,6 +769,52 @@ EOF
     capture_filter "gameover" "$dir" 3 "printf '\n' | $quiz victim killer"
 }
 
+# fortune: build fortune, strfile and the data files the way
+# fortune/*/Makefrag do (FORTUNE_TYPE=real: the -o files are ROT13'd
+# with tr and indexed with strfile -x).
+capture_fortune() {
+    local dir=$1
+    local src="$BASE/BSDGames-master/fortune"
+    local b=/tmp/bsdgames-fortune
+    local fortune="$b/fortune"
+    if [ ! -x "$fortune" ]; then
+        rm -rf "$b"
+        mkdir -p "$b/inc" "$b/share"
+        printf '#ifndef LINUX_BSD_GAMES_H\n#define LINUX_BSD_GAMES_H 1\n#define HAVE_getloadavg 1\n#endif\n' \
+            > "$b/inc/bsd-games.h"
+        sed "s|@fortune_dir@|$b/share|" "$src/fortune/pathnames.h.in" > "$b/inc/pathnames.h"
+        gcc -I"$BASE/BSDGames-master/include" -I"$b/inc" -I"$src/strfile" \
+            -o "$b/strfile" "$src/strfile/strfile.c" >/dev/null 2>&1
+        gcc -DHAVE_REGCOMP -I"$BASE/BSDGames-master/include" -I"$b/inc" -I"$src/strfile" \
+            -o "$fortune" "$src/fortune/fortune.c" \
+            "$BASE/BSDGames-master/lib/getprogname.c" >/dev/null 2>&1
+        for f in farber fortunes fortunes2 limerick startrek zippy; do
+            cp "$src/datfiles/$f" "$b/share/$f"
+            "$b/strfile" -rs "$b/share/$f" "$b/share/$f.dat"
+        done
+        for f in fortunes-o fortunes2-o limerick-o unamerican-o; do
+            tr a-zA-Z n-za-mN-ZA-M < "$src/datfiles/$f.real" > "$b/share/$f"
+            "$b/strfile" -rsx "$b/share/$f" "$b/share/$f.dat"
+        done
+    fi
+    if [ ! -x "$fortune" ]; then
+        echo "Error: could not build fortune" >&2
+        exit 1
+    fi
+
+    # 01: a plain `fortune` run; re-run until the fortune is at most two
+    #     lines, so it fits the hall's glass case.
+    capture_filter "fortune" "$dir" 1 \
+        "t=\$(mktemp); until $fortune > \$t; [ \$(wc -l < \$t) -le 2 ]; do :; done; cat \$t; rm -f \$t"
+    # 02: a mild entry of the offensive set: first as stored on disk
+    #     (ROT13, from the installed fortunes-o), then as fortune -o prints it.
+    #     fortune -m exits 1 when it finds a match, hence `|| true`.
+    capture_filter "offensive" "$dir" 2 \
+        "grep -A2 '^Nzrevpn vf n ynetr, sevraqyl qbt' $b/share/fortunes-o; $fortune -o -m 'friendly dog' || true"
+    # 03: a regular-expression search, in fortune's own %% (file) format.
+    capture_filter "search" "$dir" 3 "$fortune -m 'Ken Thompson' || true"
+}
+
 capture_wargames() {
     local dir=$1 s=bsdcap-wargames
     start_session "$s" "bash $BASE/BSDGames-master/wargames/wargames"
@@ -873,6 +919,7 @@ case "$GAME" in
     dab)     capture_dab     "$DIR" ;;
     fish)    capture_fish    "$DIR" ;;
     quiz)    capture_quiz    "$DIR" ;;
+    fortune) capture_fortune "$DIR" ;;
     wargames) capture_wargames "$DIR" ;;
     number)  capture_number  "$DIR" ;;
     random)  capture_random  "$DIR" ;;

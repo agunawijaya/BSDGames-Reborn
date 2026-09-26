@@ -3,7 +3,7 @@
 > **Print text as vintage IBM punch cards.**
 
 **Category:** Utility / Display Toy
-· **Status:** 🟠 In Progress
+· **Status:** 📖 Docs only — port skipped by [ADR bcd-001](./docs/decisions/bcd-001-skip-port.md) (owner's decision, 2026-09-26)
 · **Original author(s):** Steve Hayman
 · **First released:** 1989 (4.3BSD-Reno)
 
@@ -11,7 +11,7 @@
 
 ## About This Folder
 
-This folder is the modernised port of **`bcd`** from the original BSDGames package. It is a self-contained learning artifact — code + history + design record + technical breakdown.
+This folder documents **`bcd`** from the original BSDGames package. It is a self-contained learning artifact — code + history + design record + technical breakdown.
 
 ## Documentation
 
@@ -30,9 +30,9 @@ This folder is the modernised port of **`bcd`** from the original BSDGames packa
 | [`docs/lineage.md`](./docs/lineage.md) | Genre siblings and modern descendants |
 | [`docs/references.md`](./docs/references.md) | Sources & citations |
 
-## Running the Port
+## Running the Original
 
-*(Add build/run instructions once implementation exists.)*
+*No port is planned — see [ADR bcd-001](./docs/decisions/bcd-001-skip-port.md). The example below is the original program.*
 
 ```
 $ echo "HELLO" | bcd

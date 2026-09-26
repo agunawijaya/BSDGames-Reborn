@@ -9,7 +9,7 @@
 - **Original source tree:** <https://github.com/vattam/BSDGames/tree/master/factor>
   - `factor.c` (NetBSD revision 1.15, 2004/02/08)
   - `factor.6` (BSD man page)
-  - `primes.h` (generated prime table)
+  - `primes/pr_tbl.c` (pre-computed prime table, shared with `primes`) and `primes/primes.h` (its `ubig` type)
 
 ## Historical Sources
 

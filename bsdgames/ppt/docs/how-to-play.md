@@ -19,11 +19,9 @@ Encode text from arguments:
 ```sh
 $ ppt HI
 ___________
-|  o    o.|
-|  o   o .|
-|  o  o  .|
-|  o o   .|
-|__o_____.|
+| o  o.   |
+| o  o.  o|
+___________
 ```
 
 Encode text from stdin:
@@ -43,7 +41,7 @@ HELLO
 
 - In encode mode, input is read from arguments or stdin.
 - In decode mode (`-d`), input must be ppt-formatted rows from stdin; arguments are not allowed.
-- Each encoded row is 10 characters wide: `|`, 8 bit positions, `.` feed hole, `|`.
+- Each encoded row is 11 characters wide: `|`, 8 bit positions with a `.` feed hole between bits 3 and 2, `|`.
 
 ## How to "Win"
 

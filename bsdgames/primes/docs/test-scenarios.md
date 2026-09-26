@@ -42,7 +42,7 @@ primes 0 10000000 | wc -l
 primes 10 10
 ```
 
-**Expected:** Error `start value must be less than stop value.`
+**Expected:** No output, exit status 0 (`start == stop` is accepted). An inverted range such as `primes 10 5` fails with `start value must be less than stop value.`
 
 ## Scenario 6: Negative Input
 

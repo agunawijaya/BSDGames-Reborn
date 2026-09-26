@@ -12,18 +12,21 @@ Encode text to Morse code or decode Morse code to text.
 
 ```
 $ echo "SOS" | morse
-...
----
-...
-...-.-
+ dit dit dit
+ daw daw daw
+ dit dit dit
+
+ dit dit dit daw dit daw
 
 $ echo "... --- ..." | morse -d
 SOS
 
 $ echo "SOS" | morse -s
-dit dit dit
-daw daw daw
-dit dit dit
+ ...
+ ---
+ ...
+ 
+ ...-.-
 ```
 
 ## Controls
@@ -32,7 +35,7 @@ dit dit dit
 |---|---|
 | `morse` | Encode stdin to Morse. |
 | `morse -d` | Decode Morse from stdin. |
-| `morse -s` | Use spoken `dit`/`daw` output. |
+| `morse -s` | Print dots and dashes instead of the default `dit`/`daw`. |
 | `morse [string ...]` | Encode command-line arguments. |
 
 ## How to Win
@@ -42,7 +45,7 @@ N/A. Utility.
 ## Tips & Tricks
 
 - **Separate words with spaces** when decoding.
-- **Use `-s`** to practice the spoken rhythm.
+- **Leave off `-s`** to practice the spoken rhythm; the default output is `dit`/`daw`.
 - **The trailing `...-.-`** is the SK prosign, not part of your message.
 
 ## Scoring

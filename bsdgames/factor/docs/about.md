@@ -18,8 +18,8 @@
 ![A larger number with repeated factors](../media/02-example.png)
 *Repeated prime factors are printed each time they divide the input.*
 
-![A prime near the 32-bit limit](../media/03-large.png)
-*A large prime is recognised once trial division exhausts the prime table.*
+![A small prime](../media/03-large.png)
+*`factor 97` — a prime is printed as its own single factor.*
 
 ## Authors & Publisher
 

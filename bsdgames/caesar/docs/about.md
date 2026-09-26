@@ -20,8 +20,8 @@ A tiny Unix utility that decrypts Caesar ciphers. Give it rotated text on stdin 
 ![Explicit rotation](../media/02-midgame.png)
 *Calling `caesar 13` applies a fixed ROT13 transform.*
 
-![Usage hint](../media/03-gameover.png)
-*The original USENET note: many `fortune` databases were rotated by 13.*
+![ROT13 decode](../media/03-gameover.png)
+*`caesar 13` turns `Guvf vf n grfg.` back into `This is a test.`, the same trick used on USENET postings and `fortune` databases.*
 
 ## Authors & Publisher
 

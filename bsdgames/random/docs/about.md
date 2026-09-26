@@ -16,7 +16,7 @@
 *Running `random` with default denominator 2 on a small word list.*
 
 ![Custom denominator](../media/02-example.png)
-*Using a larger denominator to select fewer lines.*
+*`random 5` on eight words — this run kept no lines at all, a normal outcome (about one run in six). Each capture here is a single random roll.*
 
 ![Random exit code](../media/03-exit.png)
 *The `-e` flag returning a random exit status.*

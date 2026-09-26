@@ -1,6 +1,6 @@
 # `morse` — BSDGames Reborn
 
-> A spiritual-successor port of the classic BSD Morse-code translator.
+> The classic BSD Morse-code translator — documented, not ported.
 
 ---
 
@@ -24,9 +24,9 @@ A command-line Morse code encoder/decoder for letters, digits, and common punctu
 
 ## Status
 
-- **Current status:** 🟠 In Progress — documentation phase.
+- **Current status:** 📖 Docs only — port skipped by [ADR morse-001](./docs/decisions/morse-001-skip-port.md) (owner's decision, 2026-09-26).
 - **Owner:** Agun.
-- **Baseline released?** No — implementation pending root language ADR.
+- **Baseline released?** No — no port is planned.
 
 ## Original Source
 

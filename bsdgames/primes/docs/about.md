@@ -53,8 +53,8 @@ Like `factor`, the source header carries Landon Curt Noll's signature: `chongo <
 
 ## Known Bugs (Historical)
 
-- **No output for stop <= start:** The function silently returns when the range is empty or inverted (the main program validates `start < stop`).
-- **Input line limit:** Stdin input must not exceed 100 bytes in `read_num_buf()`.
+- **No output for stop <= start:** The function silently returns when the range is empty or inverted (the main program rejects only `start > stop`, so `start == stop` prints nothing and exits 0).
+- **Input line limit:** `read_num_buf()` reads stdin into a 100-byte buffer, so the line holds at most 98 characters plus the newline (the man page says 255).
 - **Stops at 2^32-1:** Hard-coded 32-bit limit.
 
 ## See Also

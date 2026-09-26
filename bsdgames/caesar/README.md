@@ -1,6 +1,6 @@
 # `caesar` — BSDGames Reborn
 
-> A spiritual-successor port of the classic BSD Caesar-cipher utility.
+> The classic BSD Caesar-cipher utility — documented, not ported.
 
 ---
 
@@ -24,9 +24,9 @@ A stream filter that decrypts Caesar ciphers via English letter-frequency analys
 
 ## Status
 
-- **Current status:** 🟠 In Progress — documentation phase.
+- **Current status:** 📖 Docs only — port skipped by [ADR caesar-001](./docs/decisions/caesar-001-skip-port.md) (owner's decision, 2026-09-26).
 - **Owner:** Agun.
-- **Baseline released?** No — implementation pending root language ADR.
+- **Baseline released?** No — no port is planned.
 
 ## Original Source
 

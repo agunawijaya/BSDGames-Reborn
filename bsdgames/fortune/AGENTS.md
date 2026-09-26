@@ -7,6 +7,12 @@ It inherits from and defers to the root [AGENTS.md](../../AGENTS.md).
 
 ## 1. Scope and Mission
 
+> **Status (2026-09-26): docs only — the port is skipped** by
+> [`docs/decisions/fortune-001-skip-port.md`](./docs/decisions/fortune-001-skip-port.md)
+> (owner's decision; a museum piece in the Arcade Hall). The objectives
+> below describe what a port would have done. Do not start a port unless a
+> new ADR supersedes fortune-001.
+
 `bsdgames/fortune` is the modern spiritual successor port of BSD `fortune`,
 `strfile`, and `unstr`, originally authored in 1979 by **Ken Arnold** at UC Berkeley.
 

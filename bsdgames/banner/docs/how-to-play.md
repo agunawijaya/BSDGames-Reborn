@@ -41,7 +41,7 @@ $ banner -w 80 WELCOME
 ## Input Rules
 
 - Message length is limited to `MAXMSG` (1024 characters).
-- Several ASCII characters are not defined and will print blank space.
+- Several ASCII characters are not defined; a message containing one is refused with `banner: The character '~' is not in my character set` (one line per such character) and no banner is printed.
 - `-w` sets the output width; default is 132.
 
 ## How to "Win"
@@ -53,7 +53,7 @@ There is no win condition. The fun is in the oversized output.
 - **Pipe to a file:** `banner HAPPY BIRTHDAY > sign.txt` then print on wide paper.
 - **Use for demos:** A `banner` slide is an easy way to make a terminal presentation pop.
 - **Watch the width:** On narrow terminals, use `-w 80` or the letters will wrap messily.
-- **Avoid unsupported chars:** `< > [ ] \ ^ _ { } | ~` will leave gaps.
+- **Avoid unsupported chars:** `< > [ ] \ ^ _ { } | ~` make `banner` refuse the whole message.
 
 ## Scoring Mechanism
 

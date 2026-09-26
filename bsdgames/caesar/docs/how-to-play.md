@@ -14,13 +14,20 @@ Decode Caesar-rotated text, or encode/decode with a specific rotation.
 $ echo "Uryyb, Jbeyq!" | caesar 13
 Hello, World!
 
+$ echo "Wkh txlfn eurzq ira mxpsv ryhu wkh odcb grj." | caesar
+The quick brown fox jumps over the lazy dog.
+
 $ echo "Khoor, Zruog!" | caesar
-Hello, World!
+Ebiil, Tloia!
 
 $ fortune | caesar 13
 ```
 
-*(Once the port exists, replace `caesar` with the port's command.)*
+*`Khoor, Zruog!` is `Hello, World!` rotated by 3, but ten letters are too few
+for frequency analysis, so auto-detect picks the wrong rotation. A sentence of
+English, as in the second example, decodes correctly.*
+
+*(No port is planned; see [ADR caesar-001](./decisions/caesar-001-skip-port.md). The examples are the original program.)*
 
 ## Controls
 

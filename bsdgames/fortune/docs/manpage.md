@@ -58,9 +58,9 @@ SYNOPSIS
 DESCRIPTION
      strfile reads a file containing strings separated by a line containing a
      single delimiter character (default '%') and creates a data file
-     containing a header structure and an array of 32-bit seek offsets to each
-     string.  This allows programs like fortune to access strings randomly in
-     constant time without sequential scanning.
+     containing a header structure and a table of file offsets for each
+     group of lines.  This allows programs like fortune to access strings
+     randomly in constant time without sequential scanning.
 
 OPTIONS
      -c char  Change the delimiting character from '%' to char.
@@ -68,8 +68,10 @@ OPTIONS
      -o       Order strings in alphabetical order.
      -r       Randomize the pointers in the index table.
      -s       Silent mode.
-     -x       Rotate each alphabetic character by 13 positions (ROT13) for
-              sensitive or offensive content.
+     -x       Note that each alphabetic character in the groups of lines is
+              rotated 13 positions in a simple caesar cipher.  This option
+              causes the STR_ROTATED bit in the header str_flags field to be
+              set.
 
 4th Berkeley Distribution         May 31, 1993         4th Berkeley Distribution
 ```

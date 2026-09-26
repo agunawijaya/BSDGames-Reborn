@@ -17,7 +17,10 @@ For repository-wide instructions, see the **root
 
 ## 2. Port Status
 
-- **Current status:** 🟠 Docs done; awaiting language ADR
+- **Current status:** 📖 Docs only — port **skipped** by
+  [`docs/decisions/ppt-001-skip-port.md`](./docs/decisions/ppt-001-skip-port.md)
+  (owner's decision, 2026-09-26). Do not start a port unless a new ADR
+  supersedes it.
 - **Owner:** Agun
 - **Baseline released?** no
 
@@ -43,12 +46,13 @@ ppt/
 as ADRs in [`docs/decisions/`](./docs/decisions/). Silence = defer to
 root defaults.*
 
-- *(No per-game overrides yet.)*
+- [`docs/decisions/ppt-001-skip-port.md`](./docs/decisions/ppt-001-skip-port.md) — skip the port; the program is a museum piece in the
+  Arcade Hall (accepted 2026-09-26).
 
 ## 5. Gotchas & Non-Obvious Notes
 
-- Each output line represents one byte: `|` + 8 positions + `|`.
-- Bit 2 (zero-indexed from the left) is always a feed hole `.`.
+- Each output line represents one byte: `|` + bits 7–3 + `.` feed hole + bits 2–0 + `|` (11 characters).
+- The feed hole `.` always sits between bits 3 and 2 (five bits to its left, three to its right).
 - Set bits are printed as `o`; unset bits as spaces.
 - Decode mode `-d` reads ppt output from stdin and recovers the original bytes.
 

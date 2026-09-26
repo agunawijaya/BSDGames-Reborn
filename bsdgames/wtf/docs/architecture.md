@@ -110,7 +110,7 @@ Example from `acronyms`:
 
 ```
 AFAIK	as far as I know
-RTFM	read the fuckin' manual
+RTFM	read the fine/fucking manual
 ```
 
 ## See Also

@@ -56,7 +56,7 @@ $ primes 2 1000000 | wc -l
 ## Input Rules
 
 - `start` and `stop` are non-negative decimal integers.
-- `start` must be less than `stop`.
+- `start` must not be greater than `stop` (`start == stop` prints nothing).
 - `stop` must not exceed 4294967295.
 - Negative numbers produce the error: `negative numbers aren't permitted.`
 - Invalid numeric formats produce: `<value>: illegal numeric format.`

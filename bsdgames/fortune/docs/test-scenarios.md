@@ -38,8 +38,8 @@ Verify that offensive fortunes stored obfuscated with ROT13 on disk are properly
 clean English on stdout.
 
 ### Steps
-1. Locate the raw disk file: `datfiles/fortunes-o.real` (or installed `fortunes-o`).
-2. Verify that raw text on disk is obfuscated (e.g. contains Caesar-shifted characters like `"N qvcybzng..."`).
+1. Locate the raw disk file: the installed `fortunes-o` (built from the plain-text `datfiles/fortunes-o.real` by `tr`).
+2. Verify that raw text on disk is obfuscated (e.g. contains Caesar-shifted characters like `"Nzrevpn vf n ynetr..."`).
 3. Execute command: `fortune -o`.
 4. Inspect the printed quote.
 5. Verify output displays clean, legible English text without residual cipher characters.

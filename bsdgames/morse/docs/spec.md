@@ -30,7 +30,7 @@ Encode text into International Morse code, or decode Morse code back into text.
 | `morse <string> ...` | strings | Encode each argument string to Morse. |
 | `morse -d` | none | Read Morse from stdin and decode to text. |
 | `morse -d <string> ...` | strings | Decode each Morse argument to text. |
-| `morse -s` | … | Print `dit`/`daw` instead of `.` / `-`. |
+| `morse -s` | … | Print `.` / `-` instead of the default `dit`/`daw`. |
 
 ## Rules & Invariants
 
@@ -41,9 +41,9 @@ Encode text into International Morse code, or decode Morse code back into text.
    - Supported punctuation maps via `other[]`.
    - Unsupported characters are silently ignored.
 2. **Output format (`show()`).**
-   - Default: prints each Morse symbol on its own line as ` .` / ` -` sequences.
-   - With `-s`: prints ` dit` / ` daw` sequences.
-   - After encoding stdin, the program emits the Morse prosign `...-.-` (SK) on its own line.
+   - Default: prints each Morse symbol on its own line as ` dit` / ` daw` words (e.g. ` dit daw` for `A`).
+   - With `-s`: prints the symbol as literal dots and dashes after one space (e.g. ` .-`).
+   - After encoding stdin or the argument strings, the program emits the Morse prosign `...-.-` (SK) on its own line.
 3. **Decoding (`decode()`).**
    - Reads tokens of `.` and `-`.
    - Compares against `digit[]`, `alph[]`, and `other[]`.

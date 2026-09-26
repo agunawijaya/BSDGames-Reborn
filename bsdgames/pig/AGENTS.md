@@ -17,7 +17,10 @@ For repository-wide instructions, see the **root
 
 ## 2. Port Status
 
-- **Current status:** 🟠 In Progress — documentation phase.
+- **Current status:** 📖 Docs only — port **skipped** by
+  [`docs/decisions/pig-001-skip-port.md`](./docs/decisions/pig-001-skip-port.md)
+  (owner's decision, 2026-09-26). Do not start a port unless a new ADR
+  supersedes it.
 - **Owner:** Agun.
 - **Baseline released?** No.
 
@@ -39,7 +42,8 @@ pig/
 
 ## 4. Design Decisions Specific to `pig`
 
-*No per-game overrides yet.*
+- [`docs/decisions/pig-001-skip-port.md`](./docs/decisions/pig-001-skip-port.md) — skip the port; the program is a museum piece in the
+  Arcade Hall (accepted 2026-09-26).
 
 ## 5. Gotchas & Non-Obvious Notes
 

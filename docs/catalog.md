@@ -168,7 +168,7 @@ mindmap
 | Utility | Description |
 |---|---|
 | **fortune** | Displays a random quote / joke / proverb — a Unix cultural icon. |
-| **countmail** | Counts new email in your mailbox. |
+| **countmail** | Counts the messages in your mailbox. |
 | **pom** | Displays the current phase of the moon. |
 
 ## Administration (not a game)

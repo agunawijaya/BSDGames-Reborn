@@ -42,7 +42,7 @@ printf "TEST\n" | banner
 banner A~B
 ```
 
-**Expected:** `~` renders as blank space between `A` and `B`.
+**Expected:** No banner is printed; stderr shows `banner: The character '~' is not in my character set` and the exit status is `1`.
 
 ## Scenario 6: Long Message
 

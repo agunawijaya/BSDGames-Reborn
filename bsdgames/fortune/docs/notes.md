@@ -13,7 +13,7 @@ The binary `.dat` file header occupies exactly **24 bytes**:
 +-------------------------------------------------------------+
 | Byte Range | Type       | Field Name     | Description      |
 +------------+------------+----------------+------------------+
-|  00 - 03   | uint32_t   | str_version    | Version (1 or 2) |
+|  00 - 03   | uint32_t   | str_version    | VERSION = 1      |
 |  04 - 07   | uint32_t   | str_numstr     | String count (N) |
 |  08 - 11   | uint32_t   | str_longlen    | Max string bytes |
 |  12 - 15   | uint32_t   | str_shortlen   | Min string bytes |
@@ -25,9 +25,9 @@ Total Fixed Header Size: 24 bytes (0x18)
 ```
 
 ### Table Offset Calculation
-Following the 24-byte header, the file contains $(N + 1)$ 32-bit seek pointers:
-$$\text{Seek Address of String } i = 24 + (i \times 4) \quad \text{bytes}$$
-$$\text{Seek Address of End of String } i = 24 + ((i + 1) \times 4) \quad \text{bytes}$$
+Following the 24-byte header, the file contains $(N + 1)$ 64-bit big-endian seek pointers:
+$$\text{Seek Address of String } i = 24 + (i \times 8) \quad \text{bytes}$$
+$$\text{Seek Address of End of String } i = 24 + ((i + 1) \times 8) \quad \text{bytes}$$
 
 ---
 

@@ -121,10 +121,12 @@ Piping `fortune` into `cowsay` and `lolcat`:
 fortune | cowsay
 ```
 ```
- _________________________________________
-/ You will be recognized and honored as a \
-\ fitting leader.                         /
- -----------------------------------------
+ ___________________________________
+/ Trying to define yourself is like \
+| trying to bite your own teeth.    |
+|                                   |
+\ -- Alan Watts                     /
+ -----------------------------------
         \   ^__^
          \  (oo)\_______
             (__)\       )\/\

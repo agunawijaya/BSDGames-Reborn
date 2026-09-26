@@ -1,5 +1,7 @@
 # `bcd` — Original → Port Diff Log
 
+> **No port is planned** — see [ADR bcd-001](./decisions/bcd-001-skip-port.md) (2026-09-26). The "port" side of this log records a plan that was not carried out.
+
 > Feature-by-feature comparison of the original BSD `bcd` and the modern port.
 
 ---

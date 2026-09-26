@@ -34,8 +34,8 @@ Press RETURN to continue the drill.
 - **Add multiplication:** `arithmetic -o +-\*x`.
 - **Note division:** the problem `7 / 3 =` expects the integer
   quotient `2`, not the remainder.
-- **Quit:** press Ctrl-C or Ctrl-D. The final score is printed on the
-  way out.
+- **Quit:** press Ctrl-C to print the final score on the way out, or
+  Ctrl-D (end-of-file) to leave without it.
 
 ## Scoring Mechanism
 

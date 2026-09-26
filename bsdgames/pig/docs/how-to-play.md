@@ -12,7 +12,7 @@ Translate English text into Pig Latin.
 
 ```
 $ echo "Hello world" | pig
-elloHay orldway
+Ellohay orldway
 
 $ cat report.txt | pig > report-pig.txt
 ```

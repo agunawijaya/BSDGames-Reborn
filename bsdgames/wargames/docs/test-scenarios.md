@@ -35,7 +35,7 @@ Manual verification scripts.
 
 1. Run `wargames`.
 2. Type `R@b ots!` and press Enter.
-3. **Expected:** the sanitized lookup name is `Rbots`; because it is
+3. **Expected:** the sanitized lookup name is `bots`; because it is
    unlikely to exist, the quote is printed.
 
 ## Sign-Off Template

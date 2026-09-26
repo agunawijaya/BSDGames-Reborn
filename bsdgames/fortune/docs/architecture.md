@@ -17,7 +17,7 @@ vattam/BSDGames/tree/master/fortune/
 │   └── pathnames.h.in      # Default directory paths (/usr/share/games/fortune)
 │
 ├── strfile/                # Binary index compiler
-│   ├── strfile.c           # Two-pass delimiter parser, offset table builder, endian conversion
+│   ├── strfile.c           # Single-pass delimiter parser, offset table builder, endian conversion
 │   ├── strfile.h           # Binary STRFILE header struct definition and flag macros
 │   └── strfile.8           # System administrator manual page
 │
@@ -27,7 +27,7 @@ vattam/BSDGames/tree/master/fortune/
 └── datfiles/               # Authentic BSD quotation databases
     ├── fortunes            # Standard family-friendly quotes & aphorisms
     ├── fortunes2           # Extended aphorisms
-    └── fortunes-o.real     # ROT13-obfuscated offensive/risqué maxims
+    └── fortunes-o.real     # Offensive/risqué maxims in plain text (the build ROT13s them into fortunes-o)
 ```
 
 ---
@@ -38,9 +38,8 @@ vattam/BSDGames/tree/master/fortune/
 flowchart TD
     subgraph COMPILATION ["1. Index Compilation Phase (strfile)"]
         TXT["Raw Text File (quotes.txt)<br/>Delimited by '%'"] --> STRFILE["strfile Compiler<br/>strfile.c:main()"]
-        STRFILE --> PASS1["Pass 1: Scan Delimiters<br/>Count quotes, find min/max length"]
-        PASS1 --> PASS2["Pass 2: Build Offset Array<br/>Store ftell() byte positions"]
-        PASS2 --> WRITE_DAT["Write Binary Header + Offsets<br/>strfile.c:write_header()<br/>generates quotes.dat"]
+        STRFILE --> SCAN["One fgets() loop<br/>Record each ftell() offset · count quotes<br/>track min/max length"]
+        SCAN --> WRITE_DAT["Write Binary Header + Offsets<br/>strfile.c:main() · fwrite_be_offt()<br/>generates quotes.dat"]
     end
 
     subgraph RUNTIME ["2. Runtime Selection Phase (fortune)"]
@@ -70,21 +69,23 @@ flowchart TD
 
 ## 3. High-Performance $O(1)$ Retrieval (`fortune.c:get_fort`)
 
-In `fortune.c` ([`fortune.c:1050`](https://github.com/vattam/BSDGames/tree/master/fortune/fortune/fortune.c#L1050)),
+In `fortune.c` ([`fortune.c:1031-1035`](https://github.com/vattam/BSDGames/tree/master/fortune/fortune/fortune.c#L1031)),
 random quotation extraction is completely independent of database size:
 
 1. **Table Offset Seek:**
    To retrieve quotation $i$, `fortune` seeks directly into the `.dat` file:
    ```c
-   /* Seek directly to the 32-bit offset for string i */
-   fseek(dat_fp, sizeof(STRFILE) + (i * sizeof(uint32_t)), SEEK_SET);
-   fread(&offset, sizeof(uint32_t), 1, dat_fp);
-   offset = ntohl(offset); /* Convert from network byte order */
+   /* Seek directly to the 64-bit offsets of string i and string i+1 */
+   (void) lseek(fp->datfd,
+                (off_t) (sizeof fp->tbl + fp->pos * sizeof Seekpts[0]), SEEK_SET);
+   read(fp->datfd, Seekpts, sizeof Seekpts);   /* u_int64_t Seekpts[2] */
+   BE64TOH(Seekpts[0]);                        /* Convert from big-endian (network) order */
+   BE64TOH(Seekpts[1]);
    ```
 2. **Text File Seek:**
    With the exact byte position known, `fortune` jumps directly to that byte in the text file:
    ```c
-   fseek(txt_fp, offset, SEEK_SET);
+   (void) fseek(fp->inf, (long)Seekpts[0], SEEK_SET);
    /* Read until the delimiter character ('%') or next offset */
    ```
 
@@ -93,16 +94,19 @@ one million entries takes **under 1 millisecond**.
 
 ---
 
-## 4. Two-Pass Compiler Architecture (`strfile.c`)
+## 4. Single-Pass Compiler Architecture (`strfile.c`)
 
-In `strfile.c` ([`strfile.c:110`](https://github.com/vattam/BSDGames/tree/master/fortune/strfile/strfile.c#L110)),
+In `strfile.c` ([`strfile.c:211-238`](https://github.com/vattam/BSDGames/tree/master/fortune/strfile/strfile.c#L211)),
 Ken Arnold avoided loading the entire text file into RAM:
 
-- **Pass 1:** Scans the text file sequentially, counting delimiters (`%`) to determine total string
-  count $N$, finding the lengths of the longest and shortest strings (`str_longlen`, `str_shortlen`).
-- **Pass 2:** Allocates an array of $N+1$ `uint32_t` pointers, records the exact `ftell()` offset of
-  each quotation, converts integers to network byte order using `htonl()`, and flushes the header
-  and offset table to disk.
+- **One `fgets` loop** (`strfile.c:211-238`) scans the text file sequentially. At each delimiter
+  (`%`) it records the exact `ftell()` offset of the next quotation, counts the strings to determine
+  $N$, and tracks the lengths of the longest and shortest strings (`str_longlen`, `str_shortlen`).
+  With `-o` or `-r` the offsets go into an array of $N+1$ `off_t` pointers to be sorted or shuffled;
+  otherwise each is written out at once, after space reserved for the header.
+- **After the loop,** it converts the header fields to network byte order with its own `h2nl()`, and
+  flushes the header (and, with `-o` or `-r`, the offset table) to disk, each offset as a 64-bit
+  big-endian number (`fwrite_be_offt()`).
 
 ---
 

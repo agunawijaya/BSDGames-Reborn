@@ -22,11 +22,11 @@ S \models \mathcal{R} & \text{if Regex Match Active}
 ## 2. Formal Binary `STRFILE` Header Layout (`strfile.h`)
 
 The compiled index file (`.dat`) starts with a fixed-size header struct followed by an array of
-32-bit seek offsets:
+64-bit big-endian seek offsets:
 
 ```
 Byte Offset:
-00 - 03: [ uint32_t str_version  ]  = Version number (currently 1 or 2)
+00 - 03: [ uint32_t str_version  ]  = Version number (VERSION = 1)
 04 - 07: [ uint32_t str_numstr   ]  = Number of indexed strings in file (N)
 08 - 11: [ uint32_t str_longlen  ]  = Length in bytes of the longest string
 12 - 15: [ uint32_t str_shortlen ]  = Length in bytes of the shortest string
@@ -34,7 +34,7 @@ Byte Offset:
 20 - 20: [ char     str_delim    ]  = Delimiter character (typically '%')
 21 - 23: [ char     str_pad[3]   ]  = 3-byte structure padding / alignment
 --------------------------------------------------------------------------------
-24 - End: Array of (N + 1) uint32_t Seek Offsets:
+24 - End: Array of (N + 1) 64-bit big-endian Seek Offsets (8 bytes each):
           Table[0] = Byte offset of string 0
           Table[1] = Byte offset of string 1
           ...

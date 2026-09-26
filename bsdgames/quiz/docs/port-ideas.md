@@ -1,5 +1,7 @@
 # `quiz` — Port Ideas
 
+> **No port is planned** — see [ADR quiz-001](./decisions/quiz-001-skip-port.md) (2026-09-26). These ideas are kept as the record of what a port could have been.
+
 `quiz` is a content-first drill program. Modernisation means better
 content authoring, richer UI, and smarter learning algorithms.
 

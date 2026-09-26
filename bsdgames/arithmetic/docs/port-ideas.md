@@ -1,5 +1,7 @@
 # `arithmetic` — Port Ideas
 
+> **No port is planned** — see [ADR arithmetic-001](./decisions/arithmetic-001-skip-port.md) (2026-09-26). These ideas are kept as the record of what a port could have been.
+
 `arithmetic` is a simple but proven educational game. Modernisation
 means making it more engaging, accessible, and analytically useful.
 

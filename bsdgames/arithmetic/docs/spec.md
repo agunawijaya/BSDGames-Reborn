@@ -50,7 +50,8 @@ speed.
    numbers.
 10. After every 20 problems, statistics are printed and the program
     waits for a newline before continuing.
-11. EOF or `SIGINT` ends the session and prints final statistics.
+11. EOF ends the session at once, printing only a newline; `SIGINT` prints
+    the final statistics, then exits.
 
 ## RNG Usage
 

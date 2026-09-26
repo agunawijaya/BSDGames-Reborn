@@ -4,7 +4,7 @@
 > obscure facts.
 
 **Category:** Puzzle & Word Games  
-**Status:** 🟠 In Progress — documentation done, awaiting language ADR  
+**Status:** 📖 Docs only — port skipped by [ADR quiz-001](./docs/decisions/quiz-001-skip-port.md) (owner's decision, 2026-09-26)  
 **Original author(s):** Jim R. Oldroyd, Keith Gabryelski  
 **First released:** BSD 4.3 (1991)
 
@@ -12,7 +12,7 @@
 
 ## About This Folder
 
-This folder is the modernised port of **`quiz`** from the original
+This folder documents **`quiz`** from the original
 BSDGames package. `quiz` is a data-driven trivia drill: it reads
 question files organized by categories and asks the player to supply
 one category from another. It is a self-contained learning artifact —
@@ -35,9 +35,9 @@ code + history + design record + technical breakdown.
 | [`docs/lineage.md`](./docs/lineage.md) | Genre siblings and modern descendants |
 | [`docs/references.md`](./docs/references.md) | Sources & citations |
 
-## Running the Port
+## Running the Original
 
-*(Add build/run instructions once implementation exists.)*
+*No port is planned — see [ADR quiz-001](./docs/decisions/quiz-001-skip-port.md). The example below is the original program.*
 
 ```
 $ quiz

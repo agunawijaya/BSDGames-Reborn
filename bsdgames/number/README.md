@@ -3,7 +3,7 @@
 > **Turn digits into English words — a tiny spoken-number utility.**
 
 **Category:** Utility / Text
-· **Status:** 🟠 In Progress
+· **Status:** 📖 Docs only — port skipped by [ADR number-001](./docs/decisions/number-001-skip-port.md) (owner's decision, 2026-09-26)
 · **Original author(s):** Unknown (UC Berkeley)
 · **First released:** 1988 (4.3BSD)
 
@@ -11,7 +11,7 @@
 
 ## About This Folder
 
-This folder is the modernised port of **`number`** from the original BSDGames package. It is a self-contained learning artifact — code + history + design record + technical breakdown.
+This folder documents **`number`** from the original BSDGames package. It is a self-contained learning artifact — code + history + design record + technical breakdown.
 
 ## Documentation
 
@@ -30,9 +30,9 @@ This folder is the modernised port of **`number`** from the original BSDGames pa
 | [`docs/lineage.md`](./docs/lineage.md) | Genre siblings and modern descendants |
 | [`docs/references.md`](./docs/references.md) | Sources & citations |
 
-## Running the Port
+## Running the Original
 
-*(Add build/run instructions once implementation exists.)*
+*No port is planned — see [ADR number-001](./docs/decisions/number-001-skip-port.md). The example below is the original program.*
 
 ```
 $ number 12345

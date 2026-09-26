@@ -17,7 +17,7 @@ AFAIK: as far as I know
 
 ```
 $ wtf is RTFM
-RTFM: read the fuckin' manual
+RTFM: read the fine/fucking manual
 ```
 
 **Expected:** `is` ignored, expansion printed, exit code `0`.

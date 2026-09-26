@@ -29,19 +29,21 @@ seven.
 ...
 forty-two.
 ...
-one thousand one.
+one thousand.
+one.
 ```
 
 Read from standard input:
 
 ```sh
 $ echo 2024 | number
-two thousand twenty-four.
+two thousand.
+twenty-four.
 ```
 
 ## The `-l` Flag
 
-The `-l` (line) flag produces output on a single line without sentence-final periods, which is useful for piping into other programs.
+The `-l` (line) flag produces output on a single line without sentence-final periods (a fraction's suffix still ends in `.` and is followed by an empty line), which is useful for piping into other programs.
 
 ```sh
 $ number -l 12345
@@ -52,7 +54,7 @@ twelve thousand three hundred forty-five
 
 - Decimal digits only, with optional leading `-` and a single `.` for fractions.
 - Maximum 65 digits for the integer part and 65 digits for the fractional part.
-- Negative numbers are prefixed with `minus`.
+- Negative numbers are prefixed with `minus` when read from stdin or given after `--` (`number -- -5`); a bare `number -5` is parsed as an option and prints the usage message.
 - Embedded whitespace or multiple decimal points produce an error.
 
 ## How to "Win"
@@ -63,7 +65,7 @@ There is no win condition. The satisfying output is a correctly spelled English 
 
 - **Use `-l` for scripts:** The single-line format is easier to parse or concatenate.
 - **Batch conversions:** `cat prices.txt | number` converts a whole list.
-- **Fractions:** `number 0.5` → `five tenths.`; `number 0.01` → `one hundredth.`
+- **Fractions:** `number 0.5` → `five.` / `tenths.`; `number 0.01` → `one.` / `hundredth.` (one piece per line)
 - **Listen for hyphenation:** `21` becomes `twenty-one`, `101` becomes `one hundred one`.
 
 ## Scoring Mechanism
@@ -80,8 +82,8 @@ There are no difficulty modes. The only runtime option is `-l`.
 
 | Flag | Effect |
 |---|---|
-| (none) | Sentence-style output with `...` separators and final period |
-| `-l` | Single-line output, no periods |
+| (none) | One line per 10^3 magnitude, each ending in a period; `...` between inputs |
+| `-l` | Each number on a single line, no periods (a fraction's suffix keeps its `.`); `...` still between inputs |
 
 ## See Also
 

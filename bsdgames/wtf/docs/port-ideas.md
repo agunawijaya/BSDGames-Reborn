@@ -1,5 +1,7 @@
 # `wtf` — Port Ideas
 
+> **No port is planned** — see [ADR wtf-001](./decisions/wtf-001-skip-port.md) (2026-09-26). These ideas are kept as the record of what a port could have been.
+
 `wtf` is a utility, not a game, so "modernisation" means rethinking how
 people look up jargon today while keeping the original's blunt charm.
 
@@ -60,7 +62,7 @@ Not applicable as a competitive game, but multiplayer could appear as:
 
 ## Open Questions
 
-- Should the port ship with the original 252-entry database, expand it,
+- Should the port ship with the original 250-entry database, expand it,
   or make it user-extensible by default?
 - Is there value in preserving the `whatis(1)` fallback, or should the
   port rely entirely on its own database?

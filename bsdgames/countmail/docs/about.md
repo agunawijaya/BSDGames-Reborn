@@ -1,6 +1,6 @@
 # About `countmail`
 
-> **`countmail`** — a tiny shell script that counts your unread mail
+> **`countmail`** — a tiny shell script that counts the messages in your mailbox
 > and shouts the answer at you. Obnoxiously.
 
 ---

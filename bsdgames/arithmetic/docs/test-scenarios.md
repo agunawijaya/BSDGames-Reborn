@@ -16,7 +16,7 @@ Right!
 ```
 
 **Expected:** Two Right! responses, then score screen after 20
-questions or EOF. Exit `0`.
+questions; EOF exits without it. Exit `0`.
 
 ## Scenario 2: Wrong Answer Triggers Penalty
 

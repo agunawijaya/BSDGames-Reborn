@@ -8,8 +8,9 @@
 ## What Is `wargames`?
 
 `wargames` is not really a game — it is a one-joke shell-script
-Easter egg. Run it and the computer asks the famous line from the
-1983 film *WarGames*: "Would you like to play a game?" If you name a
+Easter egg. Run it and the script asks "Would you like to play a
+game?" — a nod to the 1983 film *WarGames*, whose computer the man
+page quotes as asking "Shall we play a game?". If you name a
 game that is installed under `/usr/games/`, the script clears the
 screen and launches it. If you name something that does not exist, it
 replies with the film's closing observation:

@@ -1,5 +1,7 @@
 # `morse` — Port Design Ideas
 
+> **No port is planned** — see [ADR morse-001](./decisions/morse-001-skip-port.md) (2026-09-26). These ideas are kept as the record of what a port could have been.
+
 > Modernisation brainstorm for the `morse` utility.
 
 ---

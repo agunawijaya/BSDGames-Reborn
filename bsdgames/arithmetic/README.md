@@ -5,7 +5,7 @@
 > spots.
 
 **Category:** Puzzle & Word Games  
-**Status:** 🟠 In Progress — documentation done, awaiting language ADR  
+**Status:** 📖 Docs only — port skipped by [ADR arithmetic-001](./docs/decisions/arithmetic-001-skip-port.md) (owner's decision, 2026-09-26)  
 **Original author(s):** Eamonn McManus (Trinity College Dublin)  
 **First released:** BSD 4.3 (1989)
 
@@ -13,7 +13,7 @@
 
 ## About This Folder
 
-This folder is the modernised port of **`arithmetic`** from the
+This folder documents **`arithmetic`** from the
 original BSDGames package. `arithmetic` is a flash-card-style drill
 for basic math. It asks problems, waits for answers, and biases future
 questions toward the numbers you get wrong. It is a self-contained
@@ -37,9 +37,9 @@ breakdown.
 | [`docs/lineage.md`](./docs/lineage.md) | Genre siblings and modern descendants |
 | [`docs/references.md`](./docs/references.md) | Sources & citations |
 
-## Running the Port
+## Running the Original
 
-*(Add build/run instructions once implementation exists.)*
+*No port is planned — see [ADR arithmetic-001](./docs/decisions/arithmetic-001-skip-port.md). The example below is the original program.*
 
 ```
 $ arithmetic

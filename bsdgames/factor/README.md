@@ -3,7 +3,7 @@
 > **Factor integers into primes — fast, tiny, and surprisingly satisfying.**
 
 **Category:** Utility / Mathematics
-· **Status:** 🟠 In Progress
+· **Status:** 📖 Docs only — port skipped by [ADR factor-001](./docs/decisions/factor-001-skip-port.md) (owner's decision, 2026-09-26)
 · **Original author(s):** Landon Curt Noll
 · **First released:** 1989 (4.3BSD-Reno)
 
@@ -11,7 +11,7 @@
 
 ## About This Folder
 
-This folder is the modernised port of **`factor`** from the original BSDGames package. It is a self-contained learning artifact — code + history + design record + technical breakdown.
+This folder documents **`factor`** from the original BSDGames package. It is a self-contained learning artifact — code + history + design record + technical breakdown.
 
 ## Documentation
 
@@ -30,9 +30,9 @@ This folder is the modernised port of **`factor`** from the original BSDGames pa
 | [`docs/lineage.md`](./docs/lineage.md) | Genre siblings and modern descendants |
 | [`docs/references.md`](./docs/references.md) | Sources & citations |
 
-## Running the Port
+## Running the Original
 
-*(Add build/run instructions once implementation exists.)*
+*No port is planned — see [ADR factor-001](./docs/decisions/factor-001-skip-port.md). The example below is the original program.*
 
 ```
 $ factor 1234567890

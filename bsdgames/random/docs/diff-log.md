@@ -1,5 +1,7 @@
 # `random` — Original → Port Diff Log
 
+> **No port is planned** — see [ADR random-001](./decisions/random-001-skip-port.md) (2026-09-26). The "port" side of this log records a plan that was not carried out.
+
 > Feature-by-feature comparison of the original BSD `random` and the modern port.
 
 ---

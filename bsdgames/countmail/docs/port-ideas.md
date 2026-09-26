@@ -1,5 +1,7 @@
 # `countmail` — Port Ideas
 
+> **No port is planned** — see [ADR countmail-001](./decisions/countmail-001-skip-port.md) (2026-09-26). These ideas are kept as the record of what a port could have been.
+
 `countmail` is a joke utility, so modernisation means preserving the
 joke while making it useful — or funnier — in today's notification
 landscape.

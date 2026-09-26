@@ -3,7 +3,7 @@
 > **Print oversized ASCII banners from the command line.**
 
 **Category:** Utility / Display Toy
-· **Status:** 🟠 In Progress
+· **Status:** 📖 Docs only — port skipped by [ADR banner-001](./docs/decisions/banner-001-skip-port.md) (owner's decision, 2026-09-26)
 · **Original author(s):** Mark Horton
 · **First released:** 1980 (3BSD)
 
@@ -11,7 +11,7 @@
 
 ## About This Folder
 
-This folder is the modernised port of **`banner`** from the original BSDGames package. It is a self-contained learning artifact — code + history + design record + technical breakdown.
+This folder documents **`banner`** from the original BSDGames package. It is a self-contained learning artifact — code + history + design record + technical breakdown.
 
 ## Documentation
 
@@ -30,9 +30,9 @@ This folder is the modernised port of **`banner`** from the original BSDGames pa
 | [`docs/lineage.md`](./docs/lineage.md) | Genre siblings and modern descendants |
 | [`docs/references.md`](./docs/references.md) | Sources & citations |
 
-## Running the Port
+## Running the Original
 
-*(Add build/run instructions once implementation exists.)*
+*No port is planned — see [ADR banner-001](./docs/decisions/banner-001-skip-port.md). The example below is the original program.*
 
 ```
 $ banner HELLO

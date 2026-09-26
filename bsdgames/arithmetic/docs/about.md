@@ -20,14 +20,15 @@ mistakes.
 ## Screenshots
 
 ![First problems](../media/01-start.png)
-*The program starts with addition and subtraction in the 0–10 range.*
+*The program starts with addition and subtraction; this capture was run with `-r 5`, so the numbers stay in the 0–5 range (the default is 0–10).*
 
 ![Wrong answer](../media/02-midgame.png)
 *A wrong answer earns a "What?" and biases future questions toward the
 missed number.*
 
-![Score screen](../media/03-gameover.png)
-*After 20 questions the score and timing summary appear.*
+![Six wrong answers](../media/03-gameover.png)
+*Six wrong answers to the same `4 - 4` (`7`, `1`, `9`, `2`, `3`, `4`), each met only by "What?" —
+the program never reveals the answer. The score and timing summary appear only after 20 problems.*
 
 ## Authors & Publisher
 

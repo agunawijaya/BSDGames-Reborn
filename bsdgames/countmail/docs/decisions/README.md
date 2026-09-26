@@ -3,8 +3,10 @@
 This directory holds Architecture Decision Records (ADRs) specific to
 `countmail` that override or supplement root ADRs.
 
-If no per-game overrides exist, this folder remains empty as per
-[ADR-004](../../../../docs/decisions/004-per-game-doc-taxonomy.md).
+## Existing ADRs
+
+- **[`countmail-001-skip-port.md`](./countmail-001-skip-port.md)** —
+  Skip the port; a museum piece in the Arcade Hall. Accepted 2026-09-26.
 
 See root [`AGENTS.md`](../../../../AGENTS.md) §4 for the ADR format
 and inheritance rules.

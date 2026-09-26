@@ -17,7 +17,7 @@ Cite upstream file:line references only (never local paths). Upstream tree: <htt
 
 ```mermaid
 flowchart TB
-    start[main] --> parse[Parse -w / -d / -t]
+    start[main] --> parse["Parse -w · undocumented -d / -t"]
     parse --> readMsg[Read message from args or stdin]
     readMsg --> render[For each glyph, draw into line buffer]
     render --> scale{Scale with -w?}

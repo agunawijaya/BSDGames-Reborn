@@ -3,15 +3,15 @@
 > **Acronyms, decoded.** Type `wtf is FUBAR` and get an answer.
 
 **Category:** Cryptography / Text-Transform  
-**Status:** 🟠 In Progress — documentation done, awaiting language ADR  
+**Status:** 📖 Docs only — port skipped by [ADR wtf-001](./docs/decisions/wtf-001-skip-port.md) (owner's decision, 2026-09-26)  
 **Original author(s):** Public domain (NetBSD)  
-**First released:** NetBSD 1.5 (1998)
+**First released:** NetBSD 1.5 (in NetBSD CVS since 1999)
 
 ---
 
 ## About This Folder
 
-This folder is the modernised port of **`wtf`** from the original
+This folder documents **`wtf`** from the original
 BSDGames package. `wtf` is not a game in the traditional sense: it is a
 command-line acronym expander that translates chat-room and technical
 shorthand (`AFAIK`, `RTFM`, `FUBAR`) into plain English. It is a
@@ -35,16 +35,16 @@ technical breakdown.
 | [`docs/lineage.md`](./docs/lineage.md) | Genre siblings and modern descendants |
 | [`docs/references.md`](./docs/references.md) | Sources & citations |
 
-## Running the Port
+## Running the Original
 
-*(Add build/run instructions once implementation exists.)*
+*No port is planned — see [ADR wtf-001](./docs/decisions/wtf-001-skip-port.md). The example below is the original program.*
 
 ```
 $ wtf AFAIK
 AFAIK: as far as I know
 
 $ wtf is RTFM
-RTFM: read the fuckin' manual
+RTFM: read the fine/fucking manual
 ```
 
 ## Media

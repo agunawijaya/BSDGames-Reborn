@@ -1,5 +1,7 @@
 # Fortune — Port Modernization Ideas
 
+> **No port is planned** — see [ADR fortune-001](./decisions/fortune-001-skip-port.md) (2026-09-26). These ideas are kept as the record of what a port could have been.
+
 Brainstorming architectural enhancements, database format evolutions, and interactive features
 for the modern spiritual successor of BSD Fortune.
 

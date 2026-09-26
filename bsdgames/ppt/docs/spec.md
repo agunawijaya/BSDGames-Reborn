@@ -25,7 +25,7 @@ Either:
 ## Legal Rules & Invariants
 
 - Encode output is framed by top and bottom `EDGE` lines.
-- Each encoded byte is one row: `|`, bits 7..0, feed hole `.` at position 5 (between bits 5 and 4), `|`.
+- Each encoded byte is one row: `|`, bits 7..0, feed hole `.` at position 5 (between bits 3 and 2), `|`.
 - Set bits print as `o`; unset bits print as space.
 - Decode mode reads rows, locates `.`, and reconstructs the byte from the 8 surrounding positions.
 - Decode mode does not accept command-line arguments.
