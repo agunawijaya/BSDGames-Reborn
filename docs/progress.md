@@ -3,6 +3,8 @@
 Status of all 43 programs. Update this when you claim, start,
 progress, or release a game.
 
+The [BSD Arcade Hall](../arcade-hall/) reads this file to decide what is playable — after changing a port's status, run `npm run manifest` in `arcade-hall/`.
+
 **Status legend:**
 
 - 🔴 **Unclaimed** — no one working on it yet.

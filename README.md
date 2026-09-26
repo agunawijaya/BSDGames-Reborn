@@ -40,6 +40,16 @@ learning artifact**:
   computing history worth preserving.
 - 43 discrete units of work make a rich portfolio of learning.
 
+## Arcade Hall
+
+**[BSD Arcade Hall](./arcade-hall/)** is the project's front door: all 43
+programs in one walkable 3D arcade (with a fast 2D Directory as the
+fallback). Released ports are playable from it; the rest wait under dark
+screens or behind glass, with the reason stated. Run it with
+`cd arcade-hall && npm install && npm run build && npm run serve` — see
+[`arcade-hall/README.md`](./arcade-hall/README.md) and
+[ADR-007](./docs/decisions/007-arcade-hall.md).
+
 ## Documentation Map
 
 - [`docs/catalog.md`](./docs/catalog.md) — All 43 programs by category.

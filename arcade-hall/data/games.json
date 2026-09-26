@@ -1,0 +1,4234 @@
+{
+  "schema": 1,
+  "title": "BSD Arcade Hall",
+  "repo": "https://github.com/agunawijaya/BSDGames-Reborn",
+  "upstream": "https://github.com/vattam/BSDGames",
+  "sources": [
+    "docs/catalog.md",
+    "docs/progress.md",
+    "docs/heritage.md",
+    "docs/timeline.md",
+    "arcade-hall/docs/port-triage.md",
+    "bsdgames/*/README.md",
+    "bsdgames/*/docs/about.md",
+    "bsdgames/*/docs/decisions/",
+    "bsdgames/*/media/*.txt",
+    "bsdgames/*/ports/*/"
+  ],
+  "counts": {
+    "total": 43,
+    "playable": 17,
+    "comingSoon": 9,
+    "notPlanned": 17,
+    "bundleProposed": 0,
+    "ports": 20,
+    "releasedPorts": 20
+  },
+  "categories": [
+    {
+      "id": "adventure-and-rpg",
+      "name": "Adventure & RPG",
+      "heading": "Adventure & RPG",
+      "programs": [
+        "adventure",
+        "battlestar",
+        "hack",
+        "phantasia"
+      ]
+    },
+    {
+      "id": "board-games",
+      "name": "Board Games",
+      "heading": "Board Games",
+      "programs": [
+        "backgammon",
+        "dab",
+        "gomoku",
+        "monop",
+        "sail"
+      ]
+    },
+    {
+      "id": "card-games",
+      "name": "Card Games",
+      "heading": "Card Games",
+      "programs": [
+        "canfield",
+        "cribbage",
+        "fish",
+        "mille"
+      ]
+    },
+    {
+      "id": "puzzle-and-word-games",
+      "name": "Puzzle & Word Games",
+      "heading": "Puzzle & Word Games",
+      "programs": [
+        "arithmetic",
+        "boggle",
+        "hangman",
+        "quiz",
+        "wump"
+      ]
+    },
+    {
+      "id": "arcade-and-action",
+      "name": "Arcade & Action",
+      "heading": "Arcade & Action",
+      "programs": [
+        "hunt",
+        "robots",
+        "snake",
+        "tetris",
+        "worm"
+      ]
+    },
+    {
+      "id": "simulation-and-strategy",
+      "name": "Simulation & Strategy",
+      "heading": "Simulation & Strategy",
+      "programs": [
+        "atc",
+        "trek",
+        "wargames"
+      ]
+    },
+    {
+      "id": "cryptography-text-toys",
+      "name": "Cryptography / Text Toys",
+      "heading": "Cryptography & Text-Transform Toys",
+      "programs": [
+        "caesar",
+        "morse",
+        "pig",
+        "wtf"
+      ]
+    },
+    {
+      "id": "math-number-utilities",
+      "name": "Math / Number Utilities",
+      "heading": "Math & Number Utilities",
+      "programs": [
+        "factor",
+        "number",
+        "primes",
+        "random"
+      ]
+    },
+    {
+      "id": "display-toys",
+      "name": "Display Toys",
+      "heading": "Display Toys & Screensavers",
+      "programs": [
+        "banner",
+        "bcd",
+        "ppt",
+        "rain",
+        "worms"
+      ]
+    },
+    {
+      "id": "fun-fortune-info",
+      "name": "Fun / Fortune / Info",
+      "heading": "Fun / Fortune / Info",
+      "programs": [
+        "fortune",
+        "countmail",
+        "pom"
+      ]
+    },
+    {
+      "id": "administration",
+      "name": "Administration",
+      "heading": "Administration",
+      "programs": [
+        "dm"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "name": "adventure",
+      "category": "Adventure & RPG",
+      "categoryId": "adventure-and-rpg",
+      "description": "The original Colossal Cave Adventure by Will Crowther & Don Woods. Ancestor of the entire interactive fiction genre.",
+      "tagline": "Colossal Cave Adventure — Explore the subterranean labyrinth of Colossal Cave, solve ancient puzzles, and recover 15 legendary treasures in the foundational masterpiece of interactive fiction.",
+      "year": 1976,
+      "yearText": "1976 (PDP-10 FORTRAN), 1977 (C port)",
+      "authors": [
+        "Will Crowther",
+        "Don Woods",
+        "Jim Gillogly"
+      ],
+      "authorsText": "Will Crowther (1975–1976), Don Woods (1976–1977); C translation by Jim Gillogly (1977/1993)",
+      "creditLine": "Will Crowther, Don Woods, Jim Gillogly",
+      "creditSources": {
+        "authors": "bsdgames/adventure/README.md",
+        "year": "bsdgames/adventure/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "AntiGravity & Agun",
+        "complexity": "L",
+        "notes": "Fixed map — walkthrough + world-map required"
+      },
+      "complexity": "L",
+      "owner": "AntiGravity & Agun",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Colossal Cave, the first text adventure; a parser game plays anywhere a keyboard does.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "High"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/adventure/README.md",
+        "about": "bsdgames/adventure/docs/about.md",
+        "howToPlay": "bsdgames/adventure/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/adventure/media/01-welcome-prompt.txt",
+          "png": "bsdgames/adventure/media/01-welcome-prompt.png"
+        },
+        {
+          "txt": "bsdgames/adventure/media/02-opening-scene.txt",
+          "png": "bsdgames/adventure/media/02-opening-scene.png"
+        },
+        {
+          "txt": "bsdgames/adventure/media/03-inside-building.txt",
+          "png": "bsdgames/adventure/media/03-inside-building.png"
+        },
+        {
+          "txt": "bsdgames/adventure/media/04-inventory.txt",
+          "png": "bsdgames/adventure/media/04-inventory.png"
+        },
+        {
+          "txt": "bsdgames/adventure/media/05-xyzzy-teleport.txt",
+          "png": "bsdgames/adventure/media/05-xyzzy-teleport.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Colossal Cave Adventure",
+          "style": "fancy-web",
+          "path": "bsdgames/adventure/ports/fancy-web/",
+          "entry": "bsdgames/adventure/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/adventure/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Canvas 2D",
+            "Web Audio",
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "Canvas 2D · Web Audio · vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/adventure/ports/fancy-web/media/00-how-to-play.png",
+            "bsdgames/adventure/ports/fancy-web/media/00-title-screen.png",
+            "bsdgames/adventure/ports/fancy-web/media/01-start.png",
+            "bsdgames/adventure/ports/fancy-web/media/02-debris-room.png",
+            "bsdgames/adventure/ports/fancy-web/media/03-crystal-bridge.png",
+            "bsdgames/adventure/ports/fancy-web/media/04-maze-variant-1.png",
+            "bsdgames/adventure/ports/fancy-web/media/05-maze-variant-2.png",
+            "bsdgames/adventure/ports/fancy-web/media/06-mountain-king.png",
+            "bsdgames/adventure/ports/fancy-web/media/07-dragons-den.png"
+          ],
+          "hero": "bsdgames/adventure/ports/fancy-web/media/01-start.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun & AntiGravity",
+          "releasedOn": "2026-09-19",
+          "liveUrl": null,
+          "readmeStatus": "🟠 In Progress (Implementation Phase)"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/adventure"
+    },
+    {
+      "name": "battlestar",
+      "category": "Adventure & RPG",
+      "categoryId": "adventure-and-rpg",
+      "description": "A text-based adventure aboard a \"battlestar\" (space warship).",
+      "tagline": "A classic stellar-tropical interactive fiction adventure originally written by David W. Horatio Riggle (1979/1983) on the Cory Hall PDP-11/70 at UC Berkeley.",
+      "year": 1979,
+      "yearText": "1979 / 1983 (4.2BSD)",
+      "authors": [
+        "David W. Horatio Riggle"
+      ],
+      "authorsText": "David W. Horatio Riggle",
+      "creditLine": "David W. Horatio Riggle",
+      "creditSources": {
+        "authors": "bsdgames/battlestar/README.md",
+        "year": "bsdgames/battlestar/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "AntiGravity & Agun",
+        "complexity": "L",
+        "notes": "Fixed map — walkthrough + world-map required"
+      },
+      "complexity": "L",
+      "owner": "AntiGravity & Agun",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "A 275-room Berkeley adventure with a day/night world and a dogfight; nothing in it needs Unix.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "adventure (genre only)",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/battlestar/README.md",
+        "about": "bsdgames/battlestar/docs/about.md",
+        "howToPlay": "bsdgames/battlestar/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/battlestar/media/01-start.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/battlestar/media/02-flight.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/battlestar/media/03-victory.txt",
+          "png": null
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Battlestar — Pajamas to Paradise",
+          "style": "fancy-web",
+          "path": "bsdgames/battlestar/ports/fancy-web/",
+          "entry": "bsdgames/battlestar/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/battlestar/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Three.js (vendored)",
+            "Canvas 2D",
+            "Web Audio",
+            "vanilla JS",
+            "zero build",
+            "zero raster"
+          ],
+          "techSummary": "Three.js (vendored) · Canvas 2D · Web Audio · vanilla JS · zero build · zero raster",
+          "webgl": true,
+          "zeroRaster": true,
+          "screenshots": [
+            "bsdgames/battlestar/ports/fancy-web/media/01-ui-village.png",
+            "bsdgames/battlestar/ports/fancy-web/media/02-ship-stateroom.png",
+            "bsdgames/battlestar/ports/fancy-web/media/03-ship-landing-bay-alert.png",
+            "bsdgames/battlestar/ports/fancy-web/media/04-space-orbit.png",
+            "bsdgames/battlestar/ports/fancy-web/media/05-dogfight.png",
+            "bsdgames/battlestar/ports/fancy-web/media/06-air-day.png",
+            "bsdgames/battlestar/ports/fancy-web/media/07-air-night.png",
+            "bsdgames/battlestar/ports/fancy-web/media/08-coast-day.png",
+            "bsdgames/battlestar/ports/fancy-web/media/09-coast-night.png",
+            "bsdgames/battlestar/ports/fancy-web/media/10-forest-day.png",
+            "bsdgames/battlestar/ports/fancy-web/media/11-forest-night.png",
+            "bsdgames/battlestar/ports/fancy-web/media/12-cave-lantern.png",
+            "bsdgames/battlestar/ports/fancy-web/media/13-cave-darkness.png",
+            "bsdgames/battlestar/ports/fancy-web/media/14-finale-throne.png",
+            "bsdgames/battlestar/ports/fancy-web/media/15-hints.png",
+            "bsdgames/battlestar/ports/fancy-web/media/16-override-map.png",
+            "bsdgames/battlestar/ports/fancy-web/media/17-no-gpu-low.png",
+            "bsdgames/battlestar/ports/fancy-web/media/18-no-webgl-text.png"
+          ],
+          "hero": "bsdgames/battlestar/ports/fancy-web/media/01-ui-village.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-24",
+          "liveUrl": null,
+          "readmeStatus": "Active (v1)"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/battlestar"
+    },
+    {
+      "name": "hack",
+      "category": "Adventure & RPG",
+      "categoryId": "adventure-and-rpg",
+      "description": "Explore the Dungeons of Doom — ancestor of the roguelike genre (later evolved into NetHack).",
+      "tagline": "The iconic display-oriented Dungeons & Dragons roguelike originally created by Jay Fenlason, Kenny Woodland, Mike Thome, and Jon Payne (1982–1984), massively expanded by Andries Brouwer (CWI Amsterdam, 1984–1985), and distributed in 4.3BSD. The direct historical ancestor of NetHack.",
+      "year": 1982,
+      "yearText": "1982–1985 (integrated into 4.3BSD in 1986)",
+      "authors": [
+        "Jay Fenlason",
+        "Kenny Woodland",
+        "Mike Thome",
+        "Jon Payne",
+        "Andries Brouwer"
+      ],
+      "authorsText": "Jay Fenlason, Kenny Woodland, Mike Thome, Jon Payne (original authors); Andries Brouwer (major expansion & rewrite)",
+      "creditLine": "Jay Fenlason, Kenny Woodland, Mike Thome et al.",
+      "creditSources": {
+        "authors": "bsdgames/hack/README.md",
+        "year": "bsdgames/hack/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "AntiGravity & Agun",
+        "complexity": "XL",
+        "notes": "Roguelike; procedural map; ancestor of NetHack"
+      },
+      "complexity": "XL",
+      "owner": "AntiGravity & Agun",
+      "state": "coming-soon",
+      "triage": {
+        "outcome": "PORT",
+        "proposed": false,
+        "reason": "The roguelike ancestor of NetHack; curses and save files map directly onto a browser.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "High"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/hack/README.md",
+        "about": "bsdgames/hack/docs/about.md",
+        "howToPlay": "bsdgames/hack/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/hack/media/01-dungeon.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/hack/media/02-shop.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/hack/media/03-death.txt",
+          "png": null
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/hack"
+    },
+    {
+      "name": "phantasia",
+      "category": "Adventure & RPG",
+      "categoryId": "adventure-and-rpg",
+      "description": "Multi-user, inter-terminal fantasy RPG. Multiple players share the same world; they can meet, chat, and battle player-vs-player.",
+      "tagline": "A persistent, multi-terminal, character-driven fantasy RPG from AT&T Bell Labs, 1986. Roll up a magic-user or a dwarf, wander a Cartesian world, cast spells, fight monsters — and meet other players in real time on the same machine.",
+      "year": 1986,
+      "yearText": "~1986–1987",
+      "authors": [
+        "Edward A. Estes"
+      ],
+      "authorsText": "Edward A. Estes, AT&T (1986)",
+      "creditLine": "Edward A. Estes",
+      "creditSources": {
+        "authors": "bsdgames/phantasia/README.md",
+        "year": "bsdgames/phantasia/README.md"
+      },
+      "multiplayer": "network",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Claude)",
+        "complexity": "XL",
+        "notes": "Docs done (screenshots pending). Multi-user persistent — networking design required"
+      },
+      "complexity": "XL",
+      "owner": "Agun (Claude)",
+      "state": "coming-soon",
+      "triage": {
+        "outcome": "PORT",
+        "proposed": false,
+        "reason": "A 1986 proto-MMO; the shared world file becomes a small server, the single-player game runs offline.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "Partial",
+          "overlap": "—",
+          "history": "High"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/phantasia/README.md",
+        "about": "bsdgames/phantasia/docs/about.md",
+        "howToPlay": "bsdgames/phantasia/docs/how-to-play.md"
+      },
+      "captures": [],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/phantasia"
+    },
+    {
+      "name": "backgammon",
+      "category": "Board Games",
+      "categoryId": "board-games",
+      "description": "Classic backgammon. Supports both a computer opponent and two-human mode (-n).",
+      "tagline": null,
+      "year": 1980,
+      "yearText": "Alan Char (University of California, Berkeley CSRG, 1980)",
+      "authors": [
+        "Alan Char"
+      ],
+      "authorsText": "Alan Char (University of California, Berkeley CSRG, 1980).",
+      "creditLine": "Alan Char",
+      "creditSources": {
+        "authors": "bsdgames/backgammon/README.md",
+        "year": "bsdgames/backgammon/README.md"
+      },
+      "multiplayer": "hot-seat",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "AntiGravity & Agun",
+        "complexity": "M",
+        "notes": "30 checkers; doubling cube; teachgammon; odds engine"
+      },
+      "complexity": "M",
+      "owner": "AntiGravity & Agun",
+      "state": "coming-soon",
+      "triage": {
+        "outcome": "PORT",
+        "proposed": false,
+        "reason": "A complete board game with an AI and a tutor mode; hot-seat play is natural in a browser.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/backgammon/README.md",
+        "about": "bsdgames/backgammon/docs/about.md",
+        "howToPlay": "bsdgames/backgammon/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/backgammon/media/01-board.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/backgammon/media/02-doubling.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/backgammon/media/03-bearoff.txt",
+          "png": null
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/backgammon"
+    },
+    {
+      "name": "dab",
+      "category": "Board Games",
+      "categoryId": "board-games",
+      "description": "Dots and Boxes. Flag -p hh selects two human players.",
+      "tagline": "Dots and Boxes. Draw lines, complete boxes, and out-score the computer or a friend.",
+      "year": 2003,
+      "yearText": "NetBSD 2003",
+      "authors": [
+        "Christos Zoulas"
+      ],
+      "authorsText": "Christos Zoulas",
+      "creditLine": "Christos Zoulas",
+      "creditSources": {
+        "authors": "bsdgames/dab/README.md",
+        "year": "bsdgames/dab/README.md"
+      },
+      "multiplayer": "hot-seat",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Kimi)",
+        "complexity": "S",
+        "notes": "Docs done; ready to implement (ADR-005 accepted)"
+      },
+      "complexity": "S",
+      "owner": "Agun (Kimi)",
+      "state": "coming-soon",
+      "triage": {
+        "outcome": "PORT",
+        "proposed": false,
+        "reason": "Dots and Boxes with human/computer seats in any combination; a tidy two-player game.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Low"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/dab/README.md",
+        "about": "bsdgames/dab/docs/about.md",
+        "howToPlay": "bsdgames/dab/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/dab/media/01-start.txt",
+          "png": "bsdgames/dab/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/dab/media/02-midgame.txt",
+          "png": "bsdgames/dab/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/dab/media/03-gameover.txt",
+          "png": "bsdgames/dab/media/03-gameover.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/dab"
+    },
+    {
+      "name": "gomoku",
+      "category": "Board Games",
+      "categoryId": "board-games",
+      "description": "Gomoku — five-in-a-row. Flag -u for user-vs-user.",
+      "tagline": "Get five in a row before your opponent does. Sounds simple. Try beating the built-in AI.",
+      "year": 1994,
+      "yearText": "1994 (4.4BSD-era)",
+      "authors": [
+        "Ralph Campbell"
+      ],
+      "authorsText": "Ralph Campbell (contributed to UC Berkeley, 1994)",
+      "creditLine": "Ralph Campbell",
+      "creditSources": {
+        "authors": "bsdgames/gomoku/README.md",
+        "year": "bsdgames/gomoku/README.md"
+      },
+      "multiplayer": "hot-seat",
+      "canonical": {
+        "status": {
+          "emoji": "🟢",
+          "key": "released",
+          "label": "Released"
+        },
+        "owner": "Agun",
+        "complexity": "M",
+        "notes": "Released 2026-09-17 — canonical docs complete + fancy-web port at Released status (see Port Tracking)."
+      },
+      "complexity": "M",
+      "owner": "Agun",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Five in a row with a readable heuristic AI and hot-seat mode.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/gomoku/README.md",
+        "about": "bsdgames/gomoku/docs/about.md",
+        "howToPlay": "bsdgames/gomoku/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/gomoku/media/01-color-prompt.txt",
+          "png": "bsdgames/gomoku/media/01-color-prompt.png"
+        },
+        {
+          "txt": "bsdgames/gomoku/media/02-first-exchange.txt",
+          "png": "bsdgames/gomoku/media/02-first-exchange.png"
+        },
+        {
+          "txt": "bsdgames/gomoku/media/03-midgame.txt",
+          "png": "bsdgames/gomoku/media/03-midgame.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": null,
+          "style": "fancy-web",
+          "path": "bsdgames/gomoku/ports/fancy-web/",
+          "entry": "bsdgames/gomoku/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/gomoku/ports/fancy-web/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SVG",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · React · SVG · Vite build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/gomoku/ports/fancy-web/media/01-empty-board.png",
+            "bsdgames/gomoku/ports/fancy-web/media/02-midgame-vs-ai.png",
+            "bsdgames/gomoku/ports/fancy-web/media/03-hotseat-threats.png",
+            "bsdgames/gomoku/ports/fancy-web/media/04-win.png"
+          ],
+          "hero": "bsdgames/gomoku/ports/fancy-web/media/01-empty-board.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun",
+          "releasedOn": "2026-09-17",
+          "liveUrl": null,
+          "readmeStatus": "🟢 Released 2026-09-17 (Universal Port Contract"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/gomoku"
+    },
+    {
+      "name": "monop",
+      "category": "Board Games",
+      "categoryId": "board-games",
+      "description": "Monopoly. Asks how many players at startup — fully hot-seat multiplayer.",
+      "tagline": "Reminiscent of the Parker Brothers game Monopoly. Ken Arnold's 1980 BSD implementation for 1–9 players on a shared terminal. Full board, 16 commands, save/restore, chance & community chest cards, mortgages, houses, hotels, trades, resignation, and jail — all in an interactive text prompt.",
+      "year": 1980,
+      "yearText": "~1980 (Berkeley); NetBSD-refreshed 1997–2004 (Joseph Samuel Myers)",
+      "authors": [
+        "Ken Arnold"
+      ],
+      "authorsText": "Ken Arnold (Berkeley, 1980), later maintenance by Joseph Samuel Myers (NetBSD).",
+      "creditLine": "Ken Arnold",
+      "creditSources": {
+        "authors": "bsdgames/monop/README.md",
+        "year": "bsdgames/monop/docs/about.md"
+      },
+      "multiplayer": "hot-seat",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Claude)",
+        "complexity": "M",
+        "notes": "Docs done; ready to implement (ADR-005 accepted). Hot-seat 2–9 players (trademark rename required)"
+      },
+      "complexity": "M",
+      "owner": "Agun (Claude)",
+      "state": "coming-soon",
+      "triage": {
+        "outcome": "PORT",
+        "proposed": false,
+        "reason": "Hot-seat property trading for 2–9 players; needs a trademark-safe rename, not a Unix host.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/monop/README.md",
+        "about": "bsdgames/monop/docs/about.md",
+        "howToPlay": "bsdgames/monop/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/monop/media/01-players-prompt.txt",
+          "png": "bsdgames/monop/media/01-players-prompt.png"
+        },
+        {
+          "txt": "bsdgames/monop/media/02-first-turn.txt",
+          "png": "bsdgames/monop/media/02-first-turn.png"
+        },
+        {
+          "txt": "bsdgames/monop/media/03-after-roll.txt",
+          "png": "bsdgames/monop/media/03-after-roll.png"
+        },
+        {
+          "txt": "bsdgames/monop/media/04-help.txt",
+          "png": "bsdgames/monop/media/04-help.png"
+        },
+        {
+          "txt": "bsdgames/monop/media/05-board.txt",
+          "png": "bsdgames/monop/media/05-board.png"
+        },
+        {
+          "txt": "bsdgames/monop/media/06-where.txt",
+          "png": "bsdgames/monop/media/06-where.png"
+        },
+        {
+          "txt": "bsdgames/monop/media/07-holdings.txt",
+          "png": "bsdgames/monop/media/07-holdings.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/monop"
+    },
+    {
+      "name": "sail",
+      "category": "Board Games",
+      "categoryId": "board-games",
+      "description": "Napoleonic-era naval combat. Each player runs their own ship process, synchronized by a driver.",
+      "tagline": "Wooden ships and iron men. Take command of a Napoleonic-era Man of War, judge the weather gage, hold the line of battle, and let loose the terrible destruction of your broadsides — all while sharing a tmpfile with three other captains.",
+      "year": 1988,
+      "yearText": "~1988 (@(#)sail.6 8.3 (Berkeley) 6/1/94)",
+      "authors": [
+        "Dave Riggle"
+      ],
+      "authorsText": "Dave Riggle (first version, PDP-11/70, fall 1980)",
+      "creditLine": "Dave Riggle",
+      "creditSources": {
+        "authors": "bsdgames/sail/README.md",
+        "year": "bsdgames/sail/README.md"
+      },
+      "multiplayer": "network",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Claude)",
+        "complexity": "L",
+        "notes": "Docs done; ready to implement (ADR-005 accepted). Multi-process fork(); consider network multiplayer redesign"
+      },
+      "complexity": "L",
+      "owner": "Agun (Claude)",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Napoleonic naval battles; the multi-process driver becomes an engine, the battles become cinema.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "Partial",
+          "overlap": "—",
+          "history": "High"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/sail/README.md",
+        "about": "bsdgames/sail/docs/about.md",
+        "howToPlay": "bsdgames/sail/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/sail/media/01-scenario-menu.txt",
+          "png": "bsdgames/sail/media/01-scenario-menu.png"
+        },
+        {
+          "txt": "bsdgames/sail/media/02-ship-selection.txt",
+          "png": "bsdgames/sail/media/02-ship-selection.png"
+        },
+        {
+          "txt": "bsdgames/sail/media/03-battle-screen.txt",
+          "png": "bsdgames/sail/media/03-battle-screen.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Broadside — Wooden Walls",
+          "style": "fancy-web",
+          "path": "bsdgames/sail/ports/fancy-web/",
+          "entry": "bsdgames/sail/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/sail/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Three.js (vendored)",
+            "Canvas 2D",
+            "Web Audio",
+            "vanilla JS",
+            "zero build",
+            "zero raster"
+          ],
+          "techSummary": "Three.js (vendored) · Canvas 2D · Web Audio · vanilla JS · zero build · zero raster",
+          "webgl": true,
+          "zeroRaster": true,
+          "screenshots": [
+            "bsdgames/sail/ports/fancy-web/media/00-title.png",
+            "bsdgames/sail/ports/fancy-web/media/01-calm-sea.png",
+            "bsdgames/sail/ports/fancy-web/media/02-rough-sea.png",
+            "bsdgames/sail/ports/fancy-web/media/03-broadside.png",
+            "bsdgames/sail/ports/fancy-web/media/04-damaged-ship.png",
+            "bsdgames/sail/ports/fancy-web/media/05-tactical.png",
+            "bsdgames/sail/ports/fancy-web/media/06-storm.png",
+            "bsdgames/sail/ports/fancy-web/media/07-command.png",
+            "bsdgames/sail/ports/fancy-web/media/08-night.png",
+            "bsdgames/sail/ports/fancy-web/media/09-lake.png"
+          ],
+          "hero": "bsdgames/sail/ports/fancy-web/media/01-calm-sea.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-24",
+          "liveUrl": null,
+          "readmeStatus": "Active (v1)"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/sail"
+    },
+    {
+      "name": "canfield",
+      "category": "Card Games",
+      "categoryId": "card-games",
+      "description": "Canfield solitaire variant with a curses interface.",
+      "tagline": "Berkeley Canfield. The 1980 Steve Levine curses solitaire — the \"gambling\" variant where you buy the deck for $13, pay $26 for the game itself, get $5 per card off, and are charged for every second of thinking time. Ships with a companion cfscores(6) account-balance viewer.",
+      "year": 1980,
+      "yearText": "~1980 (Berkeley); NetBSD-refreshed 2004",
+      "authors": [
+        "Steve Levine",
+        "Steve Feldman",
+        "Kirk McKusick",
+        "Mikey Olson",
+        "Eric Allman"
+      ],
+      "authorsText": "Steve Levine (original), Steve Feldman (curses port), Kirk McKusick + Mikey Olson (card counting), Eric Allman + Kirk McKusick (UI), Kirk McKusick (betting).",
+      "creditLine": "Steve Levine, Steve Feldman, Kirk McKusick et al.",
+      "creditSources": {
+        "authors": "bsdgames/canfield/README.md",
+        "year": "bsdgames/canfield/docs/about.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟢",
+          "key": "released",
+          "label": "Released"
+        },
+        "owner": "Agun (Kimi/Claude)",
+        "complexity": "S",
+        "notes": "Released 2026-09-21; finalized 2026-09-24. Canonical docs checked against canfield.c (loss condition, empty-space rules, credit timing incl. base card, Cflag counting); fancy-web port at Released status (see Port Tracking)"
+      },
+      "complexity": "S",
+      "owner": "Agun (Kimi/Claude)",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Casino solitaire with betting economics; cards are a natural browser interface.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/canfield/README.md",
+        "about": "bsdgames/canfield/docs/about.md",
+        "howToPlay": "bsdgames/canfield/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/canfield/media/01-instructions-prompt.txt",
+          "png": "bsdgames/canfield/media/01-instructions-prompt.png"
+        },
+        {
+          "txt": "bsdgames/canfield/media/02-instructions-page.txt",
+          "png": "bsdgames/canfield/media/02-instructions-page.png"
+        },
+        {
+          "txt": "bsdgames/canfield/media/03-initial-deal.txt",
+          "png": "bsdgames/canfield/media/03-initial-deal.png"
+        },
+        {
+          "txt": "bsdgames/canfield/media/04-mid-game.txt",
+          "png": "bsdgames/canfield/media/04-mid-game.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": null,
+          "style": "fancy-web",
+          "path": "bsdgames/canfield/ports/fancy-web/",
+          "entry": "bsdgames/canfield/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/canfield/ports/fancy-web/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "React",
+            "SVG",
+            "Web Audio",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · React · SVG · Web Audio · Vite build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/canfield/ports/fancy-web/media/01-initial-deal.png",
+            "bsdgames/canfield/ports/fancy-web/media/02-betting-panel.png",
+            "bsdgames/canfield/ports/fancy-web/media/03-midgame.png",
+            "bsdgames/canfield/ports/fancy-web/media/04-help.png",
+            "bsdgames/canfield/ports/fancy-web/media/05-cheat-mode.png",
+            "bsdgames/canfield/ports/fancy-web/media/06-victory.png"
+          ],
+          "hero": "bsdgames/canfield/ports/fancy-web/media/01-initial-deal.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Kimi/Claude)",
+          "releasedOn": "2026-09-22",
+          "liveUrl": null,
+          "readmeStatus": "🟢 Released 2026-09-22; rules/economics hardened and finalized 2026-09-24."
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/canfield"
+    },
+    {
+      "name": "cribbage",
+      "category": "Card Games",
+      "categoryId": "card-games",
+      "description": "Cribbage.",
+      "tagline": null,
+      "year": 1980,
+      "yearText": "Earl T. Cohen & Ken Arnold (University of California, Berkeley, 1980)",
+      "authors": [
+        "Earl T. Cohen",
+        "Ken Arnold"
+      ],
+      "authorsText": "Earl T. Cohen & Ken Arnold (University of California, Berkeley, 1980).",
+      "creditLine": "Earl T. Cohen & Ken Arnold",
+      "creditSources": {
+        "authors": "bsdgames/cribbage/README.md",
+        "year": "bsdgames/cribbage/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "AntiGravity & Agun",
+        "complexity": "M",
+        "notes": "Card game; curses pegboard; AI heuristics"
+      },
+      "complexity": "M",
+      "owner": "AntiGravity & Agun",
+      "state": "coming-soon",
+      "triage": {
+        "outcome": "PORT",
+        "proposed": false,
+        "reason": "Cribbage against the 1980 computer opponent, with the pegboard as the visual centrepiece.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/cribbage/README.md",
+        "about": "bsdgames/cribbage/docs/about.md",
+        "howToPlay": "bsdgames/cribbage/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/cribbage/media/01-pegboard.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/cribbage/media/02-hand.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/cribbage/media/03-win.txt",
+          "png": null
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/cribbage"
+    },
+    {
+      "name": "fish",
+      "category": "Card Games",
+      "categoryId": "card-games",
+      "description": "Go Fish.",
+      "tagline": "Go Fish. Ask, draw, collect books, and try to beat the computer.",
+      "year": 1990,
+      "yearText": "BSD 4.3 (1990)",
+      "authors": [
+        "Muffy Barkocy"
+      ],
+      "authorsText": "Muffy Barkocy",
+      "creditLine": "Muffy Barkocy",
+      "creditSources": {
+        "authors": "bsdgames/fish/README.md",
+        "year": "bsdgames/fish/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Kimi)",
+        "complexity": "S",
+        "notes": "Docs done; ready to implement (ADR-005 accepted)"
+      },
+      "complexity": "S",
+      "owner": "Agun (Kimi)",
+      "state": "coming-soon",
+      "triage": {
+        "outcome": "PORT",
+        "proposed": false,
+        "reason": "Go Fish against the computer; small, friendly, and complete.",
+        "criteria": {
+          "browser": "High",
+          "visual": "Med",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Low"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/fish/README.md",
+        "about": "bsdgames/fish/docs/about.md",
+        "howToPlay": "bsdgames/fish/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/fish/media/01-start.txt",
+          "png": "bsdgames/fish/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/fish/media/02-midgame.txt",
+          "png": "bsdgames/fish/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/fish/media/03-gameover.txt",
+          "png": "bsdgames/fish/media/03-gameover.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/fish"
+    },
+    {
+      "name": "mille",
+      "category": "Card Games",
+      "categoryId": "card-games",
+      "description": "Mille Bornes vs. computer.",
+      "tagline": null,
+      "year": 1982,
+      "yearText": "Ken Arnold (University of California, Berkeley, 1982)",
+      "authors": [
+        "Ken Arnold"
+      ],
+      "authorsText": "Ken Arnold (University of California, Berkeley, 1982).",
+      "creditLine": "Ken Arnold",
+      "creditSources": {
+        "authors": "bsdgames/mille/README.md",
+        "year": "bsdgames/mille/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "AntiGravity & Agun",
+        "complexity": "M",
+        "notes": "Mille Bornes 101-card race; curses multi-window; AI"
+      },
+      "complexity": "M",
+      "owner": "AntiGravity & Agun",
+      "state": "coming-soon",
+      "triage": {
+        "outcome": "PORT",
+        "proposed": false,
+        "reason": "Mille Bornes, the French road-race card game, with curses windows that become a table.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/mille/README.md",
+        "about": "bsdgames/mille/docs/about.md",
+        "howToPlay": "bsdgames/mille/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/mille/media/01-board.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/mille/media/02-battle.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/mille/media/03-score.txt",
+          "png": null
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/mille"
+    },
+    {
+      "name": "arithmetic",
+      "category": "Puzzle & Word Games",
+      "categoryId": "puzzle-and-word-games",
+      "description": "Math quiz / speed test.",
+      "tagline": "Drill yourself on simple arithmetic. Addition, subtraction, multiplication, division — with a teacher that remembers your weak spots.",
+      "year": 1989,
+      "yearText": "BSD 4.3 (1989)",
+      "authors": [
+        "Eamonn McManus"
+      ],
+      "authorsText": "Eamonn McManus (Trinity College Dublin)",
+      "creditLine": "Eamonn McManus",
+      "creditSources": {
+        "authors": "bsdgames/arithmetic/README.md",
+        "year": "bsdgames/arithmetic/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Kimi)",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR arithmetic-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun (Kimi)",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "A timed arithmetic drill; its one clever idea — asking the problems you miss more often — is documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "High",
+          "visual": "Med",
+          "unix": "None",
+          "overlap": "quiz (drill format)",
+          "history": "Low"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "A timed arithmetic drill; its one clever idea — asking the problems you miss more often — is documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/arithmetic/docs/decisions/arithmetic-001-skip-port.md",
+        "linkLabel": "ADR arithmetic-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/arithmetic/README.md",
+        "about": "bsdgames/arithmetic/docs/about.md",
+        "howToPlay": "bsdgames/arithmetic/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/arithmetic/media/01-start.txt",
+          "png": "bsdgames/arithmetic/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/arithmetic/media/02-midgame.txt",
+          "png": "bsdgames/arithmetic/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/arithmetic/media/03-gameover.txt",
+          "png": "bsdgames/arithmetic/media/03-gameover.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/arithmetic"
+    },
+    {
+      "name": "boggle",
+      "category": "Puzzle & Word Games",
+      "categoryId": "puzzle-and-word-games",
+      "description": "Boggle — find words in a letter grid.",
+      "tagline": "The classic 4x4 word search game with countdown timer, dictionary validation, and recursive exhaustive word finding, originally contributed to 4.4BSD by Barry Brachman (1988/1993).",
+      "year": 1988,
+      "yearText": "1988 (contributed to 4.4BSD in June 1993)",
+      "authors": [
+        "Barry Brachman"
+      ],
+      "authorsText": "Barry Brachman",
+      "creditLine": "Barry Brachman",
+      "creditSources": {
+        "authors": "bsdgames/boggle/README.md",
+        "year": "bsdgames/boggle/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "AntiGravity & Agun",
+        "complexity": "M",
+        "notes": "Dictionary + word-find algorithm"
+      },
+      "complexity": "M",
+      "owner": "AntiGravity & Agun",
+      "state": "coming-soon",
+      "triage": {
+        "outcome": "PORT",
+        "proposed": false,
+        "reason": "Timed word search with an exhaustive solver that shows every word you missed.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/boggle/README.md",
+        "about": "bsdgames/boggle/docs/about.md",
+        "howToPlay": "bsdgames/boggle/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/boggle/media/01-board.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/boggle/media/02-results.txt",
+          "png": null
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/boggle"
+    },
+    {
+      "name": "hangman",
+      "category": "Puzzle & Word Games",
+      "categoryId": "puzzle-and-word-games",
+      "description": "Guess the word before running out of chances.",
+      "tagline": "A spiritual-successor port of the classic BSD terminal hangman game.",
+      "year": 1983,
+      "yearText": "1983 (4.3BSD); the source header carries the 1993 BSD copyright renewal",
+      "authors": [
+        "Ken Arnold"
+      ],
+      "authorsText": "Ken Arnold — a central figure in early BSD, also the original author of the curses library.",
+      "creditLine": "Ken Arnold",
+      "creditSources": {
+        "authors": "bsdgames/hangman/docs/about.md",
+        "year": "bsdgames/hangman/docs/about.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟢",
+          "key": "released",
+          "label": "Released"
+        },
+        "owner": "Agun (Claude) & Kimi",
+        "complexity": "XS",
+        "notes": "Released 2026-09-22 — canonical docs complete + fancy-web port at Released status (see Port Tracking)."
+      },
+      "complexity": "XS",
+      "owner": "Agun (Claude) & Kimi",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Letter guessing under a miss budget; the port frames it as a five-room escape.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/hangman/README.md",
+        "about": "bsdgames/hangman/docs/about.md",
+        "howToPlay": "bsdgames/hangman/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/hangman/media/01-start.txt",
+          "png": "bsdgames/hangman/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/hangman/media/02-midgame.txt",
+          "png": "bsdgames/hangman/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/hangman/media/03-gameover.txt",
+          "png": "bsdgames/hangman/media/03-gameover.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Escape the Gallows",
+          "style": "fancy-web",
+          "path": "bsdgames/hangman/ports/fancy-web/",
+          "entry": "bsdgames/hangman/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/hangman/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "SVG",
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "SVG · vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/hangman/ports/fancy-web/media/01-pirates-hold.png",
+            "bsdgames/hangman/ports/fancy-web/media/02-guessing.png",
+            "bsdgames/hangman/ports/fancy-web/media/03-pharaohs-tomb.png",
+            "bsdgames/hangman/ports/fancy-web/media/04-void-vessel.png"
+          ],
+          "hero": "bsdgames/hangman/ports/fancy-web/media/01-pirates-hold.png",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude) & Kimi",
+          "releasedOn": "2026-09-22",
+          "liveUrl": null,
+          "readmeStatus": "released"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/hangman"
+    },
+    {
+      "name": "quiz",
+      "category": "Puzzle & Word Games",
+      "categoryId": "puzzle-and-word-games",
+      "description": "Random knowledge quiz (topics are configurable).",
+      "tagline": "Random knowledge tests. Pick a subject, answer questions, learn obscure facts.",
+      "year": 1991,
+      "yearText": "BSD 4.3 (1991)",
+      "authors": [
+        "Jim R. Oldroyd",
+        "Keith Gabryelski"
+      ],
+      "authorsText": "Jim R. Oldroyd, Keith Gabryelski",
+      "creditLine": "Jim R. Oldroyd & Keith Gabryelski",
+      "creditSources": {
+        "authors": "bsdgames/quiz/README.md",
+        "year": "bsdgames/quiz/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Kimi)",
+        "complexity": "S",
+        "notes": "Docs-only; port skipped by ADR quiz-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "S",
+      "owner": "Agun (Kimi)",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "A category quiz driven by 1980s data files; the engine, the file format and its subjects are documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "High",
+          "visual": "Med",
+          "unix": "None",
+          "overlap": "arithmetic (drill format)",
+          "history": "Low"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "A category quiz driven by 1980s data files; the engine, the file format and its subjects are documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/quiz/docs/decisions/quiz-001-skip-port.md",
+        "linkLabel": "ADR quiz-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/quiz/README.md",
+        "about": "bsdgames/quiz/docs/about.md",
+        "howToPlay": "bsdgames/quiz/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/quiz/media/01-start.txt",
+          "png": "bsdgames/quiz/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/quiz/media/02-midgame.txt",
+          "png": "bsdgames/quiz/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/quiz/media/03-gameover.txt",
+          "png": "bsdgames/quiz/media/03-gameover.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/quiz"
+    },
+    {
+      "name": "wump",
+      "category": "Puzzle & Word Games",
+      "categoryId": "puzzle-and-word-games",
+      "description": "Hunt the Wumpus — one of the first AI logic games.",
+      "tagline": "Hunt the Wumpus — navigate a hazardous underground cave network through sensory cues and slay the beast with crooked arrows.",
+      "year": 1973,
+      "yearText": "1973 (original BASIC), 1989 (BSD Unix port)",
+      "authors": [
+        "Dave Taylor",
+        "Gregory Yob"
+      ],
+      "authorsText": "Dave Taylor (BSD C port, 1989/1993); original concept by Gregory Yob (1973)",
+      "creditLine": "Dave Taylor & Gregory Yob",
+      "creditSources": {
+        "authors": "bsdgames/wump/README.md",
+        "year": "bsdgames/wump/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟢",
+          "key": "released",
+          "label": "Released"
+        },
+        "owner": "AntiGravity & Agun",
+        "complexity": "S",
+        "notes": "Released 2026-09-18 — canonical docs complete + fancy-web port at Released status (see Port Tracking)."
+      },
+      "complexity": "S",
+      "owner": "AntiGravity & Agun",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Hunt the Wumpus on a procedural cave graph; deduction from sensory clues.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "High"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/wump/README.md",
+        "about": "bsdgames/wump/docs/about.md",
+        "howToPlay": "bsdgames/wump/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/wump/media/01-instructions-prompt.txt",
+          "png": "bsdgames/wump/media/01-instructions-prompt.png"
+        },
+        {
+          "txt": "bsdgames/wump/media/02-cave-start.txt",
+          "png": "bsdgames/wump/media/02-cave-start.png"
+        },
+        {
+          "txt": "bsdgames/wump/media/03-attempted-move.txt",
+          "png": "bsdgames/wump/media/03-attempted-move.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Hunt the Wumpus — Moria Khazad-dûm Edition",
+          "style": "fancy-web",
+          "path": "bsdgames/wump/ports/fancy-web/",
+          "entry": "bsdgames/wump/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/wump/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Canvas 2D",
+            "Web Audio",
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "Canvas 2D · Web Audio · vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/wump/ports/fancy-web/media/01-chamber-exploration.png",
+            "bsdgames/wump/ports/fancy-web/media/02-arrow-targeting.png",
+            "bsdgames/wump/ports/fancy-web/media/03-topological-map.png",
+            "bsdgames/wump/ports/fancy-web/media/04-elvish-lore-guide.png",
+            "bsdgames/wump/ports/fancy-web/media/05-victory-slain.png"
+          ],
+          "hero": "bsdgames/wump/ports/fancy-web/media/01-chamber-exploration.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun & AntiGravity",
+          "releasedOn": "2026-09-18",
+          "liveUrl": null,
+          "readmeStatus": "released"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/wump"
+    },
+    {
+      "name": "hunt",
+      "category": "Arcade & Action",
+      "categoryId": "arcade-and-action",
+      "description": "Real-time multiplayer maze combat — players hunt each other in a labyrinth. Uses UDP sockets via the huntd daemon. Legendary in the shared-terminal era.",
+      "tagline": "The legendary multi-player, multi-terminal search-and-destroy arena shooter, originally written by Conrad Huang, Kenneth Chung, and Greg Couch at the University of California, San Francisco (1983–1985), distributed in 4.3BSD.",
+      "year": 1983,
+      "yearText": "1983–1985 (integrated into 4.3BSD in 1986)",
+      "authors": [
+        "Conrad Huang",
+        "Kenneth Chung",
+        "Greg Couch"
+      ],
+      "authorsText": "Conrad Huang, Kenneth Chung, Greg Couch (Computer Graphics Laboratory, UCSF)",
+      "creditLine": "Conrad Huang, Kenneth Chung, Greg Couch",
+      "creditSources": {
+        "authors": "bsdgames/hunt/README.md",
+        "year": "bsdgames/hunt/README.md"
+      },
+      "multiplayer": "network",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "AntiGravity & Agun",
+        "complexity": "XL",
+        "notes": "Real-time multiplayer; internet redesign. Docs done; 42 corrections against the C source pending (listed in the port’s notes.md §3); fancy-web port 🟢 Released 2026-09-24 (see Port Tracking)"
+      },
+      "complexity": "XL",
+      "owner": "AntiGravity & Agun",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "The 1985 maze deathmatch; bots play offline today, a server can bring back the network game.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "Partial",
+          "overlap": "—",
+          "history": "High"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/hunt/README.md",
+        "about": "bsdgames/hunt/docs/about.md",
+        "howToPlay": "bsdgames/hunt/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/hunt/media/01-arena.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/hunt/media/02-deathmatch.txt",
+          "png": null
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Ricochet",
+          "style": "fancy-web",
+          "path": "bsdgames/hunt/ports/fancy-web/",
+          "entry": "bsdgames/hunt/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/hunt/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Three.js (vendored)",
+            "Canvas 2D",
+            "Web Audio",
+            "vanilla JS",
+            "zero build",
+            "zero raster"
+          ],
+          "techSummary": "Three.js (vendored) · Canvas 2D · Web Audio · vanilla JS · zero build · zero raster",
+          "webgl": true,
+          "zeroRaster": true,
+          "screenshots": [
+            "bsdgames/hunt/ports/fancy-web/media/01-setup.png",
+            "bsdgames/hunt/ports/fancy-web/media/02-quiet-maze.png",
+            "bsdgames/hunt/ports/fancy-web/media/03-light-cone.png",
+            "bsdgames/hunt/ports/fancy-web/media/04-ricochet.png",
+            "bsdgames/hunt/ports/fancy-web/media/05-coach.png",
+            "bsdgames/hunt/ports/fancy-web/media/06-grenade.png",
+            "bsdgames/hunt/ports/fancy-web/media/07-bomb.png",
+            "bsdgames/hunt/ports/fancy-web/media/08-slime.png",
+            "bsdgames/hunt/ports/fancy-web/media/09-death.png",
+            "bsdgames/hunt/ports/fancy-web/media/10-split.png",
+            "bsdgames/hunt/ports/fancy-web/media/11-terminal.png",
+            "bsdgames/hunt/ports/fancy-web/media/12-override.png",
+            "bsdgames/hunt/ports/fancy-web/media/13-cpu-lite.png"
+          ],
+          "hero": "bsdgames/hunt/ports/fancy-web/media/02-quiet-maze.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-24",
+          "liveUrl": null,
+          "readmeStatus": "| 🟢 Released (first port of hunt) |"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/hunt"
+    },
+    {
+      "name": "robots",
+      "category": "Arcade & Action",
+      "categoryId": "arcade-and-action",
+      "description": "Avoid the chasing robots; trick them into colliding.",
+      "tagline": "Fight off villainous robots by tricking them into destroying each other. You have no weapons — only your wits and a limited teleporter.",
+      "year": 1984,
+      "yearText": "1984 (BSD 4.2 era)",
+      "authors": [
+        "Ken Arnold"
+      ],
+      "authorsText": "Ken Arnold (autobot mode by Christos Zoulas)",
+      "creditLine": "Ken Arnold",
+      "creditSources": {
+        "authors": "bsdgames/robots/README.md",
+        "year": "bsdgames/robots/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟢",
+          "key": "released",
+          "label": "Released"
+        },
+        "owner": "Agun",
+        "complexity": "S",
+        "notes": "Released 2026-09-17 — canonical docs complete + fancy-web port at Released status; fancy-web-remastered released 2026-09-25 (see Port Tracking)."
+      },
+      "complexity": "S",
+      "owner": "Agun",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Turn-based survival against robots that destroy each other; the reference game of this repo.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/robots/README.md",
+        "about": "bsdgames/robots/docs/about.md",
+        "howToPlay": "bsdgames/robots/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/robots/media/01-start-level1.txt",
+          "png": "bsdgames/robots/media/01-start-level1.png"
+        },
+        {
+          "txt": "bsdgames/robots/media/02-mid-chase.txt",
+          "png": "bsdgames/robots/media/02-mid-chase.png"
+        },
+        {
+          "txt": "bsdgames/robots/media/03-death.txt",
+          "png": "bsdgames/robots/media/03-death.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": null,
+          "style": "fancy-web",
+          "path": "bsdgames/robots/ports/fancy-web/",
+          "entry": "bsdgames/robots/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/robots/ports/fancy-web/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "React",
+            "React Three Fiber",
+            "Three.js",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · React · React Three Fiber · Three.js · Vite build",
+          "webgl": true,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/robots/ports/fancy-web/media/01-spawn.png",
+            "bsdgames/robots/ports/fancy-web/media/02-gameplay.png",
+            "bsdgames/robots/ports/fancy-web/media/03-follow-player.png",
+            "bsdgames/robots/ports/fancy-web/media/04-help.png"
+          ],
+          "hero": "bsdgames/robots/ports/fancy-web/media/01-spawn.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun",
+          "releasedOn": "2026-09-17",
+          "liveUrl": null,
+          "readmeStatus": "🟢 Released 2026-09-17 (all Universal Port"
+        },
+        {
+          "slug": "fancy-web-remastered",
+          "title": null,
+          "style": "fancy-web",
+          "path": "bsdgames/robots/ports/fancy-web-remastered/",
+          "entry": "bsdgames/robots/ports/fancy-web-remastered/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/robots/ports/fancy-web-remastered/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "React",
+            "React Three Fiber",
+            "Three.js",
+            "Canvas 2D",
+            "Web Audio",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · React · React Three Fiber · Three.js · Canvas 2D · Web Audio · Vite build",
+          "webgl": true,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/robots/ports/fancy-web-remastered/media/01-star.png",
+            "bsdgames/robots/ports/fancy-web-remastered/media/02-stadium.png",
+            "bsdgames/robots/ports/fancy-web-remastered/media/03-crowd.png",
+            "bsdgames/robots/ports/fancy-web-remastered/media/04-meltdown.png",
+            "bsdgames/robots/ports/fancy-web-remastered/media/05-close-up.png",
+            "bsdgames/robots/ports/fancy-web-remastered/media/06-teleport.png",
+            "bsdgames/robots/ports/fancy-web-remastered/media/07-booed.png",
+            "bsdgames/robots/ports/fancy-web-remastered/media/08-fireworks.png",
+            "bsdgames/robots/ports/fancy-web-remastered/media/09-jump.png",
+            "bsdgames/robots/ports/fancy-web-remastered/media/10-next-level.png",
+            "bsdgames/robots/ports/fancy-web-remastered/media/11-walk-side.gif"
+          ],
+          "hero": "bsdgames/robots/ports/fancy-web-remastered/media/01-star.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-25",
+          "liveUrl": null,
+          "readmeStatus": "🟢 Released 2026-09-25."
+        },
+        {
+          "slug": "procedural-web",
+          "title": "Pied Type",
+          "style": "procedural-web",
+          "path": "bsdgames/robots/ports/procedural-web/",
+          "entry": "bsdgames/robots/ports/procedural-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/robots/ports/procedural-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Three.js (vendored)",
+            "Canvas 2D",
+            "Web Audio",
+            "vanilla JS",
+            "zero build",
+            "zero raster"
+          ],
+          "techSummary": "Three.js (vendored) · Canvas 2D · Web Audio · vanilla JS · zero build · zero raster",
+          "webgl": true,
+          "zeroRaster": true,
+          "screenshots": [
+            "bsdgames/robots/ports/procedural-web/media/01-start.png",
+            "bsdgames/robots/ports/procedural-web/media/02-preview.png",
+            "bsdgames/robots/ports/procedural-web/media/03-chain.png",
+            "bsdgames/robots/ports/procedural-web/media/04-teleport.png",
+            "bsdgames/robots/ports/procedural-web/media/05-crowded.png",
+            "bsdgames/robots/ports/procedural-web/media/06-death-proof.png",
+            "bsdgames/robots/ports/procedural-web/media/07-level.png",
+            "bsdgames/robots/ports/procedural-web/media/08-classic.png",
+            "bsdgames/robots/ports/procedural-web/media/09-split.png",
+            "bsdgames/robots/ports/procedural-web/media/10-hints.png",
+            "bsdgames/robots/ports/procedural-web/media/11-override.png",
+            "bsdgames/robots/ports/procedural-web/media/12-hunter.png",
+            "bsdgames/robots/ports/procedural-web/media/13-colorblind.png",
+            "bsdgames/robots/ports/procedural-web/media/14-contrast.png",
+            "bsdgames/robots/ports/procedural-web/media/15-replay.png",
+            "bsdgames/robots/ports/procedural-web/media/16-cpu-lite.png",
+            "bsdgames/robots/ports/procedural-web/media/17-no-webgl.png"
+          ],
+          "hero": "bsdgames/robots/ports/procedural-web/media/01-start.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-25",
+          "liveUrl": null,
+          "readmeStatus": "Active (released 2026-09-25; live URL pending)."
+        }
+      ],
+      "defaultPort": "fancy-web-remastered",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/robots"
+    },
+    {
+      "name": "snake",
+      "category": "Arcade & Action",
+      "categoryId": "arcade-and-action",
+      "description": "Grab the cash, avoid the enemy \"snake,\" and race to the exit.",
+      "tagline": "Grab all the money you can. Don't get eaten by the six-segment snake that hunts you across the terminal.",
+      "year": 1980,
+      "yearText": "~1980 (BSD 4.1-era)",
+      "authors": [],
+      "authorsText": "UC Berkeley programmers (copyright 1980, 1993)",
+      "creditLine": "UC Berkeley programmers",
+      "creditSources": {
+        "authors": "bsdgames/snake/README.md",
+        "year": "bsdgames/snake/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟢",
+          "key": "released",
+          "label": "Released"
+        },
+        "owner": "Agun",
+        "complexity": "S",
+        "notes": "Released 2026-09-17 — canonical docs complete + fancy-web port at Released status (see Port Tracking)."
+      },
+      "complexity": "S",
+      "owner": "Agun",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "The 1980 chase game: grab the money, escape the snake.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/snake/README.md",
+        "about": "bsdgames/snake/docs/about.md",
+        "howToPlay": "bsdgames/snake/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/snake/media/01-start.txt",
+          "png": "bsdgames/snake/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/snake/media/02-midgame.txt",
+          "png": "bsdgames/snake/media/02-midgame.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": null,
+          "style": "fancy-web",
+          "path": "bsdgames/snake/ports/fancy-web/",
+          "entry": "bsdgames/snake/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/snake/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Canvas 2D",
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "Canvas 2D · vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/snake/ports/fancy-web/media/01-neon-grid.png",
+            "bsdgames/snake/ports/fancy-web/media/02-savanna.png",
+            "bsdgames/snake/ports/fancy-web/media/03-jungle.png",
+            "bsdgames/snake/ports/fancy-web/media/04-desert.png",
+            "bsdgames/snake/ports/fancy-web/media/05-river.png",
+            "bsdgames/snake/ports/fancy-web/media/06-aztec.png",
+            "bsdgames/snake/ports/fancy-web/media/07-origami.png",
+            "bsdgames/snake/ports/fancy-web/media/08-midnight.png"
+          ],
+          "hero": "bsdgames/snake/ports/fancy-web/media/01-neon-grid.png",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-17",
+          "liveUrl": null,
+          "readmeStatus": "released"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/snake"
+    },
+    {
+      "name": "tetris",
+      "category": "Arcade & Action",
+      "categoryId": "arcade-and-action",
+      "description": "Tetris.",
+      "tagline": "A spiritual-successor port of the classic BSD terminal Tetris.",
+      "year": 1989,
+      "yearText": "1989 (IOCCC origin); integrated into 4.4BSD by 1993 (tetris.6.in:35, @(#)tetris.6 8.1 (Berkeley) 5/31/93)",
+      "authors": [
+        "Chris Torek",
+        "Darren F. Provine"
+      ],
+      "authorsText": "Chris Torek and Darren F. Provine. The program was adapted from their 1989 International Obfuscated C Code Contest (IOCCC) entry and later cleaned up for BSD.",
+      "creditLine": "Chris Torek & Darren F. Provine",
+      "creditSources": {
+        "authors": "bsdgames/tetris/docs/about.md",
+        "year": "bsdgames/tetris/docs/about.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟢",
+          "key": "released",
+          "label": "Released"
+        },
+        "owner": "Agun",
+        "complexity": "S",
+        "notes": "Released 2026-09-26 (owner's call) — docs done + fancy-web port marked Released (see Port Tracking); non-rectangular boards + Survival mode"
+      },
+      "complexity": "S",
+      "owner": "Agun",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Falling blocks from a 1989 IOCCC entry; the fancy-web port reshapes the well.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "High"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/tetris/README.md",
+        "about": "bsdgames/tetris/docs/about.md",
+        "howToPlay": "bsdgames/tetris/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/tetris/media/01-start.txt",
+          "png": "bsdgames/tetris/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/tetris/media/02-midgame.txt",
+          "png": "bsdgames/tetris/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/tetris/media/03-gameover.txt",
+          "png": "bsdgames/tetris/media/03-gameover.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Broken Well",
+          "style": "fancy-web",
+          "path": "bsdgames/tetris/ports/fancy-web/",
+          "entry": "bsdgames/tetris/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/tetris/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Canvas 2D",
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "Canvas 2D · vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/tetris/ports/fancy-web/media/01-settings.png",
+            "bsdgames/tetris/ports/fancy-web/media/02-marathon.png",
+            "bsdgames/tetris/ports/fancy-web/media/03-hourglass.png"
+          ],
+          "hero": "bsdgames/tetris/ports/fancy-web/media/02-marathon.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Kimi)",
+          "releasedOn": "2026-09-26",
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/tetris"
+    },
+    {
+      "name": "worm",
+      "category": "Arcade & Action",
+      "categoryId": "arcade-and-action",
+      "description": "Steer a worm that eats numbers; don't hit yourself.",
+      "tagline": null,
+      "year": 1980,
+      "yearText": "Michael Toy (University of California, Santa Cruz / UC Berkeley, 1980)",
+      "authors": [
+        "Michael Toy"
+      ],
+      "authorsText": "Michael Toy (University of California, Santa Cruz / UC Berkeley, 1980).",
+      "creditLine": "Michael Toy",
+      "creditSources": {
+        "authors": "bsdgames/worm/README.md",
+        "year": "bsdgames/worm/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "AntiGravity & Agun",
+        "complexity": "S",
+        "notes": "Growing worm; Michael Toy (1980); digit food 1-9; SIGALRM"
+      },
+      "complexity": "S",
+      "owner": "AntiGravity & Agun",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Michael Toy's growing worm and its digit food, ancestor of the phone snake.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "snake (genre only)",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/worm/README.md",
+        "about": "bsdgames/worm/docs/about.md",
+        "howToPlay": "bsdgames/worm/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/worm/media/01-start.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/worm/media/02-growth.txt",
+          "png": null
+        },
+        {
+          "txt": "bsdgames/worm/media/03-crash.txt",
+          "png": null
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": null,
+          "style": "fancy-web",
+          "path": "bsdgames/worm/ports/fancy-web/",
+          "entry": "bsdgames/worm/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/worm/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Canvas 2D",
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "Canvas 2D · vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/worm/ports/fancy-web/media/01-neon-grid.png",
+            "bsdgames/worm/ports/fancy-web/media/02-savanna.png",
+            "bsdgames/worm/ports/fancy-web/media/03-jungle.png",
+            "bsdgames/worm/ports/fancy-web/media/04-desert.png",
+            "bsdgames/worm/ports/fancy-web/media/05-river.png",
+            "bsdgames/worm/ports/fancy-web/media/06-aztec.png",
+            "bsdgames/worm/ports/fancy-web/media/07-origami.png",
+            "bsdgames/worm/ports/fancy-web/media/08-midnight.png"
+          ],
+          "hero": "bsdgames/worm/ports/fancy-web/media/01-neon-grid.png",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-17",
+          "liveUrl": null,
+          "readmeStatus": "released"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/worm"
+    },
+    {
+      "name": "atc",
+      "category": "Simulation & Strategy",
+      "categoryId": "simulation-and-strategy",
+      "description": "Air Traffic Control — route planes on and off runways without collisions.",
+      "tagline": "You are the air traffic controller. Land the jets. Guide the props. Don't let them run out of fuel, exit through the wrong door, or — worst of all — collide.",
+      "year": 1986,
+      "yearText": "~1986; entered BSD as of 4.3BSD-Reno / 1990",
+      "authors": [
+        "Ed James"
+      ],
+      "authorsText": "Ed James, UC Berkeley (1986)",
+      "creditLine": "Ed James",
+      "creditSources": {
+        "authors": "bsdgames/atc/README.md",
+        "year": "bsdgames/atc/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Claude)",
+        "complexity": "L",
+        "notes": "Docs done; fancy-web port 🟢 Released 2026-09-21 (see Port Tracking)"
+      },
+      "complexity": "L",
+      "owner": "Agun (Claude)",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Air traffic control on a radar with a typed command grammar.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "High"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/atc/README.md",
+        "about": "bsdgames/atc/docs/about.md",
+        "howToPlay": "bsdgames/atc/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/atc/media/01-fresh-start.txt",
+          "png": "bsdgames/atc/media/01-fresh-start.png"
+        },
+        {
+          "txt": "bsdgames/atc/media/02-command-prompt.txt",
+          "png": "bsdgames/atc/media/02-command-prompt.png"
+        },
+        {
+          "txt": "bsdgames/atc/media/03-after-updates.txt",
+          "png": "bsdgames/atc/media/03-after-updates.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Control Room 1986",
+          "style": "fancy-web",
+          "path": "bsdgames/atc/ports/fancy-web/",
+          "entry": "bsdgames/atc/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/atc/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Canvas 2D",
+            "Web Audio",
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "Canvas 2D · Web Audio · vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/atc/ports/fancy-web/media/01-title.png",
+            "bsdgames/atc/ports/fancy-web/media/02-radar.png",
+            "bsdgames/atc/ports/fancy-web/media/03-traffic.png"
+          ],
+          "hero": "bsdgames/atc/ports/fancy-web/media/02-radar.png",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-21",
+          "liveUrl": null,
+          "readmeStatus": "released"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/atc"
+    },
+    {
+      "name": "trek",
+      "category": "Simulation & Strategy",
+      "categoryId": "simulation-and-strategy",
+      "description": "Star Trek simulation: galaxy exploration, Klingon combat, ship energy management.",
+      "tagline": "Captain, you have the conn. Kill the Klingons before your time runs out — or your energy — or your fuel — or your shields — or your crew — or the negative energy barrier — or a supernova. Or all of the above at once.",
+      "year": 1980,
+      "yearText": "1980 (4BSD)",
+      "authors": [
+        "Eric Allman"
+      ],
+      "authorsText": "Eric Allman (UC Berkeley, 1976 C version); lineage tracing back to Mike Mayfield's BASIC and multiple FORTRAN implementations from 1971–1975",
+      "creditLine": "Eric Allman",
+      "creditSources": {
+        "authors": "bsdgames/trek/README.md",
+        "year": "bsdgames/trek/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Claude)",
+        "complexity": "L",
+        "notes": "Docs in progress; fancy-web port 🟢 Released 2026-09-22 (see Port Tracking)"
+      },
+      "complexity": "L",
+      "owner": "Agun (Claude)",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Eric Allman's 1976 starship command sim, root of the space-sim genre.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "High"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/trek/README.md",
+        "about": "bsdgames/trek/docs/about.md",
+        "howToPlay": "bsdgames/trek/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/trek/media/01-startup.txt",
+          "png": "bsdgames/trek/media/01-startup.png"
+        },
+        {
+          "txt": "bsdgames/trek/media/02-mission-briefing.txt",
+          "png": "bsdgames/trek/media/02-mission-briefing.png"
+        },
+        {
+          "txt": "bsdgames/trek/media/03-srscan.txt",
+          "png": "bsdgames/trek/media/03-srscan.png"
+        },
+        {
+          "txt": "bsdgames/trek/media/04-lrscan.txt",
+          "png": "bsdgames/trek/media/04-lrscan.png"
+        },
+        {
+          "txt": "bsdgames/trek/media/05-damages.txt",
+          "png": "bsdgames/trek/media/05-damages.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Command Deep Space",
+          "style": "fancy-web",
+          "path": "bsdgames/trek/ports/fancy-web/",
+          "entry": "bsdgames/trek/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/trek/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Canvas 2D",
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "Canvas 2D · vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/trek/ports/fancy-web/media/01-title.png",
+            "bsdgames/trek/ports/fancy-web/media/02-tactical.png",
+            "bsdgames/trek/ports/fancy-web/media/03-galaxy-chart.png"
+          ],
+          "hero": "bsdgames/trek/ports/fancy-web/media/02-tactical.png",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-22",
+          "liveUrl": null,
+          "readmeStatus": "released"
+        },
+        {
+          "slug": "procedural-web",
+          "title": "Deep Space — Procedural",
+          "style": "procedural-web",
+          "path": "bsdgames/trek/ports/procedural-web/",
+          "entry": "bsdgames/trek/ports/procedural-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/trek/ports/procedural-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "Three.js (vendored)",
+            "Canvas 2D",
+            "Web Audio",
+            "vanilla JS",
+            "zero build",
+            "zero raster"
+          ],
+          "techSummary": "Three.js (vendored) · Canvas 2D · Web Audio · vanilla JS · zero build · zero raster",
+          "webgl": true,
+          "zeroRaster": true,
+          "screenshots": [
+            "bsdgames/trek/ports/procedural-web/media/01-title.png",
+            "bsdgames/trek/ports/procedural-web/media/02-tactical-starbase.png",
+            "bsdgames/trek/ports/procedural-web/media/03-phaser.png",
+            "bsdgames/trek/ports/procedural-web/media/04-explosion.png",
+            "bsdgames/trek/ports/procedural-web/media/05-galaxy-chart.png",
+            "bsdgames/trek/ports/procedural-web/media/06-warp.png",
+            "bsdgames/trek/ports/procedural-web/media/07-override.png",
+            "bsdgames/trek/ports/procedural-web/media/08-lineup.png",
+            "bsdgames/trek/ports/procedural-web/media/09-starbase.png",
+            "bsdgames/trek/ports/procedural-web/media/10-no-gpu-lite.png",
+            "bsdgames/trek/ports/procedural-web/media/11-no-webgl.png"
+          ],
+          "hero": "bsdgames/trek/ports/procedural-web/media/02-tactical-starbase.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-24",
+          "liveUrl": null,
+          "readmeStatus": "active"
+        }
+      ],
+      "defaultPort": "procedural-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/trek"
+    },
+    {
+      "name": "wargames",
+      "category": "Simulation & Strategy",
+      "categoryId": "simulation-and-strategy",
+      "description": "A reference to the 1983 film WarGames: \"Would you like to play a game?\"",
+      "tagline": "**\"Shall we play a game?\" — the famous BSDGames Easter egg from the movie WarGames.**",
+      "year": 1993,
+      "yearText": "1993 (script), 1998 (man page)",
+      "authors": [],
+      "authorsText": "University of California, Berkeley (shell script); Joey Hess (man page)",
+      "creditLine": "University of California, Berkeley (shell script)",
+      "creditSources": {
+        "authors": "bsdgames/wargames/README.md",
+        "year": "bsdgames/wargames/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Kimi)",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR wargames-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun (Kimi)",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "A short shell-script joke that launches another installed game; it needs a Unix /usr/games behind it to mean anything. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "Med",
+          "visual": "Low",
+          "unix": "Partial",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "A short shell-script joke that launches another installed game; it needs a Unix /usr/games behind it to mean anything. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/wargames/docs/decisions/wargames-001-skip-port.md",
+        "linkLabel": "ADR wargames-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/wargames/README.md",
+        "about": "bsdgames/wargames/docs/about.md",
+        "howToPlay": "bsdgames/wargames/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/wargames/media/01-start.txt",
+          "png": "bsdgames/wargames/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/wargames/media/02-quote.txt",
+          "png": "bsdgames/wargames/media/02-quote.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/wargames"
+    },
+    {
+      "name": "caesar",
+      "category": "Cryptography / Text Toys",
+      "categoryId": "cryptography-text-toys",
+      "description": "Caesar cipher / ROT13. Also reads fortune files.",
+      "tagline": "The classic BSD Caesar-cipher utility — documented, not ported.",
+      "year": 1989,
+      "yearText": "1989 (source header); man page dated 1993",
+      "authors": [
+        "Stan King",
+        "John Eldridge"
+      ],
+      "authorsText": "Stan King, John Eldridge, based on an algorithm suggested by Bob Morris. Derived from software contributed to Berkeley by Rick Adams.",
+      "creditLine": "Stan King & John Eldridge",
+      "creditSources": {
+        "authors": "bsdgames/caesar/docs/about.md",
+        "year": "bsdgames/caesar/docs/about.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR caesar-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "A stdin filter that breaks rotation ciphers by letter frequency; its value is the compact C, documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "Med",
+          "visual": "Med",
+          "unix": "Partial",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "A stdin filter that breaks rotation ciphers by letter frequency; its value is the compact C, documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/caesar/docs/decisions/caesar-001-skip-port.md",
+        "linkLabel": "ADR caesar-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/caesar/README.md",
+        "about": "bsdgames/caesar/docs/about.md",
+        "howToPlay": "bsdgames/caesar/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/caesar/media/01-start.txt",
+          "png": "bsdgames/caesar/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/caesar/media/02-midgame.txt",
+          "png": "bsdgames/caesar/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/caesar/media/03-gameover.txt",
+          "png": "bsdgames/caesar/media/03-gameover.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/caesar"
+    },
+    {
+      "name": "morse",
+      "category": "Cryptography / Text Toys",
+      "categoryId": "cryptography-text-toys",
+      "description": "Converts text to Morse code.",
+      "tagline": "The classic BSD Morse-code translator — documented, not ported.",
+      "year": 1988,
+      "yearText": "1988 (source header)",
+      "authors": [],
+      "authorsText": "The Regents of the University of California.",
+      "creditLine": "Regents of the University of California",
+      "creditSources": {
+        "authors": "bsdgames/morse/docs/about.md",
+        "year": "bsdgames/morse/docs/about.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR morse-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "A text-to-Morse filter; the code tables and their history are documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "bcd, ppt (encoder family)",
+          "history": "Med"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "A text-to-Morse filter; the code tables and their history are documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/morse/docs/decisions/morse-001-skip-port.md",
+        "linkLabel": "ADR morse-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/morse/README.md",
+        "about": "bsdgames/morse/docs/about.md",
+        "howToPlay": "bsdgames/morse/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/morse/media/01-start.txt",
+          "png": "bsdgames/morse/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/morse/media/02-midgame.txt",
+          "png": "bsdgames/morse/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/morse/media/03-gameover.txt",
+          "png": "bsdgames/morse/media/03-gameover.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/morse"
+    },
+    {
+      "name": "pig",
+      "category": "Cryptography / Text Toys",
+      "categoryId": "cryptography-text-toys",
+      "description": "Converts text to Pig Latin.",
+      "tagline": "The classic BSD Pig Latin translator — documented, not ported.",
+      "year": 1992,
+      "yearText": "1992 (source header); man page 1993",
+      "authors": [],
+      "authorsText": "The Regents of the University of California.",
+      "creditLine": "Regents of the University of California",
+      "creditSources": {
+        "authors": "bsdgames/pig/docs/about.md",
+        "year": "bsdgames/pig/docs/about.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR pig-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "A Pig Latin text filter with no play loop. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "Med",
+          "visual": "Low",
+          "unix": "Partial",
+          "overlap": "—",
+          "history": "Low"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "A Pig Latin text filter with no play loop. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/pig/docs/decisions/pig-001-skip-port.md",
+        "linkLabel": "ADR pig-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/pig/README.md",
+        "about": "bsdgames/pig/docs/about.md",
+        "howToPlay": "bsdgames/pig/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/pig/media/01-start.txt",
+          "png": "bsdgames/pig/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/pig/media/02-midgame.txt",
+          "png": "bsdgames/pig/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/pig/media/03-gameover.txt",
+          "png": "bsdgames/pig/media/03-gameover.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/pig"
+    },
+    {
+      "name": "wtf",
+      "category": "Cryptography / Text Toys",
+      "categoryId": "cryptography-text-toys",
+      "description": "Expands acronyms (e.g. wtf is WTF).",
+      "tagline": "Acronyms, decoded. Type wtf is FUBAR and get an answer.",
+      "year": 1999,
+      "yearText": "NetBSD 1.5 (in NetBSD CVS since 1999)",
+      "authors": [],
+      "authorsText": "Public domain (NetBSD)",
+      "creditLine": "Public domain (NetBSD)",
+      "creditSources": {
+        "authors": "bsdgames/wtf/README.md",
+        "year": "bsdgames/wtf/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Kimi)",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR wtf-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun (Kimi)",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "An acronym lookup that answers in one line from a word list. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "Med",
+          "visual": "Low",
+          "unix": "Partial",
+          "overlap": "—",
+          "history": "Low"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "An acronym lookup that answers in one line from a word list. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/wtf/docs/decisions/wtf-001-skip-port.md",
+        "linkLabel": "ADR wtf-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/wtf/README.md",
+        "about": "bsdgames/wtf/docs/about.md",
+        "howToPlay": "bsdgames/wtf/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/wtf/media/01-start.txt",
+          "png": "bsdgames/wtf/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/wtf/media/02-midgame.txt",
+          "png": "bsdgames/wtf/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/wtf/media/03-gameover.txt",
+          "png": "bsdgames/wtf/media/03-gameover.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/wtf"
+    },
+    {
+      "name": "factor",
+      "category": "Math / Number Utilities",
+      "categoryId": "math-number-utilities",
+      "description": "Factorize an integer.",
+      "tagline": "Factor integers into primes — fast, tiny, and surprisingly satisfying.",
+      "year": 1989,
+      "yearText": "1989 (4.3BSD-Reno)",
+      "authors": [
+        "Landon Curt Noll"
+      ],
+      "authorsText": "Landon Curt Noll",
+      "creditLine": "Landon Curt Noll",
+      "creditSources": {
+        "authors": "bsdgames/factor/README.md",
+        "year": "bsdgames/factor/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR factor-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "Integer factoring on the command line; the algorithm is documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "Med",
+          "visual": "Med",
+          "unix": "Partial",
+          "overlap": "primes (same author, same math)",
+          "history": "Med"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "Integer factoring on the command line; the algorithm is documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/factor/docs/decisions/factor-001-skip-port.md",
+        "linkLabel": "ADR factor-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/factor/README.md",
+        "about": "bsdgames/factor/docs/about.md",
+        "howToPlay": "bsdgames/factor/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/factor/media/01-command.txt",
+          "png": "bsdgames/factor/media/01-command.png"
+        },
+        {
+          "txt": "bsdgames/factor/media/02-example.txt",
+          "png": "bsdgames/factor/media/02-example.png"
+        },
+        {
+          "txt": "bsdgames/factor/media/03-large.txt",
+          "png": "bsdgames/factor/media/03-large.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/factor"
+    },
+    {
+      "name": "number",
+      "category": "Math / Number Utilities",
+      "categoryId": "math-number-utilities",
+      "description": "Convert digits into English words (e.g. 1234 → \"one thousand two hundred...\").",
+      "tagline": "Turn digits into English words — a tiny spoken-number utility.",
+      "year": 1988,
+      "yearText": "1988 (4.3BSD)",
+      "authors": [],
+      "authorsText": "Unknown (UC Berkeley)",
+      "creditLine": "Unknown (UC Berkeley)",
+      "creditSources": {
+        "authors": "bsdgames/number/README.md",
+        "year": "bsdgames/number/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR number-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "Spells numbers out in English words; a pipe filter with no play loop. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "Med",
+          "visual": "Low",
+          "unix": "Partial",
+          "overlap": "countmail (number words)",
+          "history": "Low"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "Spells numbers out in English words; a pipe filter with no play loop. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/number/docs/decisions/number-001-skip-port.md",
+        "linkLabel": "ADR number-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/number/README.md",
+        "about": "bsdgames/number/docs/about.md",
+        "howToPlay": "bsdgames/number/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/number/media/01-command.txt",
+          "png": "bsdgames/number/media/01-command.png"
+        },
+        {
+          "txt": "bsdgames/number/media/02-example.txt",
+          "png": "bsdgames/number/media/02-example.png"
+        },
+        {
+          "txt": "bsdgames/number/media/03-large.txt",
+          "png": "bsdgames/number/media/03-large.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/number"
+    },
+    {
+      "name": "primes",
+      "category": "Math / Number Utilities",
+      "categoryId": "math-number-utilities",
+      "description": "Generate prime numbers within a range.",
+      "tagline": "Generate prime numbers in a range — the companion to factor.",
+      "year": 1989,
+      "yearText": "1989 (4.3BSD-Reno)",
+      "authors": [
+        "Landon Curt Noll"
+      ],
+      "authorsText": "Landon Curt Noll",
+      "creditLine": "Landon Curt Noll",
+      "creditSources": {
+        "authors": "bsdgames/primes/README.md",
+        "year": "bsdgames/primes/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR primes-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "Prints the primes in a range with a sieve; documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "Med",
+          "visual": "Med",
+          "unix": "Partial",
+          "overlap": "factor (same author, same math)",
+          "history": "Med"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "Prints the primes in a range with a sieve; documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/primes/docs/decisions/primes-001-skip-port.md",
+        "linkLabel": "ADR primes-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/primes/README.md",
+        "about": "bsdgames/primes/docs/about.md",
+        "howToPlay": "bsdgames/primes/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/primes/media/01-command.txt",
+          "png": "bsdgames/primes/media/01-command.png"
+        },
+        {
+          "txt": "bsdgames/primes/media/02-example.txt",
+          "png": "bsdgames/primes/media/02-example.png"
+        },
+        {
+          "txt": "bsdgames/primes/media/03-large.txt",
+          "png": "bsdgames/primes/media/03-large.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/primes"
+    },
+    {
+      "name": "random",
+      "category": "Math / Number Utilities",
+      "categoryId": "math-number-utilities",
+      "description": "Pick random lines from a file / generate random numbers.",
+      "tagline": "A probabilistic line filter and random exit-code generator.",
+      "year": 1994,
+      "yearText": "1994 (4.4BSD-Lite)",
+      "authors": [
+        "Guy Harris"
+      ],
+      "authorsText": "Guy Harris (Network Appliance Corp.)",
+      "creditLine": "Guy Harris",
+      "creditSources": {
+        "authors": "bsdgames/random/README.md",
+        "year": "bsdgames/random/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR random-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "Picks random lines from a stream; meaningful only between other commands. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "Med",
+          "visual": "Low",
+          "unix": "Partial",
+          "overlap": "—",
+          "history": "Low"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "Picks random lines from a stream; meaningful only between other commands. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/random/docs/decisions/random-001-skip-port.md",
+        "linkLabel": "ADR random-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/random/README.md",
+        "about": "bsdgames/random/docs/about.md",
+        "howToPlay": "bsdgames/random/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/random/media/01-command.txt",
+          "png": "bsdgames/random/media/01-command.png"
+        },
+        {
+          "txt": "bsdgames/random/media/02-example.txt",
+          "png": "bsdgames/random/media/02-example.png"
+        },
+        {
+          "txt": "bsdgames/random/media/03-exit.txt",
+          "png": "bsdgames/random/media/03-exit.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/random"
+    },
+    {
+      "name": "banner",
+      "category": "Display Toys",
+      "categoryId": "display-toys",
+      "description": "Print text in large ASCII letters.",
+      "tagline": "Print oversized ASCII banners from the command line.",
+      "year": 1980,
+      "yearText": "1980 (3BSD)",
+      "authors": [
+        "Mark Horton"
+      ],
+      "authorsText": "Mark Horton",
+      "creditLine": "Mark Horton",
+      "creditSources": {
+        "authors": "bsdgames/banner/README.md",
+        "year": "bsdgames/banner/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR banner-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "Prints giant letters down a line printer's fan-fold paper; a one-shot text filter. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "bcd, ppt (encoder family)",
+          "history": "Med"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "Prints giant letters down a line printer's fan-fold paper; a one-shot text filter. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/banner/docs/decisions/banner-001-skip-port.md",
+        "linkLabel": "ADR banner-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/banner/README.md",
+        "about": "bsdgames/banner/docs/about.md",
+        "howToPlay": "bsdgames/banner/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/banner/media/01-command.txt",
+          "png": "bsdgames/banner/media/01-command.png"
+        },
+        {
+          "txt": "bsdgames/banner/media/02-example.txt",
+          "png": "bsdgames/banner/media/02-example.png"
+        },
+        {
+          "txt": "bsdgames/banner/media/03-words.txt",
+          "png": "bsdgames/banner/media/03-words.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/banner"
+    },
+    {
+      "name": "bcd",
+      "category": "Display Toys",
+      "categoryId": "display-toys",
+      "description": "Print text in the old IBM punch card format.",
+      "tagline": "Print text as vintage IBM punch cards.",
+      "year": 1989,
+      "yearText": "1989 (4.3BSD-Reno)",
+      "authors": [
+        "Steve Hayman"
+      ],
+      "authorsText": "Steve Hayman",
+      "creditLine": "Steve Hayman",
+      "creditSources": {
+        "authors": "bsdgames/bcd/README.md",
+        "year": "bsdgames/bcd/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR bcd-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "Prints text as an IBM punched card; a one-shot text filter whose card code and its history are documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "ppt, morse (encoder family)",
+          "history": "Med"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "Prints text as an IBM punched card; a one-shot text filter whose card code and its history are documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/bcd/docs/decisions/bcd-001-skip-port.md",
+        "linkLabel": "ADR bcd-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/bcd/README.md",
+        "about": "bsdgames/bcd/docs/about.md",
+        "howToPlay": "bsdgames/bcd/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/bcd/media/01-command.txt",
+          "png": "bsdgames/bcd/media/01-command.png"
+        },
+        {
+          "txt": "bsdgames/bcd/media/02-example.txt",
+          "png": "bsdgames/bcd/media/02-example.png"
+        },
+        {
+          "txt": "bsdgames/bcd/media/03-long.txt",
+          "png": "bsdgames/bcd/media/03-long.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/bcd"
+    },
+    {
+      "name": "ppt",
+      "category": "Display Toys",
+      "categoryId": "display-toys",
+      "description": "Print text in the old paper tape format.",
+      "tagline": "Format text as 8-bit paper tape — or decode paper tape back to text.",
+      "year": 1988,
+      "yearText": "1988 (4.3BSD)",
+      "authors": [],
+      "authorsText": "Unknown (UC Berkeley)",
+      "creditLine": "Unknown (UC Berkeley)",
+      "creditSources": {
+        "authors": "bsdgames/ppt/README.md",
+        "year": "bsdgames/ppt/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR ppt-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "Prints text as punched paper tape; a one-shot text filter. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "bcd, morse (encoder family)",
+          "history": "Med"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "Prints text as punched paper tape; a one-shot text filter. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/ppt/docs/decisions/ppt-001-skip-port.md",
+        "linkLabel": "ADR ppt-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/ppt/README.md",
+        "about": "bsdgames/ppt/docs/about.md",
+        "howToPlay": "bsdgames/ppt/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/ppt/media/01-command.txt",
+          "png": "bsdgames/ppt/media/01-command.png"
+        },
+        {
+          "txt": "bsdgames/ppt/media/02-example.txt",
+          "png": "bsdgames/ppt/media/02-example.png"
+        },
+        {
+          "txt": "bsdgames/ppt/media/03-decode.txt",
+          "png": "bsdgames/ppt/media/03-decode.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/ppt"
+    },
+    {
+      "name": "rain",
+      "category": "Display Toys",
+      "categoryId": "display-toys",
+      "description": "Rain-drop effect on the screen (tuned for 9600-baud terminals).",
+      "tagline": "A curses screensaver that draws animated raindrops on your terminal.",
+      "year": 1980,
+      "yearText": "1980 (3BSD)",
+      "authors": [
+        "Eric P. Scott"
+      ],
+      "authorsText": "Eric P. Scott",
+      "creditLine": "Eric P. Scott",
+      "creditSources": {
+        "authors": "bsdgames/rain/README.md",
+        "year": "bsdgames/rain/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun",
+        "complexity": "XS",
+        "notes": "Docs done; ready to implement (ADR-005 accepted)"
+      },
+      "complexity": "XS",
+      "owner": "Agun",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "The 9600-baud screensaver, seen as rain on still water.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "worms (screensaver family)",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/rain/README.md",
+        "about": "bsdgames/rain/docs/about.md",
+        "howToPlay": "bsdgames/rain/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/rain/media/01-start.txt",
+          "png": "bsdgames/rain/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/rain/media/02-midgame.txt",
+          "png": "bsdgames/rain/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/rain/media/03-end.txt",
+          "png": "bsdgames/rain/media/03-end.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Rain on Still Water",
+          "style": "fancy-web",
+          "path": "bsdgames/rain/ports/fancy-web/",
+          "entry": "bsdgames/rain/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/rain/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "raw WebGL2",
+            "SVG",
+            "Web Audio",
+            "vanilla JS",
+            "zero build",
+            "zero raster"
+          ],
+          "techSummary": "raw WebGL2 · SVG · Web Audio · vanilla JS · zero build · zero raster",
+          "webgl": true,
+          "zeroRaster": true,
+          "screenshots": [
+            "bsdgames/rain/ports/fancy-web/media/01-pond.png",
+            "bsdgames/rain/ports/fancy-web/media/02-drizzle.png",
+            "bsdgames/rain/ports/fancy-web/media/03-downpour.png",
+            "bsdgames/rain/ports/fancy-web/media/04-split.png",
+            "bsdgames/rain/ports/fancy-web/media/05-classic.png",
+            "bsdgames/rain/ports/fancy-web/media/06-controls.png",
+            "bsdgames/rain/ports/fancy-web/media/07-no-gpu-lite.png",
+            "bsdgames/rain/ports/fancy-web/media/08-no-webgl.png",
+            "bsdgames/rain/ports/fancy-web/media/09-phone-split.png"
+          ],
+          "hero": "bsdgames/rain/ports/fancy-web/media/01-pond.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-24",
+          "liveUrl": null,
+          "readmeStatus": "Active (v1)"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/rain"
+    },
+    {
+      "name": "worms",
+      "category": "Display Toys",
+      "categoryId": "display-toys",
+      "description": "Small worms randomly running across the screen.",
+      "tagline": "Animated worms slither across your terminal — a curses screensaver classic.",
+      "year": 1980,
+      "yearText": "1980 (3BSD)",
+      "authors": [
+        "Eric P. Scott"
+      ],
+      "authorsText": "Eric P. Scott",
+      "creditLine": "Eric P. Scott",
+      "creditSources": {
+        "authors": "bsdgames/worms/README.md",
+        "year": "bsdgames/worms/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟢",
+          "key": "released",
+          "label": "Released"
+        },
+        "owner": "Agun & Claude",
+        "complexity": "XS",
+        "notes": "Released 2026-09-24 — canonical docs complete (replay semantics corrected against the original binary, port-style catalog) + fancy-web port at Released status (see Port Tracking)."
+      },
+      "complexity": "XS",
+      "owner": "Agun & Claude",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "Worms wandering the screen, seen as a bioluminescent sea floor.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "rain (screensaver family)",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/worms/README.md",
+        "about": "bsdgames/worms/docs/about.md",
+        "howToPlay": "bsdgames/worms/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/worms/media/01-start.txt",
+          "png": "bsdgames/worms/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/worms/media/02-midgame.txt",
+          "png": "bsdgames/worms/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/worms/media/03-end.txt",
+          "png": "bsdgames/worms/media/03-end.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Abyssal Worms",
+          "style": "fancy-web",
+          "path": "bsdgames/worms/ports/fancy-web/",
+          "entry": "bsdgames/worms/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/worms/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "raw WebGL2",
+            "Canvas 2D",
+            "SVG",
+            "Web Audio",
+            "vanilla JS",
+            "zero build",
+            "zero raster"
+          ],
+          "techSummary": "raw WebGL2 · Canvas 2D · SVG · Web Audio · vanilla JS · zero build · zero raster",
+          "webgl": true,
+          "zeroRaster": true,
+          "screenshots": [
+            "bsdgames/worms/ports/fancy-web/media/01-abyss-eight-species.png",
+            "bsdgames/worms/ports/fancy-web/media/02-luminous-trails.png",
+            "bsdgames/worms/ports/fancy-web/media/03-worm-field.png",
+            "bsdgames/worms/ports/fancy-web/media/04-split-view.png",
+            "bsdgames/worms/ports/fancy-web/media/05-classic-terminal.png",
+            "bsdgames/worms/ports/fancy-web/media/06-settings.png",
+            "bsdgames/worms/ports/fancy-web/media/07-emergence.png",
+            "bsdgames/worms/ports/fancy-web/media/08-no-gpu-lite.png",
+            "bsdgames/worms/ports/fancy-web/media/09-no-webgl-classic.png"
+          ],
+          "hero": "bsdgames/worms/ports/fancy-web/media/01-abyss-eight-species.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-24",
+          "liveUrl": null,
+          "readmeStatus": "released"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/worms"
+    },
+    {
+      "name": "fortune",
+      "category": "Fun / Fortune / Info",
+      "categoryId": "fun-fortune-info",
+      "description": "Displays a random quote / joke / proverb — a Unix cultural icon.",
+      "tagline": null,
+      "year": 1979,
+      "yearText": "Ken Arnold (University of California, Berkeley CSRG, 1979/1985)",
+      "authors": [
+        "Ken Arnold"
+      ],
+      "authorsText": "Ken Arnold (University of California, Berkeley CSRG, 1979/1985).",
+      "creditLine": "Ken Arnold",
+      "creditSources": {
+        "authors": "bsdgames/fortune/README.md",
+        "year": "bsdgames/fortune/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "AntiGravity & Agun",
+        "complexity": "S",
+        "notes": "Docs-only; port skipped by ADR fortune-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "S",
+      "owner": "AntiGravity & Agun",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "Prints a random quote; its value is the quote databases and the strfile index, documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "High",
+          "visual": "Med",
+          "unix": "None",
+          "overlap": "—",
+          "history": "High"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "Prints a random quote; its value is the quote databases and the strfile index, documented in its canonical docs. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/fortune/docs/decisions/fortune-001-skip-port.md",
+        "linkLabel": "ADR fortune-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/fortune/README.md",
+        "about": "bsdgames/fortune/docs/about.md",
+        "howToPlay": "bsdgames/fortune/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/fortune/media/01-fortune.txt",
+          "png": "bsdgames/fortune/media/01-fortune.png"
+        },
+        {
+          "txt": "bsdgames/fortune/media/02-offensive.txt",
+          "png": "bsdgames/fortune/media/02-offensive.png"
+        },
+        {
+          "txt": "bsdgames/fortune/media/03-search.txt",
+          "png": "bsdgames/fortune/media/03-search.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/fortune"
+    },
+    {
+      "name": "countmail",
+      "category": "Fun / Fortune / Info",
+      "categoryId": "fun-fortune-info",
+      "description": "Counts the messages in your mailbox.",
+      "tagline": "Be obnoxious about how much mail you have.",
+      "year": 1998,
+      "yearText": "NetBSD 1.3 (1998)",
+      "authors": [
+        "Noah Friedman",
+        "Charles M. Hannum"
+      ],
+      "authorsText": "Noah Friedman (1993); NetBSD version by Charles M. Hannum",
+      "creditLine": "Noah Friedman & Charles M. Hannum",
+      "creditSources": {
+        "authors": "bsdgames/countmail/README.md",
+        "year": "bsdgames/countmail/README.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Kimi)",
+        "complexity": "XS",
+        "notes": "Docs-only; port skipped by ADR countmail-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+      },
+      "complexity": "XS",
+      "owner": "Agun (Kimi)",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "Counts the local Unix mail spool, which a browser does not have. (Owner's decision, 2026-09-26.)",
+        "criteria": {
+          "browser": "Low",
+          "visual": "Low",
+          "unix": "Total",
+          "overlap": "number (number words)",
+          "history": "Low"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "Counts the local Unix mail spool, which a browser does not have. (Owner's decision, 2026-09-26.)",
+        "link": "bsdgames/countmail/docs/decisions/countmail-001-skip-port.md",
+        "linkLabel": "ADR countmail-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/countmail/README.md",
+        "about": "bsdgames/countmail/docs/about.md",
+        "howToPlay": "bsdgames/countmail/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/countmail/media/01-start.txt",
+          "png": "bsdgames/countmail/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/countmail/media/02-midgame.txt",
+          "png": "bsdgames/countmail/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/countmail/media/03-gameover.txt",
+          "png": "bsdgames/countmail/media/03-gameover.png"
+        }
+      ],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/countmail"
+    },
+    {
+      "name": "pom",
+      "category": "Fun / Fortune / Info",
+      "categoryId": "fun-fortune-info",
+      "description": "Displays the current phase of the moon.",
+      "tagline": "Display the phase of the moon. Useful for picking software release dates and predicting managerial behaviour.",
+      "year": 1989,
+      "yearText": "1989 / 1993 (BSD 4.3); NetBSD revisions through 2004",
+      "authors": [
+        "Keith E. Brandt",
+        "Paul Janzen"
+      ],
+      "authorsText": "Keith E. Brandt (1984); updated by Paul Janzen (1998)",
+      "creditLine": "Keith E. Brandt & Paul Janzen",
+      "creditSources": {
+        "authors": "bsdgames/pom/README.md",
+        "year": "bsdgames/pom/docs/about.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟢",
+          "key": "released",
+          "label": "Released"
+        },
+        "owner": "Agun (Kimi) & Claude",
+        "complexity": "XS",
+        "notes": "Released 2026-09-24 — canonical docs complete (spec parsing table, port-style catalog, test scenarios re-verified on the real binary) + fancy-web port at Released status (see Port Tracking)."
+      },
+      "complexity": "XS",
+      "owner": "Agun (Kimi) & Claude",
+      "state": "playable",
+      "triage": {
+        "outcome": "PORTED",
+        "proposed": false,
+        "reason": "The phase of the Moon, painted by a ray-traced Moon over a lake.",
+        "criteria": {
+          "browser": "High",
+          "visual": "High",
+          "unix": "None",
+          "overlap": "—",
+          "history": "Med"
+        }
+      },
+      "notPlanned": null,
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/pom/README.md",
+        "about": "bsdgames/pom/docs/about.md",
+        "howToPlay": "bsdgames/pom/docs/how-to-play.md"
+      },
+      "captures": [
+        {
+          "txt": "bsdgames/pom/media/01-start.txt",
+          "png": "bsdgames/pom/media/01-start.png"
+        },
+        {
+          "txt": "bsdgames/pom/media/02-midgame.txt",
+          "png": "bsdgames/pom/media/02-midgame.png"
+        },
+        {
+          "txt": "bsdgames/pom/media/03-gameover.txt",
+          "png": "bsdgames/pom/media/03-gameover.png"
+        }
+      ],
+      "ports": [
+        {
+          "slug": "fancy-web",
+          "title": "Selene, A Living Moon",
+          "style": "fancy-web",
+          "path": "bsdgames/pom/ports/fancy-web/",
+          "entry": "bsdgames/pom/ports/fancy-web/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/pom/ports/fancy-web/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "raw WebGL2",
+            "Canvas 2D",
+            "SVG",
+            "vanilla JS",
+            "zero build",
+            "zero raster"
+          ],
+          "techSummary": "raw WebGL2 · Canvas 2D · SVG · vanilla JS · zero build · zero raster",
+          "webgl": true,
+          "zeroRaster": true,
+          "screenshots": [
+            "bsdgames/pom/ports/fancy-web/media/01-first-quarter.png",
+            "bsdgames/pom/ports/fancy-web/media/02-full-moon-lake.png",
+            "bsdgames/pom/ports/fancy-web/media/03-crescent-milky-way.png",
+            "bsdgames/pom/ports/fancy-web/media/04-calendar.png",
+            "bsdgames/pom/ports/fancy-web/media/05-terminator-closeup.png",
+            "bsdgames/pom/ports/fancy-web/media/06-feature-tooltip.png",
+            "bsdgames/pom/ports/fancy-web/media/07-high-contrast.png",
+            "bsdgames/pom/ports/fancy-web/media/08-mobile.png",
+            "bsdgames/pom/ports/fancy-web/media/09-no-gpu-lite.png",
+            "bsdgames/pom/ports/fancy-web/media/10-no-webgl-text-mode.png"
+          ],
+          "hero": "bsdgames/pom/ports/fancy-web/media/01-first-quarter.png",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": "2026-09-24",
+          "liveUrl": null,
+          "readmeStatus": "released"
+        }
+      ],
+      "defaultPort": "fancy-web",
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/pom"
+    },
+    {
+      "name": "dm",
+      "category": "Administration",
+      "categoryId": "administration",
+      "description": "Dungeon Master — sysadmin utility that controls when users may run games (e.g. banning games during business hours).",
+      "tagline": "The 1987 BSD game-access regulator. Not a game itself — a gatekeeper program that decided who could play which game when, based on system load, TTY, time of day, and configured per-game policy. A small (~335 LOC) sysadmin tool that solved a distinctly-1987 problem in a distinctly-elegant way.",
+      "year": 1988,
+      "yearText": "BSD 4.3 Tahoe (June 1988)",
+      "authors": [],
+      "authorsText": "UC Berkeley, 1987 (BSD 4.3 Tahoe). Later NetBSD maintenance.",
+      "creditLine": "UC Berkeley",
+      "creditSources": {
+        "authors": "bsdgames/dm/README.md",
+        "year": "bsdgames/dm/docs/about.md"
+      },
+      "multiplayer": "single",
+      "canonical": {
+        "status": {
+          "emoji": "🟠",
+          "key": "in-progress",
+          "label": "In Progress"
+        },
+        "owner": "Agun (Claude)",
+        "complexity": "S",
+        "notes": "Docs-only; port skipped by ADR dm-001 (obsolete use case). Deep historical docs preserve the ideas"
+      },
+      "complexity": "S",
+      "owner": "Agun (Claude)",
+      "state": "not-planned",
+      "triage": {
+        "outcome": "NOT PLANNED",
+        "proposed": false,
+        "reason": "dm gated who could play games on a shared 1987 Unix host; that problem no longer exists, so a port would be dead-on-arrival software. Its ideas are preserved in its documentation instead.",
+        "criteria": {
+          "browser": "Low",
+          "visual": "Low",
+          "unix": "Total",
+          "overlap": "—",
+          "history": "High"
+        }
+      },
+      "notPlanned": {
+        "confirmed": true,
+        "reason": "dm gated who could play games on a shared 1987 Unix host; that problem no longer exists, so a port would be dead-on-arrival software. Its ideas are preserved in its documentation instead.",
+        "link": "bsdgames/dm/docs/decisions/dm-001-skip-port.md",
+        "linkLabel": "ADR dm-001"
+      },
+      "bundle": null,
+      "docs": {
+        "readme": "bsdgames/dm/README.md",
+        "about": "bsdgames/dm/docs/about.md",
+        "howToPlay": "bsdgames/dm/docs/how-to-play.md"
+      },
+      "captures": [],
+      "ports": [],
+      "defaultPort": null,
+      "upstream": "https://github.com/vattam/BSDGames/tree/master/dm"
+    }
+  ],
+  "heritage": {
+    "lede": "BSDGames is a collection of games and small utilities historically bundled with the BSD (Berkeley Software Distribution) family of operating systems — a Unix variant developed at the University of California, Berkeley starting in the late 1970s and peaking in the 1980s.",
+    "sections": [
+      {
+        "title": "Ancestor of Many Modern Genres",
+        "text": "Several games in this package are direct ancestors of genres we still play today: hack — ancestor of the entire roguelike genre; adventure — a re-implementation of Colossal Cave Adventure by Crowther & Woods (1976), the first text game in the world to popularize the \"you are in a room…\" concept; hunt — one of the earliest real-time multiplayer games on time-sharing computers; trek — one of the earliest starship combat simulations, predating Elite and the entire space sim genre."
+      },
+      {
+        "title": "Elegant Because Forced to Be Compact",
+        "text": "Each game is typically only a few hundred to a few thousand lines of C. CPUs of that era were slow, RAM was scarce, disk was expensive. Programmers had to be efficient; there was no room for bloat. The result is a design lesson that still applies today: fun gameplay comes from mechanics, not visuals."
+      },
+      {
+        "title": "Run by Simply Typing the Name",
+        "text": "No launcher, no Steam, no GPU driver required, no account needed. Just type: $ tetris; $ hack; $ trek."
+      },
+      {
+        "title": "Simple but Effective AI",
+        "text": "Games like backgammon, cribbage, monop, mille, gomoku, and sail include computer opponents coded with simple heuristics — all fitting in a handful of C files. This is an instructive example of how simple algorithms (shallow minimax, weighted tables, rule-based scoring) can produce challenging opponents without machine learning or deep search."
+      },
+      {
+        "title": "Multiplayer Before the Internet",
+        "text": "This is one of the most interesting aspects of BSDGames: the package has seven games supporting multi-human play — something rarely found in bundled game packages then or now."
+      },
+      {
+        "title": "Hacker Cultural Heritage",
+        "text": "Many games contain in-jokes from 1980s Unix culture: wargames references the 1983 film (\"Shall we play a game?\"); trek is a homage to the Star Trek series; fortune displays random quotes ranging from programmer jokes and philosophers' quotes to Zippy the Pinhead; wtf is an \"acronym dictionary\" with a comedic tone."
+      },
+      {
+        "title": "Genre Richness in a Single Package",
+        "text": "In one small package (< 10 MB source code) you have: roguelike, interactive fiction, board game, card game, puzzle, arcade, simulation, RPG, quiz, and various toys. Nearly the entire game genre spectrum is represented — something even modern commercial packages rarely rival in genre-per-byte density."
+      }
+    ],
+    "events": [
+      {
+        "year": 1969,
+        "yearText": "1969",
+        "label": "Unix created at Bell Labs",
+        "detail": "Ken Thompson, Dennis Ritchie"
+      },
+      {
+        "year": 1976,
+        "yearText": "1976",
+        "label": "Colossal Cave Adventure",
+        "detail": "by Crowther & Woods"
+      },
+      {
+        "year": 1977,
+        "yearText": "1977",
+        "label": "First BSD release",
+        "detail": "UC Berkeley"
+      },
+      {
+        "year": 1978,
+        "yearText": "1978",
+        "label": "MUD1",
+        "detail": "first multi-user text world"
+      },
+      {
+        "year": 1980,
+        "yearText": "1980",
+        "label": "rogue",
+        "detail": "Toy, Wichman, Arnold"
+      },
+      {
+        "year": 1983,
+        "yearText": "1983",
+        "label": "4.2BSD",
+        "detail": "TCP/IP + sockets · hunt becomes possible"
+      },
+      {
+        "year": 1985,
+        "yearText": "1985",
+        "label": "phantasia",
+        "detail": "early persistent multi-user RPG"
+      },
+      {
+        "year": 1987,
+        "yearText": "1987",
+        "label": "NetHack begins",
+        "detail": "direct descendant of hack"
+      },
+      {
+        "year": 1993,
+        "yearText": "1993",
+        "label": "Doom",
+        "detail": "LAN deathmatch popularised"
+      },
+      {
+        "year": 1994,
+        "yearText": "1994",
+        "label": "NetBSD releases games package",
+        "detail": "ancestor of this port"
+      },
+      {
+        "year": 1996,
+        "yearText": "1996",
+        "label": "Quake",
+        "detail": "internet FPS multiplayer"
+      },
+      {
+        "year": 1997,
+        "yearText": "1997",
+        "label": "Ultima Online",
+        "detail": "first mass-market MMO"
+      },
+      {
+        "year": 2004,
+        "yearText": "2004",
+        "label": "World of Warcraft",
+        "detail": "MMO scaled to millions"
+      },
+      {
+        "year": 2003,
+        "yearText": "2003+",
+        "label": "bsd-games (Linux port)",
+        "detail": "maintained by J. S. Myers"
+      },
+      {
+        "year": 2026,
+        "yearText": "2026",
+        "label": "BSDGames Reborn",
+        "detail": "spiritual-successor modernisation"
+      }
+    ],
+    "sources": [
+      "docs/heritage.md",
+      "docs/timeline.md"
+    ]
+  },
+  "diagnostics": [
+    {
+      "level": "warn",
+      "code": "readme-status-mismatch",
+      "message": "adventure/fancy-web: README says \"🟠 In Progress (Implementation Phase)\" but progress.md says Released",
+      "game": "adventure",
+      "port": "fancy-web"
+    },
+    {
+      "level": "info",
+      "code": "port-reserved",
+      "message": "progress.md reserves robots/classic-web (Unclaimed) — no folder yet",
+      "game": "robots",
+      "port": "classic-web"
+    },
+    {
+      "level": "warn",
+      "code": "progress-summary-mismatch",
+      "message": "progress.md Summary lists 11 released (atc, gomoku, hangman, pom, robots, snake, tetris, trek, worm, worms, wump); the game tables mark 9 🟢 (canfield, gomoku, hangman, pom, robots, snake, tetris, worms, wump). Only in Summary: atc, trek, worm. Only in tables: canfield."
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "adventure: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "adventure"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "battlestar: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "battlestar"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "sail: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "sail"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "hunt: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "hunt"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "worm: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "worm"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "atc: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "atc"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "trek: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "trek"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "rain: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "rain"
+    }
+  ]
+}

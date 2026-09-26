@@ -1,0 +1,25 @@
+{
+  "name": "@bsdgames/arcade-hall",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "BSD Arcade Hall: the public front door of BSDGames Reborn. A walkable 3D terminal-room arcade (vanilla ES modules + vendored Three.js, zero raster) with a 2D Directory, presenting all 43 programs.",
+  "author": "Agun Wijaya",
+  "license": "MIT",
+  "scripts": {
+    "manifest": "node scripts/build-manifest.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs --dev",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check:raster": "node --test tests/zero-raster.test.mjs",
+    "verify:ports": "node scripts/verify-ports.mjs",
+    "shots": "node scripts/shots.mjs",
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "devDependencies": {
+    "marked": "16.3.0",
+    "playwright": "1.63.0",
+    "three": "0.186.0"
+  }
+}
