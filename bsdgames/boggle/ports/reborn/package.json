@@ -1,0 +1,16 @@
+{
+  "name": "@usr-games/game-letters",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chain Letter: trace words through a grid of letter cubes and beat the dictionary. Inspired by boggle (BSD games, 1988).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@usr-games/kit": "*"
+  }
+}

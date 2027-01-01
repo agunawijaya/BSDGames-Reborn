@@ -18,8 +18,8 @@ npm run check:raster         # ADR-002: no raster assets in src/
 | # | Scenario | Automated check | Result |
 |---|---|---|:---:|
 | T-01 | Menu lists 32 scenarios | `tests/canonical.test.js` + `ui-smoke` (32 entries, 22 playable) | ✅ |
-| T-02 | Choose 21, Hornblower and the Natividad | canonical + ui-smoke | ✅ |
-| T-03 | Ship 0 is the British Lydia | canonical + ui-smoke | ✅ |
+| T-02 | Choose 21, Larkspur vs. Candela | canonical + ui-smoke | ✅ |
+| T-03 | Ship 0 is the British Larkspur | canonical + ui-smoke | ✅ |
 | T-04 | Screen: sea, wind vane, status pane, move prompt | ui-smoke | ✅ |
 | T-05 | `3` moves three squares | canonical + ui-smoke (typed `1`, turn resolves) | ✅ |
 | T-06 | `l3` | canonical | ✅ |
@@ -83,7 +83,7 @@ before committing; after the turn the ship ends there (unless a
 collision stops it). *Manual.*
 
 ### P-08 — Quality toggle
-`Q` reloads at Low quality and resumes the same battle.
+`Q` (or the High/Low button) asks first, then reloads at Low quality and resumes the same battle.
 *Manual:* the turn counter and positions are unchanged after the reload.
 
 ### P-09 — Reduced motion
@@ -94,7 +94,7 @@ shorter cinematics. *Manual.*
 *Automated:* `npm run check:raster`.
 
 ### P-12 — Close action, repair, defeat, quit (browser)
-Grapple → board → capture → Victory → "Fight it again"; three turns of
+Grapple → board → capture → Victory → "Play again"; three turns of
 repair restore 2 hull; repair refused with busy hands; the Unfoul button
 appears and `u a0` frees the ships; losing the ship shows Defeat →
 "New battle" returns to the menu; `Q` shows "Command relinquished".

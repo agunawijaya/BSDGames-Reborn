@@ -19,7 +19,7 @@ export function createGame({
   scenarioId,
   playerShip = null, // index (or array of indices) of human ships; null = all-AI
   seed = 1,
-  captain = 'Hornblower',
+  captain = 'Whitlock',
   initialLoad = { L: 'round', R: 'round' },
   maxTurns = MAX_TURNS,
 } = {}) {

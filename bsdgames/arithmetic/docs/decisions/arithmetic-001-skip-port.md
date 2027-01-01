@@ -1,6 +1,6 @@
 # ADR arithmetic-001: Skip the `arithmetic` port — a museum piece in the Arcade Hall
 
-- **Status:** Accepted
+- **Status:** Superseded (2027-01-01) — `arithmetic` is now played in *Number Sprint*, copied from /usr/games Reborn into [`bsdgames/arithmetic/ports/reborn/`](../../../arithmetic/ports/reborn/). Kept for the record.
 - **Date:** 2026-09-26
 - **Deciders:** repo owner
 - **Scope:** Per-game override (`arithmetic`)

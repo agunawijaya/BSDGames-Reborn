@@ -52,6 +52,12 @@ All documentation is stored in [`docs/`](./docs/):
 
 ---
 
+## Ports
+
+- [`ports/fancy-web/`](./ports/fancy-web/) — *Battlestar — Pajamas to Paradise*: the 1979 engine ported function by function and golden-tested byte for byte against the real binary (five complete winning games), every room drawn by a procedural scene composer (zero raster assets) in a modelled, realistic-warm style with real stairwells and clothed people who walk like people, a real-time 3D cockpit dogfight, hints with autoplay to the win, an Override cheat panel, and synthesised sound.
+
+---
+
 ## Upstream Attribution
 
 Original C source is maintained in the [vattam/BSDGames](https://github.com/vattam/BSDGames/tree/master/battlestar) repository. Copyright (c) 1983, 1993 The Regents of the University of California. All rights reserved. See root [`ATTRIBUTION.md`](../../ATTRIBUTION.md).

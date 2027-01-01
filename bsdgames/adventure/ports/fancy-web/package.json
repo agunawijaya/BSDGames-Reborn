@@ -1,0 +1,19 @@
+{
+  "name": "@bsdgames/adventure-fancy-web",
+  "version": "1.0.0",
+  "description": "High-fidelity 2D Illustrated Point-and-Click Adventure port of Colossal Cave Adventure",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/adventure.test.js",
+    "start": "python -m http.server 5173"
+  },
+  "keywords": [
+    "bsdgames",
+    "adventure",
+    "colossal-cave",
+    "interactive-fiction",
+    "point-and-click"
+  ],
+  "author": "Agun Wijaya & AntiGravity",
+  "license": "MIT"
+}

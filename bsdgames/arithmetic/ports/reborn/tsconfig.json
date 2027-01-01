@@ -1,0 +1,15 @@
+{
+  "extends": "../../../../vendor/usr-games-reborn/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"]
+  },
+  "include": [
+    "src",
+    "dev",
+    "scripts",
+    "e2e",
+    "vitest.config.ts",
+    "vite.config.ts",
+    "playwright.config.ts"
+  ]
+}

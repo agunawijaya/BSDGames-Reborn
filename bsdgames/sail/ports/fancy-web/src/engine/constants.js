@@ -30,7 +30,7 @@ export const LOAD_NAME = ['-', 'G', 'C', 'R', 'D', 'E'];
 export const LOAD_WORD = ['empty', 'grape', 'chain', 'round', 'double', 'explode'];
 export const LOAD_BY_WORD = { grape: L_GRAPE, chain: L_CHAIN, round: L_ROUND, double: L_DOUBLE };
 
-export const COUNTRY = ['American', 'British', 'Spanish', 'French', 'Japanese', 'Federation', 'Klingon', 'Orion'];
+export const COUNTRY = ['American', 'British', 'Spanish', 'French', 'Japanese', 'League', 'Korvan', 'Outlander'];
 export const CLASS_NAME = ['Drift wood', 'Ship of the Line', 'Ship of the Line', 'Frigate', 'Corvette', 'Sloop', 'Brig'];
 export const QUAL_NAME = ['dead', 'mutinous', 'green', 'mundane', 'crack', 'elite'];
 export const DIRECTION_NAME = [

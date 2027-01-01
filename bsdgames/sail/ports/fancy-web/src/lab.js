@@ -114,4 +114,6 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+const { modelsReady } = await import('./render/ship-models.js');
+while (!modelsReady()) await new Promise((resolve) => setTimeout(resolve, 50));
 window.__ready = true;

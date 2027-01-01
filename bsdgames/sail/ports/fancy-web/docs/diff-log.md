@@ -118,3 +118,14 @@ lightning follow the engine's wind; lower gun ports shut exactly when
 the engine applies the heavy-seas penalty to a two- or three-decker;
 the ensign comes down when a ship strikes and the captor's goes up on a
 capture; smoke drifts down the engine's wind vector.
+
+
+## 2027-01-01 - Replaced with the /usr/games Reborn version
+
+This port was overwritten with the newer version from the
+`/usr/games Reborn` repo (`E:\Projects\usr-games-reborn`, `games/sail/app`, commit `fd36297`,
+2026-12-26). The copy is self-contained: nothing here imports from that repo. The page still
+looks for the Reborn Hall's `../../bridge/bridge.js`; opened on its own the script is missing
+and every Hall call does nothing (XP, packages, Hall pause), so the game plays standalone.
+The Reborn-side docs, ADRs and screenshots are kept in `docs/reborn/`. The previous version of
+this port is in git history (last commit before 2027-01-01).

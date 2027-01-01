@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colossal Cave Adventure — Fancy-Web Visual POC</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Three.js for Isometric 2.5D and First-Person 3D modes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header & Mode Switcher -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="icon">🪔</span>
+        <div>
+          <h1>Colossal Cave Adventure</h1>
+          <span class="subtitle">Fancy-Web Visual Display POC — Compare 3 Rendering Styles</span>
+        </div>
+      </div>
+
+      <div class="mode-switcher" role="tablist" aria-label="Visual Display Style">
+        <button class="mode-btn active" data-mode="illustrated" id="btn-mode-illustrated">
+          <span class="btn-icon">🎨</span>
+          <span class="btn-label">Gaya A: 2D Illustrated</span>
+          <span class="btn-desc">Point & Click</span>
+        </button>
+        <button class="mode-btn" data-mode="isometric" id="btn-mode-isometric">
+          <span class="btn-icon">🎲</span>
+          <span class="btn-label">Gaya B: Isometric 2.5D</span>
+          <span class="btn-desc">3D Diorama</span>
+        </button>
+        <button class="mode-btn" data-mode="firstperson" id="btn-mode-firstperson">
+          <span class="btn-icon">👁️</span>
+          <span class="btn-label">Gaya C: First-Person</span>
+          <span class="btn-desc">3D Crawler</span>
+        </button>
+      </div>
+
+      <div class="header-telemetry">
+        <div class="badge score-badge">Score: <strong id="val-score">32</strong> / 350</div>
+        <div class="badge turns-badge">Turn: <strong id="val-turns">14</strong></div>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Visual Viewport + Side Panels -->
+    <main class="workspace">
+      <!-- Left Column: Visual Scene Viewport & Narrative Terminal -->
+      <section class="viewport-column">
+        <!-- Visual Display Container (Switched dynamically) -->
+        <div class="viewport-wrapper" id="viewport-container">
+          <!-- Canvas / 3D Render Target -->
+          <div id="render-target"></div>
+
+          <!-- On-screen Hotspots & HUD Overlay -->
+          <div id="viewport-overlay">
+            <div class="scene-title-tag">
+              <span id="scene-loc-name">The Fissure & Crystal Bridge</span>
+              <span id="scene-light-tag" class="lit-tag">💡 LIT</span>
+            </div>
+
+            <!-- Mode-specific hint / controls info -->
+            <div id="viewport-controls-hint"></div>
+          </div>
+        </div>
+
+        <!-- Narrative Terminal & Command Bar -->
+        <div class="narrative-container">
+          <div class="narrative-log" id="narrative-log" aria-live="polite">
+            <!-- Dynamic story log messages -->
+          </div>
+
+          <!-- Quick Action Chips -->
+          <div class="action-chips" id="action-chips">
+            <button class="chip" data-cmd="look">🔍 Look</button>
+            <button class="chip" data-cmd="take key" id="chip-take-key">🗝️ Take Key</button>
+            <button class="chip" data-cmd="cross bridge">🌉 Cross Bridge</button>
+            <button class="chip" data-cmd="toggle lamp" id="chip-toggle-lamp">🪔 Extinguish Lamp</button>
+            <button class="chip" data-cmd="xyzzy">✨ XYZZY</button>
+          </div>
+
+          <!-- Command Input Console -->
+          <form class="command-bar" id="command-form" autocomplete="off">
+            <span class="prompt-symbol">&gt;</span>
+            <input type="text" id="command-input" placeholder="Type a command (e.g. 'take key', 'cross bridge', 'look', 'xyzzy')..." autofocus>
+            <button type="submit" class="submit-btn">Enter</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Column: Satchel / Inventory & Auto-Mapper -->
+      <aside class="sidebar-column">
+        <!-- Satchel / Inventory -->
+        <div class="panel inventory-panel">
+          <div class="panel-header">
+            <h3>🎒 Explorer's Satchel (<span id="inv-count">3</span>/7)</h3>
+          </div>
+          <div class="inventory-grid" id="inventory-grid">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="lantern-meter">
+            <div class="meter-label">
+              <span>🪔 Lantern Oil</span>
+              <span id="oil-pct">82%</span>
+            </div>
+            <div class="meter-bar-bg">
+              <div class="meter-bar-fill" id="oil-fill" style="width: 82%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Auto-Mapper (Fog-of-War Node Graph) -->
+        <div class="panel map-panel">
+          <div class="panel-header">
+            <h3>🗺️ Auto-Mapper (Visited)</h3>
+          </div>
+          <div class="map-container" id="map-container">
+            <!-- Node Graph Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Exploration Guidance -->
+        <div class="panel guide-panel">
+          <div class="panel-header">
+            <h3>💡 Panduan Evaluasi POC</h3>
+          </div>
+          <div class="guide-content">
+            <p><strong>Bandingkan 3 Gaya Display:</strong></p>
+            <ul>
+              <li><strong>Gaya A (2D):</strong> Interaksi klik objek langsung di layar, visual ilustrasi 2D atmosferik, sangat ringan di semua platform.</li>
+              <li><strong>Gaya B (Isometric 2.5D):</strong> 3D diorama kubus yang dapat diputar (drag mouse), melihat karakter penjelajah membawa lentera di atas jembatan kristal.</li>
+              <li><strong>Gaya C (First-Person):</strong> Navigasi sudut pandang orang pertama dengan tombol kompas arah dan lentera di tangan.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="viewports/illustrated.js"></script>
+  <script src="viewports/isometric.js"></script>
+  <script src="viewports/firstperson.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

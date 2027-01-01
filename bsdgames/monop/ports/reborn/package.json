@@ -1,0 +1,20 @@
+{
+  "name": "@usr-games/game-monop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deeds & Dice: roll, buy, build and out-deal rivals on three living miniature boards. Inspired by monop (BSD games, 1980).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@usr-games/kit": "*",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.169.0"
+  }
+}

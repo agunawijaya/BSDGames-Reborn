@@ -21,7 +21,7 @@ and move the game-level diff log's planned items into port ideas.
   rule; the human fires at the closest bearing ship, friend or foe).
 - The hurricane turn in the C reads `WET[7]` out of bounds. Clamped.
 - AI-vs-AI across all 32 scenarios: most battles decide in 5–90 turns;
-  Star Trek (450-gun "ships") mostly reaches nightfall.
+  Among the Stars (450-gun "ships") mostly reaches nightfall.
 
 ## 2026-09-23/24 — Visual stages: what the screenshots showed
 
@@ -58,7 +58,7 @@ The critique → fix loop, in the order problems appeared:
 ## 2026-09-24 — Browser flows and 17 more scenarios
 
 - New `scripts/ui-flows.mjs` drives the UI through close action
-  (grapple → board → capture → victory → "Fight it again"), repair,
+  (grapple → board → capture → victory → "Play again"), repair,
   unfoul, defeat → "New battle", and quitting. It found a real bug: after
   a turn the command line already has focus, so the `/` shortcut was
   typed into it and `/u a0` was rejected. Fixed in the input handler and

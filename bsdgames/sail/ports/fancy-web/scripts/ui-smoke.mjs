@@ -2,7 +2,7 @@
 // Browser smoke test (Playwright): the canonical UI scenarios that a
 // headless engine test cannot cover, played keyboard-only.
 //   T-01 scenario menu lists 32 scenarios
-//   T-02/T-03 choose scenario 21, ship 0 (Lydia)
+//   T-02/T-03 choose scenario 21, ship 0 (Larkspur)
 //   T-04 screen layout: sea view, wind vane, ship status, move prompt
 //   T-05 a helm order typed at the command line resolves a turn
 //   plus: tactical view toggle, cinematic skip, no console errors.
@@ -40,12 +40,12 @@ check('the "More historical actions" cards are present', await page.locator('#me
 // T-02 / T-03 (keyboard: focus the card and press Enter)
 await page.locator('#menu .card[data-sc="21"]').focus();
 await page.keyboard.press('Enter');
-check('T-02 scenario 21 is Hornblower and the Natividad', (await page.locator('#menuTitle').textContent()).includes('Hornblower and the Natividad'));
+check('T-02 scenario 21 is Larkspur vs. Candela', (await page.locator('#menuTitle').textContent()).includes('Larkspur vs. Candela'));
 const row0 = await page.locator('table.ships tbody tr').first().textContent();
-check('T-03 ship 0 is the British Lydia', row0.includes('Lydia') && row0.includes('British'));
+check('T-03 ship 0 is the British Larkspur', row0.includes('Larkspur') && row0.includes('British'));
 await page.locator('[data-ship="0"]').focus();
 await page.keyboard.press('Enter');
-await page.locator('#captain').fill('Hornblower');
+await page.locator('#captain').fill('Whitlock');
 await page.keyboard.press('Enter');
 await page.waitForTimeout(4200); // opening establishing shot
 
@@ -53,7 +53,7 @@ await page.waitForTimeout(4200); // opening establishing shot
 const vis = async (sel) => page.locator(sel).isVisible();
 check('T-04 3D sea view', await vis('#scene'));
 check('T-04 wind vane', await vis('#vane svg'));
-check('T-04 ship status pane', (await page.locator('#slate').textContent()).includes('Lydia'));
+check('T-04 ship status pane', (await page.locator('#slate').textContent()).includes('Larkspur'));
 const prompt = await page.locator('#prompt').textContent();
 check('T-04 move prompt', /move \(\d+,.\d+\):/.test(prompt), prompt.trim());
 if (shots) await page.screenshot({ path: `${shots}/ui-start.png` });

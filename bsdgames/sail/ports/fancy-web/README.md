@@ -1,5 +1,13 @@
 # `sail` — `fancy-web` port: *Broadside — Wooden Walls*
 
+> **Provenance (2027-01-01).** This port was overwritten with the newer version from the
+> `/usr/games Reborn` repo (`E:\Projects\usr-games-reborn`, `games/sail/app`, commit `fd36297`,
+> 2026-12-26). The copy is self-contained: nothing here imports from that repo. The page still
+> looks for the Reborn Hall's `../../bridge/bridge.js`; opened on its own the script is missing
+> and every Hall call does nothing (XP, packages, Hall pause), so the game plays standalone.
+> The Reborn-side docs, ADRs and screenshots are kept in `docs/reborn/`. The previous version of
+> this port is in git history (last commit before 2027-01-01).
+
 > Dave Riggle's 1980 Napoleonic naval battles as cinematic 3D — a
 > Gerstner-wave ocean, procedural ships, powder smoke and storms — with
 > **zero raster assets**: every sea, sky, hull, sail and flag is drawn by code.

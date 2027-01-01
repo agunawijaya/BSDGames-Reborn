@@ -309,3 +309,14 @@ pulse opacity). Called from `onWrong()` and `newGame()`.
 - Canonical hangman docs: [`../../../docs/`](../../../docs/)
 - Root port architecture:
   [`../../../../../docs/decisions/006-multi-port-architecture.md`](../../../../../docs/decisions/006-multi-port-architecture.md)
+
+
+## 2027-01-01 - Replaced with the /usr/games Reborn version
+
+This port was overwritten with the newer version from the
+`/usr/games Reborn` repo (`E:\Projects\usr-games-reborn`, `games/hangman-classic/app`, commit `fd36297`,
+2026-12-26). The copy is self-contained: nothing here imports from that repo. The page still
+looks for the Reborn Hall's `../../bridge/bridge.js`; opened on its own the script is missing
+and every Hall call does nothing (XP, packages, Hall pause), so the game plays standalone.
+The Reborn-side docs, ADRs and screenshots are kept in `docs/reborn/`. The previous version of
+this port is in git history (last commit before 2027-01-01).

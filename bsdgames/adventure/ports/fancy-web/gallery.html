@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colossal Cave Adventure — Visual Scene Gallery</title>
+  <style>
+    html {
+      height: 100%;
+      overflow-y: scroll !important; /* Always force vertical scrollbar to be visible */
+      overflow-x: hidden !important;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: #38bdf8 #0f172a; /* Firefox cyan thumb */
+    }
+    body {
+      min-height: 100%;
+      height: auto !important;
+      overflow-y: visible !important;
+      overflow-x: hidden !important;
+      display: block !important;
+      background: #090d14;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      margin: 0;
+      padding: 24px;
+    }
+    /* Always visible high-contrast scrollbar for Chromium / Edge / Safari */
+    ::-webkit-scrollbar {
+      width: 14px !important;
+      display: block !important;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0f1d !important;
+      border-left: 1px solid #1e293b !important;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #38bdf8 !important;
+      border: 3px solid #0a0f1d !important;
+      border-radius: 7px !important;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7dd3fc !important;
+    }
+    .gallery-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    header.gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .gallery-title h1 {
+      margin: 0 0 6px 0;
+      font-size: 24px;
+      color: #38bdf8;
+    }
+    .gallery-title p {
+      margin: 0;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    .nav-links {
+      display: flex;
+      gap: 12px;
+    }
+    .nav-btn {
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover {
+      background: #38bdf8;
+      color: #090d14;
+    }
+    .nav-btn.primary {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    .nav-btn.primary:hover {
+      background: #38bdf8;
+      color: #090d14;
+    }
+    .quick-nav {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      padding: 12px 16px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .quick-nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .quick-nav a:hover {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin: 36px 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 4px solid #38bdf8;
+      padding-left: 12px;
+      scroll-margin-top: 20px;
+    }
+    .section-subtitle {
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 0 0 20px 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+    }
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #020617;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .card-img-wrap:hover img {
+      transform: scale(1.03);
+    }
+    .card-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(4px);
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0 0 6px 0;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin: 0 0 14px 0;
+      flex: 1;
+    }
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #1e293b;
+      padding-top: 12px;
+    }
+    .room-badge {
+      font-size: 11px;
+      font-family: monospace;
+      color: #64748b;
+    }
+    .btn-play {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-play:hover {
+      background: #38bdf8;
+      color: #090d14;
+    }
+
+    /* Modal Viewer */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(4, 7, 13, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-img-container {
+      max-width: 90vw;
+      max-height: 80vh;
+      position: relative;
+    }
+    .modal-img-container img {
+      width: 100%;
+      height: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+      border: 1px solid #334155;
+    }
+    .modal-caption {
+      margin-top: 14px;
+      color: #f1f5f9;
+      font-size: 15px;
+      text-align: center;
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: none;
+      font-size: 20px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #0284c7;
+      color: #ffffff;
+      border: 1px solid #38bdf8;
+      border-radius: 50px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+      transition: all 0.2s ease;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-top:hover {
+      background: #38bdf8;
+      color: #090d14;
+      transform: translateY(-2px);
+    }
+    .card-items-tag {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .item-pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .item-pill.gold {
+      background: rgba(245, 158, 11, 0.15);
+      color: #facc15;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .item-pill.silver {
+      background: rgba(203, 213, 225, 0.15);
+      color: #e2e8f0;
+      border-color: rgba(203, 213, 225, 0.4);
+    }
+    .item-pill.gem {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+    .item-pill.danger {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fb7185;
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+    .item-sprite-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 16 / 10;
+      background: radial-gradient(circle at center, #1e293b 0%, #090d16 80%);
+      padding: 20px;
+      cursor: pointer;
+    }
+    .item-sprite-wrap img {
+      width: auto;
+      height: 90px;
+      max-width: 160px;
+      max-height: 120px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.7));
+      transition: transform 0.25s ease;
+      image-rendering: -webkit-optimize-contrast;
+    }
+    .item-sprite-wrap:hover img {
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+<body id="top">
+  <a href="#top" class="btn-top" title="Back to top">↑ Back to Top</a>
+  <div class="gallery-container">
+    <header class="gallery-header">
+      <div class="gallery-title">
+        <h1>🖼️ Colossal Cave Adventure — Visual Scene Gallery</h1>
+        <p>Sequential visual showcase from the surface wellhouse to deep subterranean chasms, mazes, and dragon dens.</p>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-btn primary">🎮 Play Expedition</a>
+      </div>
+    </header>
+
+    <!-- QUICK JUMP NAV -->
+    <nav class="quick-nav">
+      <span style="font-size:12px; color:#64748b; align-self:center; margin-right:4px;">Jump to Chapter:</span>
+      <a href="#surface">🌲 1. Surface & Wellhouse</a>
+      <a href="#caves">🕯️ 2. Subterranean Caverns</a>
+      <a href="#maze">🌀 3. The Maze (All Alike)</a>
+      <a href="#deep">🐉 4. Deep Wonders & Endgame</a>
+      <a href="#exploration">🧭 5. Dead Ends & Exploration</a>
+      <a href="#items">🎒 6. Items & Legendary Treasures</a>
+    </nav>
+
+    <!-- SECTION 1: THE SURFACE & BRICK HOUSE -->
+    <h2 class="section-title" id="surface">🌲 Chapter I: Surface World & The Wellhouse</h2>
+    <p class="section-subtitle">Expedition staging ground: lush forests, 19th-century brick wellhouse exterior and interior, the stream valley, and the heavy steel cave entrance grate.</p>
+
+    <div class="grid">
+      <!-- Room 1: End of Road -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_1.jpg', 'Room 1: End of Road — Brick Wellhouse Exterior')">
+          <span class="card-tag">Expedition Start</span>
+          <img src="assets/scene_1.jpg" alt="End of Road" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 1: End of Road (Wellhouse Exterior)</h3>
+          <p class="card-desc">The end of a dirt road in dense woodland facing a 19th-century brick wellhouse where a small spring trickles out into a stone gutter.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 1 & 2</span>
+            <a href="index.html?teleport=1" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 3: Inside Building -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_3.jpeg', 'Room 3: Inside Wellhouse — Brick Building Interior with Clean Workbench')">
+          <span class="card-tag">Wellhouse Interior</span>
+          <img src="assets/scene_3.jpeg" alt="Inside Building" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 3: Inside Wellhouse Building</h3>
+          <div class="card-items-tag">
+            <span class="item-pill">🗝️ Set of Keys</span>
+            <span class="item-pill">🪔 Brass Lantern</span>
+            <span class="item-pill">🍾 Small Bottle</span>
+            <span class="item-pill">🍞 Tasty Food</span>
+          </div>
+          <p class="card-desc">Interior of the brick wellhouse with a stone spring basin housing essential starting gear: brass keys, brass lantern, water bottle, and food rations.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 3</span>
+            <a href="index.html?teleport=3" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 4: Valley Along Stream -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_4.jpg', 'Room 4: Valley Along Stream — Forest Canyon')">
+          <span class="card-tag">Stream Valley</span>
+          <img src="assets/scene_4.jpg" alt="Valley Along Stream" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Rooms 4 & 5: Valley Along Stream</h3>
+          <p class="card-desc">A rocky valley flanked by thick forest trees beside a tumbling stream flowing over a stony bed toward the subterranean depression.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 4 & 5</span>
+            <a href="index.html?teleport=4" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 7: Slit in Streambed -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_7.jpg', 'Room 7: Slit in Streambed — Where the Stream Vanishes')">
+          <span class="card-tag">Rock Fissure</span>
+          <img src="assets/scene_7.jpg" alt="Slit in Streambed" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 7: Slit in Streambed</h3>
+          <p class="card-desc">A 2-inch slit in bare limestone where the entire stream plunges into the rock beneath your feet. Downstream, the streambed is dry rock.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 7</span>
+            <a href="index.html?teleport=7" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 8: Outside Grate -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_8.jpg', 'Room 8: Outside Steel Grate — Subterranean Portal')">
+          <span class="card-tag">Cave Entrance</span>
+          <img src="assets/scene_8.jpg" alt="Outside Grate" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 8: Outside Steel Grate</h3>
+          <div class="card-items-tag">
+            <span class="item-pill">🔒 Steel Grate (Locked)</span>
+          </div>
+          <p class="card-desc">A 20-foot depression floored with bare dirt and enclosed by rock. Set securely into the earth is a heavy steel grate mounted in concrete and padlocked shut.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 8</span>
+            <a href="index.html?teleport=8" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 8: Outside Grate (Unlocked) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_8_unlocked.jpg', 'Room 8: Outside Steel Grate (Unlocked with Brass Keys)')">
+          <span class="card-tag">Lock Released</span>
+          <img src="assets/scene_8_unlocked.jpg" alt="Outside Grate Unlocked" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 8: Outside Steel Grate (Unlocked)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill">🔓 Steel Grate (Unlocked, Closed)</span>
+          </div>
+          <p class="card-desc">The heavy padlock has been unlocked with the brass keys. The grate is unlatched and ready to be swung open to access the cavern below.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 8 (Unlocked)</span>
+            <a href="index.html?teleport=8" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 8: Outside Grate (Opened) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_8_opened.jpg', 'Room 8: Outside Steel Grate (Unlocked & Opened)')">
+          <span class="card-tag">Portal Opened</span>
+          <img src="assets/scene_8_opened.jpg" alt="Outside Grate Opened" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 8: Outside Steel Grate (Opened)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill">🔓 Steel Grate (Unlocked & Open)</span>
+          </div>
+          <p class="card-desc">The steel grate has been unlocked and swung wide open, revealing a stone vertical shaft leading directly into the subterranean depths of Colossal Cave.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 8 (Open)</span>
+            <a href="index.html?teleport=8" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: SUBTERRANEAN CAVERNS -->
+    <h2 class="section-title" id="caves">🕯️ Chapter II: Subterranean Passages & Grand Caverns</h2>
+    <p class="section-subtitle">Low cobblestone crawls, the Debris Room with its glowing Elvish inscription, sloping canyons, and the magical crystal bridge.</p>
+
+    <div class="grid">
+      <!-- Room 9: Below Grate -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_9.jpg', 'Room 9: Below Steel Grate — Under the Surface Grate')">
+          <span class="card-tag">Subterranean Threshold</span>
+          <img src="assets/scene_9.jpg" alt="Below Grate" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 9: Below Steel Grate</h3>
+          <p class="card-desc">A small chamber beneath the 3x3 steel grate looking upward at daylight filtering through the iron bars; a low crawl over cobbles leads west into the darkness.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 9</span>
+            <a href="index.html?teleport=9" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 10: Cobble Crawl -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_10_cage.jpg', 'Room 10: Cobble Crawl — Smooth River Stone Passage with Wicker Cage')">
+          <span class="card-tag">Low Crawl</span>
+          <img src="assets/scene_10_cage.jpg" alt="Cobble Crawl with Wicker Cage" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 10: Cobble Crawl</h3>
+          <div class="card-items-tag">
+            <span class="item-pill">🧺 Wicker Cage</span>
+          </div>
+          <p class="card-desc">A very low limestone ceiling above a floor of smooth cobbles with the wicker bird cage resting on the stones; daylight through the distant grate is visible far behind to the east.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 10</span>
+            <a href="index.html?teleport=10" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 11: Debris Room with Black Rod -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_11_rod.jpg', 'Room 11: Debris Room — Glowing Elvish Inscription XYZZY & Black Rod')">
+          <span class="card-tag">Elvish Inscription</span>
+          <img src="assets/scene_11_rod.jpg" alt="Debris Room with Black Rod" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 11: Debris Room</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">🪄 Black Rod with Star</span>
+          </div>
+          <p class="card-desc">A damp cave chamber filled with piles of washed-in wood debris and mud, featuring the magical incantation <strong>XYZZY</strong> carved gracefully in glowing blue-white Elvish runes upon the stone wall.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 11</span>
+            <a href="index.html?teleport=11" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 12: Awkward Sloping Canyon -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_12.jpg', 'Room 12: Awkward Sloping Canyon — Jagged Incline')">
+          <span class="card-tag">Jagged Canyon</span>
+          <img src="assets/scene_12.jpg" alt="Sloping Canyon" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 12: Awkward Sloping Canyon</h3>
+          <p class="card-desc">A steep, narrow limestone canyon with jagged natural rock terraces sloping upward toward the west, distinct from the Debris Room below.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 12</span>
+            <a href="index.html?teleport=12" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 13: Bird Chamber with Velvet Pillow -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_13_pillow.jpg', 'Room 13: Bird Chamber — Calcite Dome, Songbird & Velvet Pillow')">
+          <span class="card-tag">Songbird & Pillow</span>
+          <img src="assets/scene_13_pillow.jpg" alt="Bird Chamber with Pillow" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 13: Bird Chamber</h3>
+          <div class="card-items-tag">
+            <span class="item-pill">🐦 Little Green Bird</span>
+            <span class="item-pill">🛋️ Velvet Pillow</span>
+          </div>
+          <p class="card-desc">A splendid 30-foot cathedral dome of warm, glistening orange calcite stalactites where a cheerful little green songbird perches upon a central rock.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 13</span>
+            <a href="index.html?teleport=13" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 14: Top of Small Pit -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_14.jpg', 'Room 14: Top of Small Pit — Stone Steps Descending into Pit')">
+          <span class="card-tag">Pit Descent</span>
+          <img src="assets/scene_14.jpg" alt="Top of Small Pit" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 14: Top of Small Pit</h3>
+          <p class="card-desc">A jagged rocky ledge overlooking a steep drop into the small pit. Narrow stone steps carved into natural rock lead down into the cool, damp mist below.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 14</span>
+            <a href="index.html?teleport=14" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 15: Hall of Mists (Pristine) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_15.jpg', 'Room 15: Hall of Mists — Vast Subterranean Cavern')">
+          <span class="card-tag">Cavern Landmark</span>
+          <img src="assets/scene_15.jpg" alt="Hall of Mists" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 15: Hall of Mists (Pristine)</h3>
+          <p class="card-desc">A vast subterranean cavern shrouded in soft glowing mist, surrounded by ancient limestone stalagmites and echoes of distant dripping water.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 15</span>
+            <a href="index.html?teleport=15" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 15: Dwarf Ambush (Aiming Axe) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_15_dwarf_aiming.jpg', 'Room 15: Dwarf Ambush — Poised to Throw Battle Axe')">
+          <span class="card-tag" style="background:#ef4444; color:#fff;">⚠️ NPC Encounter</span>
+          <img src="assets/scene_15_dwarf_aiming.jpg" alt="Dwarf Ambush Aiming" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 15: Dwarf Ambush (Aiming Axe)</h3>
+          <p class="card-desc">A fierce hooded dwarf emerges from behind the central limestone pillar, raising a heavy battle axe poised to strike at the player.</p>
+          <div class="card-actions">
+            <span class="room-badge">Encounter Frame 1</span>
+            <a href="index.html?teleport=15" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 15: Dwarf Throwing Axe (Mid-Air) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_15_dwarf_throwing.jpg', 'Room 15: Dwarf Throwing — Battle Axe Flying in Mid-Air')">
+          <span class="card-tag" style="background:#f97316; color:#fff;">🪓 Axe Hurled</span>
+          <img src="assets/scene_15_dwarf_throwing.jpg" alt="Dwarf Throwing Axe" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 15: Dwarf Throwing (Axe Mid-Air)</h3>
+          <p class="card-desc">The dwarf violently hurls his battle axe forward; the weapon spins in mid-air toward the player against the cavern mist while the ledge remains clear.</p>
+          <div class="card-actions">
+            <span class="room-badge">Encounter Frame 2</span>
+            <a href="index.html?teleport=15" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 15: Dwarf Fleeing & Cursing -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_15_dwarf.jpg', 'Room 15: Dwarf Fleeing — Axe Thrown & Cursing into Mist')">
+          <span class="card-tag" style="background:#f59e0b; color:#000;">⚠️ NPC Encounter</span>
+          <img src="assets/scene_15_dwarf.jpg" alt="Dwarf Fleeing" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 15: Dwarf Fleeing &amp; Cursing</h3>
+          <p class="card-desc">Having hurled his axe, the dwarf curses loudly in guttural dwarvish and retreats into the deep shadows of the subterranean corridor.</p>
+          <div class="card-actions">
+            <span class="room-badge">Encounter Frame 3</span>
+            <a href="index.html?teleport=15" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 15: Thrown Axe on Stone Ledge -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_15_axe.jpg', 'Room 15: Thrown Battle Axe Resting on Stone Ledge')">
+          <span class="card-tag">Interactive Item</span>
+          <img src="assets/scene_15_axe.jpg" alt="Battle Axe on Ledge" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 15: Dwarvish Axe on Ledge</h3>
+          <p class="card-desc">The thrown dwarvish axe lies embedded on the rocky foreground ledge, gleaming in the cave ambient light and available for pickup.</p>
+          <div class="card-actions">
+            <span class="room-badge">Encounter Frame 4 (Settled)</span>
+            <a href="index.html?teleport=15" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 17: East Bank of Fissure (Unbridged Chasm) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_17_nobridge.jpg', 'Room 17: East Bank of Fissure — Pitch-Black Chasm (Unbridged)')">
+          <span class="card-tag">Unbridged Chasm</span>
+          <img src="assets/scene_17_nobridge.jpg" alt="East Bank of Fissure (No Bridge)" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 17: East Bank of Fissure (No Bridge)</h3>
+          <p class="card-desc">A deep, impassable fissure slicing clear across the hall. The yawning abyss plunges into darkness with subterranean river mist swirling below until the black rod is waved.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 17 (Initial)</span>
+            <a href="index.html?teleport=17" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 17: Crystal Bridge over Fissure -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_17.jpg', 'Room 17: East Bank of Fissure — Spanning Crystal Bridge')">
+          <span class="card-tag">Crystal Bridge</span>
+          <img src="assets/scene_17.jpg" alt="Crystal Bridge" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 17: Crystal Bridge over Fissure</h3>
+          <p class="card-desc">A glittering crystal bridge spanning the mist-shrouded chasm in the Hall of Mists after waving the rusty-starred black rod.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 17 (Bridged)</span>
+            <a href="index.html?teleport=17" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 27: West Side of Fissure (Several Diamonds) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_27.jpg', 'Room 27: West Side of Fissure — Hall of Mists &amp; Several Diamonds')">
+          <span class="card-tag">Treasure Chamber</span>
+          <img src="assets/scene_27.jpg" alt="West Side of Fissure" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 27: West Side of Fissure</h3>
+          <div class="card-items-tag">
+            <span class="item-pill diamond">💎 Several Diamonds (+12 Pts)</span>
+          </div>
+          <p class="card-desc">On the west side of the fissure in the vast Hall of Mists. Sparkling diamonds glisten upon the cavern floor across from the crystal bridge.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 27 (Diamonds)</span>
+            <a href="index.html?teleport=27" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 18: Nugget Room (Native Gold) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_18.jpg', 'Room 18: Gold Nugget Room — Mountain of Native Gold')">
+          <span class="card-tag">Treasure Chamber</span>
+          <img src="assets/scene_18.jpg" alt="Gold Nugget Room" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 18: Nugget Room (Native Gold)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">🪙 Large Gold Nugget (+12 Pts)</span>
+          </div>
+          <p class="card-desc">A heavy head-sized nugget of solid native gold resting on the floor beneath an ancient inscription scratched on the rock: <em>"You won't get it up the steps"</em>.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 18 (With Gold)</span>
+            <a href="index.html?teleport=18" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 18: Nugget Room (Gold Claimed) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_18_nogold.jpg', 'Room 18: Gold Nugget Room (Gold Nugget Claimed)')">
+          <span class="card-tag">Treasure Claimed</span>
+          <img src="assets/scene_18_nogold.jpg" alt="Gold Nugget Claimed" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 18: Nugget Room (Gold Claimed)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill">Bare Gravel Floor</span>
+          </div>
+          <p class="card-desc">The heavy gold nugget has been lifted from the cave floor. The bare cavern floor sits silent beneath the ancient carved stone inscription.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 18 (No Gold)</span>
+            <a href="index.html?teleport=18" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 19: Hall of the Mountain King -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_19.jpg', 'Room 19: Hall of the Mountain King — The Coiled Serpent')">
+          <span class="card-tag">Chamber of the Serpent</span>
+          <img src="assets/scene_19.jpg" alt="Mountain King" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 19: Hall of the Mountain King</h3>
+          <div class="card-items-tag">
+            <span class="item-pill danger">🐍 Fierce Green Snake</span>
+          </div>
+          <p class="card-desc">A vast cathedral cavern with towering monolithic pillars, guarded by a fierce, giant emerald-scaled serpent coiled in the south passage.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 19</span>
+            <a href="index.html?teleport=19" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 19 (Alternate State): Hall of the Mountain King (Snake Defeated) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_19_snake_isdead.jpg', 'Room 19: Hall of the Mountain King — Snake Driven Away')">
+          <span class="card-tag">Dynamic State</span>
+          <img src="assets/scene_19_snake_isdead.jpg" alt="Mountain King Cleared" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 19: Mountain King (Snake Defeated)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Dynamic Scene Swap</span>
+            <span class="item-pill victory">🐦 Cleared by Songbird</span>
+          </div>
+          <p class="card-desc">Once the little green bird is released, it drives the fierce serpent away in a flurry of feathers, clearing the grand hall for safe passage.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 19 (State B)</span>
+            <a href="index.html?teleport=19" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 33: Y2 Cavern -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_33.jpg', 'Room 33: Y2 Cavern — Incantation Nexus')">
+          <span class="card-tag">Runic Boulder</span>
+          <img src="assets/scene_33.jpg" alt="Y2 Cavern" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 33: Y2 Cavern (Pristine)</h3>
+          <p class="card-desc">A spacious cavern featuring a large boulder marked with the characters <strong>"Y2"</strong>; nexus of the ancient teleportation words <em>PLUGH</em> and <em>PLOVER</em>.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 33 (Pristine)</span>
+            <a href="index.html?teleport=33" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 33: Dwarf Patrol (Hostile) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_33_dwarf_hostile.jpg', 'Room 33: Hostile Dwarf Patrol — Blocking Right Archway')">
+          <span class="card-tag" style="background:#ef4444; color:#fff;">⚠️ Hostile Dwarf</span>
+          <img src="assets/scene_33_dwarf_hostile.jpg" alt="Room 33 Dwarf Hostile" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 33: Hostile Dwarf Patrol</h3>
+          <p class="card-desc">A bearded dwarf warrior armed with a heavy battle axe stands guard at the dark eastern archway, snarling and blocking access across the Y2 rock.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 33 (Dwarf 3 Alive)</span>
+            <a href="index.html?teleport=33" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 33: Slain Dwarf (Vanquished) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_33_dwarf_slain.jpg', 'Room 33: Slain Dwarf — Vanquished with Axe in Chest')">
+          <span class="card-tag" style="background:#64748b; color:#fff;">💀 Vanquished NPC</span>
+          <img src="assets/scene_33_dwarf_slain.jpg" alt="Room 33 Dwarf Slain" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 33: Slain Dwarf on Floor</h3>
+          <p class="card-desc">The vanquished dwarf lies motionless on the damp cavern floor before the Y2 boulder with an axe lodged in his chest, corridor secured.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 33 (Dwarf 3 Slain)</span>
+            <a href="index.html?teleport=33" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 41: West End of Hall of Mists (Pristine) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_41.jpg', 'Room 41: West End of Hall of Mists — Mist-Cloaked Cavern Archway')">
+          <span class="card-tag">Cavern Archway</span>
+          <img src="assets/scene_41.jpg" alt="West End Hall of Mists" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 41: West End Hall of Mists</h3>
+          <p class="card-desc">A vast limestone archway opening into the west end of the Hall of Mists, shrouded in luminous subterranean fog with dark crawlways branching west and north.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 41 (Pristine)</span>
+            <a href="index.html?teleport=41" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 41: Dwarf Ambush (Hostile Template) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_41_dwarf_hostile.jpg', 'Room 41: Dwarf Ambush — Standing Poised at Mist Archway')">
+          <span class="card-tag" style="background:#ef4444; color:#fff;">⚠️ Dwarf Ambush</span>
+          <img src="assets/scene_41_dwarf_hostile.jpg" alt="Room 41 Dwarf Hostile" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 41: Dwarf Ambush</h3>
+          <p class="card-desc">The hooded dwarf leaps from the misty corridor archway, axe held ready, feet grounded on wet rock with atmospheric cave fog wrapping around his boots.</p>
+          <div class="card-actions">
+            <span class="room-badge">Template Composite (Hostile)</span>
+            <a href="index.html?teleport=41" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 41: Dwarf Slain (Vanquished Template) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_41_dwarf_slain.jpg', 'Room 41: Slain Dwarf — Fallen on Wet Limestone Ledge')">
+          <span class="card-tag" style="background:#64748b; color:#fff;">💀 Vanquished NPC</span>
+          <img src="assets/scene_41_dwarf_slain.jpg" alt="Room 41 Dwarf Slain" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 41: Slain Dwarf on Ledge</h3>
+          <p class="card-desc">The vanquished dwarf lies motionless along the limestone ledge with player's axe in his chest, bathed in the soft glow of subterranean mist.</p>
+          <div class="card-actions">
+            <span class="room-badge">Template Composite (Slain)</span>
+            <a href="index.html?teleport=41" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: THE MAZE OF ALL ALIKE -->
+    <h2 class="section-title" id="maze">🌀 Chapter III: Maze of Twisty Little Passages, All Alike</h2>
+    <p class="section-subtitle">Interconnected limestone passages with subtly distinct geological markers, capturing the disorienting feeling of the legendary 1976 labyrinth.</p>
+
+    <div class="grid">
+      <!-- Variant 1: 3-Way Branch -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/maze_1.jpg', 'Maze All Alike — Variant 1: 3-Way Branch (Dripping Fissure)')">
+          <span class="card-tag">3 Forward Passages</span>
+          <img src="assets/maze_1.jpg" alt="Maze Variant 1" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Variant 1: The Dripping Fissure (3-Way)</h3>
+          <p class="card-desc">A dark twisting corridor with <strong>3 forward archways</strong> and needle stalactites dripping into a reflective stone pool.</p>
+          <div class="card-actions">
+            <span class="room-badge">Rooms 42, 44, 45, 50, 51</span>
+            <a href="index.html?teleport=42" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Variant 2: 2-Way Branch -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/maze_2.jpg', 'Maze All Alike — Variant 2: 2-Way Branch (Bioluminescent Moss)')">
+          <span class="card-tag">2 Forward Passages</span>
+          <img src="assets/maze_2.jpg" alt="Maze Variant 2" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Variant 2: The Bioluminescent Moss (2-Way)</h3>
+          <p class="card-desc">Identical corridor contours with <strong>2 forward openings</strong> (right fork and left fissure) coated in faint glowing cyan cave lichen.</p>
+          <div class="card-actions">
+            <span class="room-badge">Rooms 43, 49</span>
+            <a href="index.html?teleport=43" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Variant 3: Calcite Vein & Fallen Slab -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/maze_3.jpg', 'Maze All Alike — Variant 3: Calcite Vein & Fallen Slab')">
+          <span class="card-tag">3 Forward Passages</span>
+          <img src="assets/maze_3.jpg" alt="Maze Variant 3" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Variant 3: The Calcite Vein & Fallen Slab</h3>
+          <div class="card-items-tag">
+            <span class="item-pill silver">🥈 Bars of Silver (+12 Pts in R44)</span>
+          </div>
+          <p class="card-desc">A fallen limestone slab resting against a corridor bend traversed by milky calcite crystal veins catching the lantern gleam.</p>
+          <div class="card-actions">
+            <span class="room-badge">Rooms 44, 52</span>
+            <a href="index.html?teleport=44" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Variant 4: Column Pillar -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/maze_4.jpg', 'Maze All Alike — Variant 4: Monolithic Column')">
+          <span class="card-tag">3 Forward Passages</span>
+          <img src="assets/maze_4.jpg" alt="Maze Variant 4" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Variant 4: The Column Pillar</h3>
+          <p class="card-desc">A massive natural limestone pillar where stalactite and stalagmite fused, dividing the corridor into two arched passages.</p>
+          <div class="card-actions">
+            <span class="room-badge">Rooms 45, 50</span>
+            <a href="index.html?teleport=45" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Variant 5: Low Arch Crawl -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/maze_5.jpg', 'Maze All Alike — Variant 5: Low Arch Crawl')">
+          <span class="card-tag">2 Forward Passages</span>
+          <img src="assets/maze_5.jpg" alt="Maze Variant 5" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Variant 5: The Low Arch Crawl</h3>
+          <p class="card-desc">A low creeping archway dusted with delicate gypsum flower crystals glistening across the ceiling vault.</p>
+          <div class="card-actions">
+            <span class="room-badge">Rooms 51, 53</span>
+            <a href="index.html?teleport=51" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Variant 6: Drafty Bend -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/maze_6.jpg', 'Maze All Alike — Variant 6: Drafty Bend & Mist Wisps')">
+          <span class="card-tag">2 Forward Passages</span>
+          <img src="assets/maze_6.jpg" alt="Maze Variant 6" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Variant 6: The Drafty Bend & Mist Wisps</h3>
+          <p class="card-desc">A sharp 90-degree corridor bend filled with swirling phantom wisps of mist carried by a cold updraft from unseen depths.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 55</span>
+            <a href="index.html?teleport=55" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dead End / Pirate Lair -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/maze_deadend.jpg', 'Room 56: Pirate\'s Dead End — Concealed Booty Chest')">
+          <span class="card-tag">Dead End / Lair</span>
+          <img src="assets/maze_deadend.jpg" alt="Pirate Lair" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 56: Pirate's Dead End (Pristine)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">🏴‍☠️ Pirate's Treasure Chest</span>
+          </div>
+          <p class="card-desc">A concealed stone cul-de-sac where the pirate stashes his heavy brass-bound wooden chest overflowing with pirated gold booty.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 56 (Chest Alone)</span>
+            <a href="index.html?teleport=56" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 56: Pirate Standing Guard -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_56_pirate_standguard.jpg', 'Room 56: Pirate Standing Guard — Brandishing Cutlass beside Chest')">
+          <span class="card-tag" style="background:#0284c7; color:#fff;">🏴‍☠️ Pirate Lair</span>
+          <img src="assets/scene_56_pirate_standguard.jpg" alt="Pirate Standing Guard" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 56: Pirate Standing Guard</h3>
+          <div class="card-items-tag">
+            <span class="item-pill danger">⚔️ Cutlass Ready</span>
+            <span class="item-pill gold">💰 Pouch of Gold</span>
+          </div>
+          <p class="card-desc">The pirate stands proudly beside his treasure chest, illuminated by the warm golden lantern light, daring the adventurer to approach.</p>
+          <div class="card-actions">
+            <span class="room-badge">Template Composite (Standguard)</span>
+            <a href="index.html?teleport=56" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 56: Pirate Stealing & Fleeing -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_56_pirate_stealing.jpg', 'Room 56: Pirate Stealing — Laughing \'Har, Har!\' with Plunder')">
+          <span class="card-tag" style="background:#f59e0b; color:#000;">💰 Snatch &amp; Flee</span>
+          <img src="assets/scene_56_pirate_stealing.jpg" alt="Pirate Stealing" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 56: Pirate Stealing ("Har, Har!")</h3>
+          <p class="card-desc">Having scooped player treasures, the pirate clutches his overflowing gold sack and laughs mockingly over his shoulder as he retreats.</p>
+          <div class="card-actions">
+            <span class="room-badge">Template Composite (Stealing)</span>
+            <a href="index.html?teleport=56" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 56: Pirate Defeated on Stone Floor -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_56_pirate_defeated.jpg', 'Room 56: Pirate Defeated — Vanquished with Dropped Cutlass, Hat, Key & Coins')">
+          <span class="card-tag" style="background:#64748b; color:#fff;">💀 Defeated</span>
+          <img src="assets/scene_56_pirate_defeated.jpg" alt="Pirate Defeated" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 56: Pirate Defeated</h3>
+          <div class="card-items-tag">
+            <span class="item-pill victory">🔑 Brass Chest Key Dropped</span>
+          </div>
+          <p class="card-desc">The pirate lies flat on the stone floor before his treasure chest, tricorn hat knocked off, dropping the antique brass chest key and scattered coins.</p>
+          <div class="card-actions">
+            <span class="room-badge">Template Composite (Defeated)</span>
+            <a href="index.html?teleport=56" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: DEEP ENCOUNTERS & ENDGAME -->
+    <h2 class="section-title" id="deep">🐉 Chapter IV: Deep Wonders & Legendary Dens</h2>
+    <p class="section-subtitle">The secret emerald grotto, the slumbering green dragon on a royal Persian rug, and the sealed dynamite repository.</p>
+
+    <div class="grid">
+      <!-- Room 100: Plover Room -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_100.jpg', 'Room 100: Plover Room — Luminescent Emerald Grotto')">
+          <span class="card-tag">Mythic Grotto</span>
+          <img src="assets/scene_100.jpg" alt="Plover Room" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 100: Plover Room (Flawless Emerald)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gem">💎 Flawless Emerald (+12 Pts)</span>
+          </div>
+          <p class="card-desc">A serene secret alcove beyond an impossibly narrow crack; an emerald the size of a plover's egg radiates emerald light atop a stone pedestal.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 100</span>
+            <a href="index.html?teleport=100" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 100 (Alternate State): Plover Room After Emerald Claimed -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_100_no_emerald.jpg', 'Room 100: Plover Room — Bare Stone Pedestal (Emerald Claimed)')">
+          <span class="card-tag">Dynamic State</span>
+          <img src="assets/scene_100_no_emerald.jpg" alt="Plover Room Bare Pedestal" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 100: Plover Room (Emerald Claimed)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Dynamic Scene Swap</span>
+            <span class="item-pill victory">🏆 Emerald in Satchel</span>
+          </div>
+          <p class="card-desc">Once the flawless egg-sized gem is claimed, the ancient limestone pedestal stands bare, ready for the player to speak the magic word <em>PLOVER</em>.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 100 (State B)</span>
+            <a href="index.html?teleport=100" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 108: Dark Room (Platinum Pyramid) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_108.jpg', 'Room 108: Dark Room — Obsidian Chamber & Platinum Pyramid')">
+          <span class="card-tag">Dark Chamber</span>
+          <img src="assets/scene_108.jpg" alt="Dark Room with Platinum Pyramid" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 108: Dark Room (Platinum Pyramid)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">🔺 Platinum Pyramid (+12 Pts)</span>
+          </div>
+          <p class="card-desc">An obsidian-black chamber carved from solid subterranean rock. Atop a carved stone pedestal rests a lustrous platinum pyramid etched with ancient runes.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 108</span>
+            <a href="index.html?teleport=108" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 108 (Alternate State): Dark Room (Pyramid Claimed) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_108_no_pyramid.jpg', 'Room 108: Dark Room — Bare Stone Pedestal (Pyramid Claimed)')">
+          <span class="card-tag">Dynamic State</span>
+          <img src="assets/scene_108_no_pyramid.jpg" alt="Dark Room Bare Pedestal" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 108: Dark Room (Pyramid Claimed)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Dynamic Scene Swap</span>
+            <span class="item-pill victory">🏆 Pyramid in Satchel</span>
+          </div>
+          <p class="card-desc">The heavy platinum pyramid has been lifted from the pedestal, leaving the ancient obsidian stone pedestal silent in the dark.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 108 (State B)</span>
+            <a href="index.html?teleport=108" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 110: Soft Room (Ming Vase) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_110.jpg', 'Room 110: Soft Room — Velvet Moss & Delicate Ming Vase')">
+          <span class="card-tag">Velvet Cavern</span>
+          <img src="assets/scene_110.jpg" alt="Soft Room with Ming Vase" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 110: Soft Room (Ming Vase)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">🏺 Ming Dynasty Vase (+14 Pts)</span>
+          </div>
+          <p class="card-desc">The walls, floor, and ceiling are carpeted in lush, soft emerald moss. Resting gracefully upon a woven mat in the center is an exquisitely fragile blue-and-white Ming porcelain vase.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 110</span>
+            <a href="index.html?teleport=110" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 110 (Alternate State): Soft Room (Vase Claimed) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_110_no_vase.jpg', 'Room 110: Soft Room — Empty Velvet Moss Floor (Vase Claimed)')">
+          <span class="card-tag">Dynamic State</span>
+          <img src="assets/scene_110_no_vase.jpg" alt="Soft Room Empty Moss Floor" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 110: Soft Room (Vase Claimed)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Dynamic Scene Swap</span>
+            <span class="item-pill victory">🏆 Ming Vase in Satchel</span>
+          </div>
+          <p class="card-desc">The fragile vase has been carefully lifted from the mat. The quiet velvet moss chamber glows softly with ambient bioluminescence.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 110 (State B)</span>
+            <a href="index.html?teleport=110" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 113: Shell Room (Giant Clam & Pearl) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_113.jpg', 'Room 113: Shell Room — Mother-of-Pearl & Giant Clam with Pearl')">
+          <span class="card-tag">Shell Cavern</span>
+          <img src="assets/scene_113.jpg" alt="Shell Room with Giant Clam" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 113: Shell Room (Giant Clam &amp; Pearl)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gem">⚪ Glistening Pearl (+14 Pts)</span>
+            <span class="item-pill">🐚 Giant Clam</span>
+          </div>
+          <p class="card-desc">Cavern walls encrusted with iridescent mother-of-pearl fossils. In the center, an enormous prehistoric giant clam rests on a sandbank, its fluted shell parted to reveal a glowing pearl.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 91 &amp; 113</span>
+            <a href="index.html?teleport=113" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 113 (Alternate State): Shell Room (Pearl Claimed) -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_113_no_clam.jpg', 'Room 113: Shell Room — Empty Sand Bed (Pearl Claimed)')">
+          <span class="card-tag">Dynamic State</span>
+          <img src="assets/scene_113_no_clam.jpg" alt="Shell Room Empty Sand Bed" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 113: Shell Room (Pearl Claimed)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Dynamic Scene Swap</span>
+            <span class="item-pill victory">🏆 Pearl in Satchel</span>
+          </div>
+          <p class="card-desc">The glistening pearl has been claimed from the sandbank, leaving the rippled sand beneath the iridescent mother-of-pearl fossil cavern walls.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 113 (State B)</span>
+            <a href="index.html?teleport=113" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 115: Dragon's Den -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_115.jpg', 'Room 115: Dragon\'s Den — Slumbering Dragon on Persian Rug')">
+          <span class="card-tag">Dragon's Lair</span>
+          <img src="assets/scene_115.jpg" alt="Dragon's Den" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 115: Dragon's Den (Slumbering Dragon)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">🧶 Persian Rug (+12 Pts)</span>
+            <span class="item-pill danger">🐉 Fierce Green Dragon</span>
+          </div>
+          <p class="card-desc">A vast volcanic chamber where an enormous, armored green dragon slumbers atop a priceless crimson-and-gold Persian silk rug.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 115</span>
+            <a href="index.html?teleport=115" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 115 (Alternate State): Dragon's Den After Rug Taken -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_115_no_rug.jpg', 'Room 115: Dragon\'s Den — Bare Volcanic Rock (Rug Secured)')">
+          <span class="card-tag">Dynamic State</span>
+          <img src="assets/scene_115_no_rug.jpg" alt="Dragon's Den Bare Rock" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 115: Dragon's Den (Rug Claimed)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Dynamic Scene Swap</span>
+            <span class="item-pill victory">🏆 Rug in Satchel</span>
+          </div>
+          <p class="card-desc">Once the ferocious dragon is slain and the Persian rug is lifted, the chamber reveals raw volcanic basalt and smoldering embers.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 115 (State B)</span>
+            <a href="index.html?teleport=115" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 140: The Repository -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/scene_140.jpg', 'Room 140: The Repository — Endgame Blast Vault')">
+          <span class="card-tag">Victory Repository</span>
+          <img src="assets/scene_140.jpg" alt="The Repository" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Room 140: The Repository (Dynamite Vault)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill danger">🧨 Dynamite Stick</span>
+            <span class="item-pill gold">🏆 15 Deposited Treasures</span>
+          </div>
+          <p class="card-desc">An ancient sealed vault closed tight during cave-in; a stick of dynamite with a burning red fuse awaits ignition to blast through to victory.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 140</span>
+            <a href="index.html?teleport=140" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: OFF-TRACK EXPLORATION & IMPASSABLE DEAD ENDS -->
+    <h2 class="section-title" id="exploration">🧭 Chapter V: Off-Track Exploration &amp; Impassable Dead Ends</h2>
+    <p class="section-subtitle">Environments prepared for adventurers who wander off the beaten path: ancient impenetrable forests, disorienting mist thickets, granite cliff cul-de-sacs, massive subterranean rockfalls, and yawning abyss pits.</p>
+
+    <div class="grid">
+      <!-- Forest Dense -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/forest_dense.jpg', 'Open Forest: Dense Woods — Impassable Briars &amp; Knotted Ancient Oaks')">
+          <span class="card-tag">Surface Forest</span>
+          <img src="assets/forest_dense.jpg" alt="Dense Impassable Forest" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Forest: Impassable Knotted Woods</h3>
+          <div class="card-items-tag">
+            <span class="item-pill">Exploration Biome</span>
+            <span class="item-pill danger">Path Blocked</span>
+          </div>
+          <p class="card-desc">Ancient mossy oaks and giant twisting roots form an impenetrable living barrier choked with thick thorny briars. Sunlight filters through a heavy green canopy.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 5 &amp; Surface Wander</span>
+            <a href="index.html?teleport=5" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forest Fog -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/forest_fog.jpg', 'Deep Forest: Misty Thicket — Disorienting Fog &amp; Rotting Mossy Logs')">
+          <span class="card-tag">Surface Forest</span>
+          <img src="assets/forest_fog.jpg" alt="Misty Forest Thicket" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Forest: Disorienting Foggy Wilderness</h3>
+          <div class="card-items-tag">
+            <span class="item-pill">Exploration Biome</span>
+            <span class="item-pill">Trail Dissolves</span>
+          </div>
+          <p class="card-desc">Towering hemlock and pine trunks vanishing into rolling white mist. Fallen rotting logs and mossy boulders choke the forest floor, with no visible trail forward.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 6 &amp; Deep Woods</span>
+            <a href="index.html?teleport=6" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forest Cliff -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/forest_cliff.jpg', 'Hill in Forest: Granite Precipice — Sheer Impassable Rock Face')">
+          <span class="card-tag">Surface Cul-de-Sac</span>
+          <img src="assets/forest_cliff.jpg" alt="Forest Granite Precipice" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Hill: Vertical Granite Cliff Wall</h3>
+          <div class="card-items-tag">
+            <span class="item-pill">Exploration Biome</span>
+            <span class="item-pill danger">Dead End</span>
+          </div>
+          <p class="card-desc">The wooded trail abruptly ends at the foot of an imposing vertical granite cliff face covered in creeping ivy and scree rubble, blocking any further passage.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 2 &amp; Ridge Dead End</span>
+            <a href="index.html?teleport=2" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cave Rockfall Collapse -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/cave_collapse.jpg', 'Cave Dead End: Massive Rockfall — Collapsed Limestone Cave-In')">
+          <span class="card-tag">Subterranean Dead End</span>
+          <img src="assets/cave_collapse.jpg" alt="Collapsed Cave Tunnel" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cavern: Massive Rockfall Cave-In</h3>
+          <div class="card-items-tag">
+            <span class="item-pill danger">Tunnel Collapsed</span>
+            <span class="item-pill">Turn Back</span>
+          </div>
+          <p class="card-desc">A subterranean passage completely blocked by tons of shattered limestone boulders and fallen stalactites. Ambient dust motes drift in the damp stagnant air.</p>
+          <div class="card-actions">
+            <span class="room-badge">Subterranean Cul-de-Sac</span>
+            <a href="index.html?teleport=46" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cave Solid Bedrock -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/cave_bedrock.jpg', 'Cave Dead End: Solid Bedrock — Dripping Flowstone Cul-de-Sac')">
+          <span class="card-tag">Subterranean Dead End</span>
+          <img src="assets/cave_bedrock.jpg" alt="Solid Bedrock Dead End" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Crawlway: Dripping Bedrock Dead End</h3>
+          <div class="card-items-tag">
+            <span class="item-pill danger">Solid Rock Face</span>
+            <span class="item-pill">No Exit</span>
+          </div>
+          <p class="card-desc">A narrow limestone corridor terminating abruptly against a solid, glistening vertical rock wall with mineral draperies and wet stone textures.</p>
+          <div class="card-actions">
+            <span class="room-badge">Subterranean Cul-de-Sac</span>
+            <a href="index.html?teleport=48" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cave Chasm Pit -->
+      <div class="card">
+        <div class="card-img-wrap" onclick="openModal('assets/cave_chasm.jpg', 'Cave Precipice: Brink of the Pit — Yawning Subterranean Void')">
+          <span class="card-tag">Lethal Precipice</span>
+          <img src="assets/cave_chasm.jpg" alt="Yawning Chasm Void" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Precipice: Yawning Abyss &amp; Pit Edge</h3>
+          <div class="card-items-tag">
+            <span class="item-pill danger">⚠️ Brink of Deep Pit</span>
+            <span class="item-pill">Fatal Fall Hazard</span>
+          </div>
+          <p class="card-desc">The stone floor ends at a jagged ledge overlooking an immense, bottomless subterranean void. Cold drafts blow up from below; one step forward means plunging to your doom.</p>
+          <div class="card-actions">
+            <span class="room-badge">Room 58 &amp; Pit Edge</span>
+            <a href="index.html?teleport=58" class="btn-play">⚡ Teleport Here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: OBJECTS, TOOLS & 15 CANONICAL TREASURES -->
+    <h2 class="section-title" id="items">🎒 Chapter VI: Spelunking Tools, Artifacts &amp; 15 Legendary Treasures</h2>
+    <p class="section-subtitle">Interactive equipment, puzzle keys, and all 15 canonical treasures required for maximum score in Colossal Cave Adventure.</p>
+
+    <div class="grid">
+      <!-- Keys -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/objects/keys.png', 'Set of Brass Keys — Transparent PNG Object Model')">
+          <span class="card-tag">Transparent PNG Object</span>
+          <img src="assets/objects/keys.png" alt="Keys" loading="lazy" style="object-fit:contain; max-height:80px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🗝️ Set of Brass Keys</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Transparent Object</span>
+            <span class="item-pill">Unlocks Steel Grate</span>
+          </div>
+          <p class="card-desc">Antique brass skeleton keys on a metal ring. Positioned dynamically upon the wooden workbench in Room 3 and takeable/droppable in any cavern.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 3</span>
+            <a href="index.html?teleport=3" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lamp -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/objects/lantern.png', 'Brass Lantern — Transparent PNG Object Model')">
+          <span class="card-tag">Transparent PNG Object</span>
+          <img src="assets/objects/lantern.png" alt="Lantern" loading="lazy" style="object-fit:contain; max-height:80px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🪔 Brass Lantern</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Transparent Object</span>
+            <span class="item-pill">330 Oil Turns</span>
+          </div>
+          <p class="card-desc">Authentic brass oil hurricane lantern resting on the workbench in Room 3. Provides dynamic light cone and radial warmth inside subterranean darkness.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 3</span>
+            <a href="index.html?teleport=3" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottle -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/objects/bottle.png', 'Small Glass Bottle — Transparent PNG Object Model')">
+          <span class="card-tag">Transparent PNG Object</span>
+          <img src="assets/objects/bottle.png" alt="Bottle" loading="lazy" style="object-fit:contain; max-height:80px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🍾 Small Glass Bottle</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Transparent Object</span>
+            <span class="item-pill">Water / Oil Container</span>
+          </div>
+          <p class="card-desc">Glass swing-top bottle resting on the wellhouse workbench. Can be carried and filled with fresh spring water or oil to lubricate rusted machinery.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 3</span>
+            <a href="index.html?teleport=3" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Food -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/objects/food_with_bowl.png', 'Tasty Food Rations — Transparent PNG Object Model')">
+          <span class="card-tag">Transparent PNG Object</span>
+          <img src="assets/objects/food_with_bowl.png" alt="Food" loading="lazy" style="object-fit:contain; max-height:80px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🍞 Tasty Food Rations</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Transparent Object</span>
+            <span class="item-pill">Tames Cave Bear</span>
+          </div>
+          <p class="card-desc">Trail rations in a hand-carved wooden bowl with a spoon resting on the Room 3 workbench. Pacifies the hungry chained cave bear in the Barren Room.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 3</span>
+            <a href="index.html?teleport=3" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cage -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/objects/cage.png', 'Wicker Bird Cage — Transparent PNG Object Model')">
+          <span class="card-tag">Transparent PNG Object</span>
+          <img src="assets/objects/cage.png" alt="Cage" loading="lazy" style="object-fit:contain; max-height:80px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🧺 Wicker Bird Cage</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Transparent Object</span>
+            <span class="item-pill">Captures Bird</span>
+          </div>
+          <p class="card-desc">Wicker basket cage lying on the river stones in Room 10 (Cobble Crawl). Essential for safely netting the little green songbird.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 10</span>
+            <a href="index.html?teleport=10" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rod -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/objects/black_rod_with_rusty_star.png', 'Black Rod with Rusty Star — Transparent PNG Object Model')">
+          <span class="card-tag">Transparent PNG Object</span>
+          <img src="assets/objects/black_rod_with_rusty_star.png" alt="Black Rod" loading="lazy" style="object-fit:contain; max-height:80px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🪄 Black Rod with Rusty Star</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Transparent Object</span>
+            <span class="item-pill gem">Crystal Bridge Key</span>
+          </div>
+          <p class="card-desc">A three-foot black iron rod with a rusty five-pointed star on one end. High-resolution transparent PNG object that renders dynamically across any cavern floor.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 11</span>
+            <a href="index.html?teleport=11" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bird -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/patches/r13_bird.png', 'Little Green Bird — Room 13 Perched Songbird Patch')">
+          <span class="card-tag">Organic Scene Patch</span>
+          <img src="assets/patches/r13_bird.png" alt="Bird" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🐦 Little Green Bird</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Scene 13 Patch</span>
+            <span class="item-pill gem">Drives Off Serpent</span>
+          </div>
+          <p class="card-desc">Little green songbird perched upon the calcite shelf in Room 13. When released near the fierce serpent in Room 19, it attacks relentlessly and drives the snake away.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 13</span>
+            <a href="index.html?teleport=13" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillow -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/objects/pillow.png', 'Velvet Pillow — Transparent PNG Object Model')">
+          <span class="card-tag">Transparent PNG Object</span>
+          <img src="assets/objects/pillow.png" alt="Pillow" loading="lazy" style="object-fit:contain; max-height:80px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🛋️ Velvet Pillow</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Transparent Object</span>
+            <span class="item-pill">Cushions Ming Vase</span>
+          </div>
+          <p class="card-desc">Plush velvet pillow with gold tassels resting on the stone floor of Room 13. Cushions the fragile Ming vase to prevent it from shattering.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 13</span>
+            <a href="index.html?teleport=13" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gold Nugget -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/objects/gold.png', 'Large Gold Nugget — Transparent PNG Object Model')">
+          <span class="card-tag">Transparent PNG Object</span>
+          <img src="assets/objects/gold.png" alt="Gold Nugget" loading="lazy" style="object-fit:contain; max-height:80px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🪙 Large Gold Nugget</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Transparent Object</span>
+            <span class="item-pill gold">+12 Deposit Points</span>
+          </div>
+          <p class="card-desc">A heavy boulder of solid native gold. Placed onto the illuminated stone floor of Room 3 when banked.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 18</span>
+            <a href="index.html?teleport=18" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diamonds -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/items/diamonds.png', 'Several Sparkling Diamonds — Room 27 (West Side of Fissure)')">
+          <span class="card-tag">Treasure (+12 Pts)</span>
+          <img src="assets/items/diamonds.png" alt="Diamonds" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">💎 Several Diamonds</h3>
+          <div class="card-items-tag">
+            <span class="item-pill diamond">+12 Deposit Points</span>
+            <span class="item-pill">West Side Fissure</span>
+          </div>
+          <p class="card-desc">Several glittering, multi-carat cut diamonds sparkling on the cavern floor of Room 27 across the crystal bridge.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 27</span>
+            <a href="index.html?teleport=27" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Silver Bars -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/items/silver.png', 'Bars of Silver — Room 44 (Maze All Alike)')">
+          <span class="card-tag">Treasure (+12 Pts)</span>
+          <img src="assets/items/silver.png" alt="Silver Bars" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🥈 Bars of Pure Silver</h3>
+          <div class="card-items-tag">
+            <span class="item-pill silver">+12 Deposit Points</span>
+            <span class="item-pill">Maze All Alike</span>
+          </div>
+          <p class="card-desc">Three heavy bars of fine 999 silver resting upon a fallen calcite slab deep inside Room 44 of the maze of twisty passages.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 44</span>
+            <a href="index.html?teleport=44" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pot of Coins -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/items/coins.png', 'Pot of Silver & Gold Coins — Room 57 (Brink of Pit)')">
+          <span class="card-tag">Treasure (+12 Pts)</span>
+          <img src="assets/items/coins.png" alt="Coins" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">💰 Pot of Silver & Gold Coins</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">+12 Deposit Points</span>
+          </div>
+          <p class="card-desc">An ancient cast-iron pot overflowing with centuries-old gold and silver coinage recovered from a hidden crevice across the fissure.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 57</span>
+            <a href="index.html?teleport=57" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jeweled Eggs -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/items/eggs.png', 'Nest of Golden Eggs — Room 101 (Giant Room)')">
+          <span class="card-tag">Treasure (+12 Pts)</span>
+          <img src="assets/items/eggs.png" alt="Golden Eggs" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🪺 Nest of Golden Eggs</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">+12 Deposit Points</span>
+            <span class="item-pill">Giant's Beanstalk Nest</span>
+          </div>
+          <p class="card-desc">A woven nest containing precious solid-gold eggs laid by the fabled hen in the Giant Room atop the beanstalk.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 101</span>
+            <a href="index.html?teleport=101" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ming Vase -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/items/vase.png', 'Delicate Ming Vase — Room 110 (Soft Room)')">
+          <span class="card-tag">Treasure (+12 Pts)</span>
+          <img src="assets/items/vase.png" alt="Ming Vase" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🏺 Delicate Ming Vase</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">+12 Deposit Points</span>
+            <span class="item-pill danger">Extremely Fragile</span>
+          </div>
+          <p class="card-desc">A priceless Ming Dynasty white and blue porcelain vase decorated with imperial dragons; shatters into fragments if dropped onto stone without the velvet pillow.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 110</span>
+            <a href="index.html?teleport=110" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flawless Emerald -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/objects/emerald.png', 'Flawless Emerald — Transparent PNG Object Model')">
+          <span class="card-tag">Transparent PNG Object</span>
+          <img src="assets/objects/emerald.png" alt="Emerald" loading="lazy" style="object-fit:contain; max-height:80px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">❇️ Flawless Plover Emerald</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">✨ Transparent Object</span>
+            <span class="item-pill gem">+12 Deposit Points</span>
+          </div>
+          <p class="card-desc">An emerald the size of a plover's egg radiating sparkling emerald green light. Can only be carried through the tight fissure alone.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 100</span>
+            <a href="index.html?teleport=100" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platinum Pyramid -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/items/pyramid.png', 'Platinum Pyramid — Room 108 (Dark Room)')">
+          <span class="card-tag">Treasure (+12 Pts)</span>
+          <img src="assets/items/pyramid.png" alt="Pyramid" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🔺 Platinum Pyramid</h3>
+          <div class="card-items-tag">
+            <span class="item-pill silver">+12 Deposit Points</span>
+            <span class="item-pill">Dark Room Secret</span>
+          </div>
+          <p class="card-desc">An eight-inch solid platinum geometric pyramid inscribed with mysterious celestial hieroglyphs on its polished base.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 108</span>
+            <a href="index.html?teleport=108" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pearl -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/items/pearl.png', 'Glistening Pearl — Room 113 (Shell Room)')">
+          <span class="card-tag">Treasure (+12 Pts)</span>
+          <img src="assets/items/pearl.png" alt="Pearl" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">⚪ Enormous Glistening Pearl</h3>
+          <div class="card-items-tag">
+            <span class="item-pill silver">+12 Deposit Points</span>
+            <span class="item-pill">Giant Bivalve Clam</span>
+          </div>
+          <p class="card-desc">An enormous pearl with incandescent rainbow sheen resting inside a giant ancient bivalve clam whose iron-like hinge requires oil to pry open.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 113</span>
+            <a href="index.html?teleport=113" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persian Rug -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/items/rug.png', 'Persian Silk Rug — Room 115 (Dragon\'s Den)')">
+          <span class="card-tag">Treasure (+12 Pts)</span>
+          <img src="assets/items/rug.png" alt="Rug" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🧶 Gorgeous Persian Silk Rug</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">+12 Deposit Points</span>
+            <span class="item-pill danger">Dragon's Bedding</span>
+          </div>
+          <p class="card-desc">A fabulous hand-woven Persian silk rug interwoven with gold thread and rubies, lying beneath the bulk of the sleeping green dragon.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 115</span>
+            <a href="index.html?teleport=115" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rare Spices -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/items/spices.png', 'Rare Spices — Room 125 (Chamber of Boulders)')">
+          <span class="card-tag">Treasure (+12 Pts)</span>
+          <img src="assets/items/spices.png" alt="Spices" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🫙 Jar of Rare Spices</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">+12 Deposit Points</span>
+          </div>
+          <p class="card-desc">An ancient beeswax-sealed earthenware jar containing the rarest spices known to antiquity, wafting scents of musk and aged cloves.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 125</span>
+            <a href="index.html?teleport=125" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Golden Chain -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/items/chain.png', 'Golden Chain — Room 130 (Barren Room)')">
+          <span class="card-tag">Treasure (+12 Pts)</span>
+          <img src="assets/items/chain.png" alt="Golden Chain" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">⛓️ Solid Golden Chain</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">+12 Deposit Points</span>
+            <span class="item-pill danger">Bear Restraint</span>
+          </div>
+          <p class="card-desc">A heavy golden chain securing the ferocious cave bear to the wall; can be unlocked with brass keys once the bear is pacified with food rations.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 130</span>
+            <a href="index.html?teleport=130" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pirate Chest -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/items/chest.png', 'Pirate\'s Treasure Chest — Room 56 (Maze Dead End)')">
+          <span class="card-tag">Treasure (+12 Pts)</span>
+          <img src="assets/items/chest.png" alt="Treasure Chest" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🏴‍☠️ Pirate's Treasure Chest</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">+12 Deposit Points</span>
+            <span class="item-pill">Pirate Booty Stash</span>
+          </div>
+          <p class="card-desc">A banded oak sea chest locked with a skull padlock, used by the thieving pirate to conceal player treasures plundered in the Hall of Mists.</p>
+          <div class="card-actions">
+            <span class="room-badge">Initial Location: Room 56</span>
+            <a href="index.html?teleport=56" class="btn-play">⚡ Teleport to Room</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Axe -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/objects/axe.png', 'Dwarvish Throwing Axe — Transparent PNG Object Model')">
+          <span class="card-tag">Transparent PNG Object</span>
+          <img src="assets/objects/axe.png" alt="Axe" loading="lazy" style="object-fit:contain; max-height:80px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🪓 Dwarvish Throwing Axe</h3>
+          <div class="card-items-tag">
+            <span class="item-pill danger">Senjata Tempur</span>
+            <span class="item-pill">Defeats Hostile Dwarves</span>
+          </div>
+          <p class="card-desc">A razor-sharp dwarvish hand axe wrapped in leather cord. Hurled by the first attacking dwarf; if retrieved, it can be thrown back to slay hostile dwarves.</p>
+          <div class="card-actions">
+            <span class="room-badge">Location: Appears on Dwarf Ambush</span>
+            <a href="index.html?teleport=15" class="btn-play">⚡ To Hall of Mists</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Axe In-Situ Patch -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/patches/r15_axe.png', 'Dwarvish Axe — Room 15 Foreground Ledge Patch')">
+          <span class="card-tag">Room 15 Ledge Patch</span>
+          <img src="assets/patches/r15_axe.png" alt="Axe Patch" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🪓 Dwarvish Axe (Ledge Crop)</h3>
+          <div class="card-items-tag">
+            <span class="item-pill danger">Photoshop GenFill Crop</span>
+            <span class="item-pill">Room 15 Stone Ledge</span>
+          </div>
+          <p class="card-desc">High-precision extracted patch from Photoshop Generative Fill, aligned with sub-pixel cross-correlation to the foreground limestone ledge in the Hall of Mists.</p>
+          <div class="card-actions">
+            <span class="room-badge">assets/patches/r15_axe.png</span>
+            <a href="index.html?teleport=15" class="btn-play">⚡ To Hall of Mists</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dwarf Standing Template (Transparent PNG) -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/dwarf_standing_template.png', 'Dwarf Standing Template — Rotoscoped Transparent Cutout')">
+          <span class="card-tag" style="background:#0284c7; color:#fff;">Template Sprite</span>
+          <img src="assets/dwarf_standing_template.png" alt="Dwarf Standing Cutout" loading="lazy" style="height:110px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🧔 Dwarf Standing Template</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">Rotoscoped PNG</span>
+            <span class="item-pill danger">Battle Axe Ready</span>
+          </div>
+          <p class="card-desc">Clean rotoscoped alpha cutout of the hostile hooded dwarf standing with battle axe, isolated from scene 33 background for universal room compositing.</p>
+          <div class="card-actions">
+            <span class="room-badge">509×1252 RGBA (from dwarf_standing.jpg)</span>
+            <a href="index.html?teleport=33" class="btn-play">⚡ To Y2 Cavern</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dwarf Slain Template (Transparent PNG) -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/dwarf_slain_template.png', 'Dwarf Slain Template — Rotoscoped Transparent Cutout')">
+          <span class="card-tag" style="background:#475569; color:#fff;">Template Sprite</span>
+          <img src="assets/dwarf_slain_template.png" alt="Dwarf Slain Cutout" loading="lazy" style="height:90px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">💀 Dwarf Slain Template</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">Rotoscoped PNG</span>
+            <span class="item-pill">Vanquished NPC</span>
+          </div>
+          <p class="card-desc">Clean rotoscoped alpha cutout of the fallen dwarf lying on his back with an axe embedded in his chest, ready for placement in any cavern corridor.</p>
+          <div class="card-actions">
+            <span class="room-badge">1441×1341 RGBA (from dwarf_isdead.jpg)</span>
+            <a href="index.html?teleport=33" class="btn-play">⚡ To Y2 Cavern</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pirate Sneaking Template -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/pirate_sneaking_template.png', 'Pirate Sneaking Template — Shadowy Cutpurse with Empty Loot Sack')">
+          <span class="card-tag" style="background:#0284c7; color:#fff;">Pirate Template</span>
+          <img src="assets/pirate_sneaking_template.png" alt="Pirate Sneaking" loading="lazy" style="height:110px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🏴‍☠️ Pirate Sneaking</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">Rotoscoped PNG</span>
+            <span class="item-pill">Empty Loot Sack</span>
+          </div>
+          <p class="card-desc">The pirate stealthily emerging from the cavern shadows, gripping a handaxe and an open burlap sack ready to swipe player treasures.</p>
+          <div class="card-actions">
+            <span class="room-badge">1515×2201 RGBA</span>
+            <a href="index.html?teleport=56" class="btn-play">⚡ To Pirate Lair</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pirate Stealing Template -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/pirate_stealing_template.png', 'Pirate Stealing Template — Cackling \'Har, Har!\' with Plunder')">
+          <span class="card-tag" style="background:#f59e0b; color:#000;">Pirate Template</span>
+          <img src="assets/pirate_stealing_template.png" alt="Pirate Stealing" loading="lazy" style="height:110px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🏴‍☠️ Pirate Stealing ("Har, Har!")</h3>
+          <div class="card-items-tag">
+            <span class="item-pill gold">💰 Plundered Gold</span>
+            <span class="item-pill">Mocking Wave</span>
+          </div>
+          <p class="card-desc">Dynamic fleeing pose as the pirate clutches his sack of stolen gold coins and chalice, waving mockingly over his shoulder.</p>
+          <div class="card-actions">
+            <span class="room-badge">1127×2102 RGBA</span>
+            <a href="index.html?teleport=56" class="btn-play">⚡ To Pirate Lair</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pirate Standguard Template -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/pirate_standguard_template.png', 'Pirate Standguard Template — Brandishing Cutlass beside Chest')">
+          <span class="card-tag" style="background:#0284c7; color:#fff;">Pirate Template</span>
+          <img src="assets/pirate_standguard_template.png" alt="Pirate Standguard" loading="lazy" style="height:110px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🏴‍☠️ Pirate Standguard</h3>
+          <div class="card-items-tag">
+            <span class="item-pill danger">⚔️ Cutlass Brandished</span>
+            <span class="item-pill gold">🪙 Gold Pouch</span>
+          </div>
+          <p class="card-desc">Proud confrontational stance at Room 56: cutlass raised, gold pouch in hand, daring the player to touch his treasure chest.</p>
+          <div class="card-actions">
+            <span class="room-badge">1428×2171 RGBA</span>
+            <a href="index.html?teleport=56" class="btn-play">⚡ To Pirate Lair</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pirate Runaway Template -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/pirate_runaway_template.png', 'Pirate Runaway Template — Terrified Panic as Axe is Hurled')">
+          <span class="card-tag" style="background:#ef4444; color:#fff;">Pirate Template</span>
+          <img src="assets/pirate_runaway_template.png" alt="Pirate Runaway" loading="lazy" style="height:110px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">🏴‍☠️ Pirate Runaway</h3>
+          <div class="card-items-tag">
+            <span class="item-pill danger">😱 Terrified Panic</span>
+            <span class="item-pill victory">🔑 Drops Chest Key</span>
+          </div>
+          <p class="card-desc">Terrified reaction when attacked: pirate recoiling in panic, tricorn hat flying off, dropping his cutlass and brass chest key.</p>
+          <div class="card-actions">
+            <span class="room-badge">1504×2328 RGBA</span>
+            <a href="index.html?teleport=56" class="btn-play">⚡ To Pirate Lair</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pirate Falling / Defeated Template -->
+      <div class="card">
+        <div class="card-img-wrap item-sprite-wrap" onclick="openModal('assets/pirate_falling_template.png', 'Pirate Falling Template — Slain on Floor with Dropped Key & Coins')">
+          <span class="card-tag" style="background:#64748b; color:#fff;">Pirate Template</span>
+          <img src="assets/pirate_falling_template.png" alt="Pirate Falling" loading="lazy" style="height:80px;">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">💀 Pirate Defeated / Falling</h3>
+          <div class="card-items-tag">
+            <span class="item-pill action">Rotoscoped PNG</span>
+            <span class="item-pill victory">Vanquished Corsair</span>
+          </div>
+          <p class="card-desc">Full body collapsed flat on the stone floor, knocked out by the axe throw, surrounded by fallen cutlass, hat, chest key, and coins.</p>
+          <div class="card-actions">
+            <span class="room-badge">1549×1680 RGBA</span>
+            <a href="index.html?teleport=56" class="btn-play">⚡ To Pirate Lair</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Fullscreen Viewer -->
+  <div id="image-modal" class="modal" onclick="closeModal()">
+    <button class="modal-close" onclick="closeModal()">✕ Close (Esc)</button>
+    <div class="modal-img-container" onclick="event.stopPropagation()">
+      <img id="modal-img" src="" alt="Fullscreen scene">
+      <div id="modal-caption" class="modal-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(src, caption) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('modal-caption').textContent = caption;
+      document.getElementById('image-modal').classList.add('active');
+    }
+    function closeModal() {
+      document.getElementById('image-modal').classList.remove('active');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>

@@ -10,6 +10,7 @@
 //
 // Coordinates are the original (row, col) grid; dir is 1..8 (1 = north,
 // clockwise). Scenario ids keep the ORIGINAL menu numbering (0-based).
+// Names borrowed from novels, films and television are replaced with our own (OUR_NAMES there).
 
 export const SPEC_FIELDS = ["bs","fs","ta","guns","class","hull","qual","crew1","crew2","crew3","gunL","gunR","carL","carR","rig1","rig2","rig3","rig4","pts"];
 
@@ -333,11 +334,11 @@ export const SCENARIOS = [
     ],
   },
   {
-    id: 21, name: "Hornblower and the Natividad",
+    id: 21, name: "Larkspur vs. Candela",
     winddir: 7, windspeed: 5, windchange: 5,
     ships: [
-      {"name":"Lydia","spec":68,"nationality":1,"row":12,"col":40,"dir":2},
-      {"name":"Natividad","spec":69,"nationality":2,"row":2,"col":40,"dir":4},
+      {"name":"Larkspur","spec":68,"nationality":1,"row":12,"col":40,"dir":2},
+      {"name":"Candela","spec":69,"nationality":2,"row":2,"col":40,"dir":4},
     ],
   },
   {
@@ -359,10 +360,10 @@ export const SCENARIOS = [
     ],
   },
   {
-    id: 24, name: "Hornblower and the battle of Rosas bay",
+    id: 24, name: "The Battle of Rosas Bay",
     winddir: 7, windspeed: 3, windchange: 6,
     ships: [
-      {"name":"Sutherland","spec":5,"nationality":1,"row":13,"col":30,"dir":2},
+      {"name":"Northmoor","spec":5,"nationality":1,"row":13,"col":30,"dir":2},
       {"name":"Turenne","spec":10,"nationality":3,"row":9,"col":35,"dir":6},
       {"name":"Nightmare","spec":9,"nationality":3,"row":7,"col":37,"dir":6},
       {"name":"Paris","spec":53,"nationality":3,"row":3,"col":45,"dir":4},
@@ -399,11 +400,11 @@ export const SCENARIOS = [
     ],
   },
   {
-    id: 28, name: "Voyage to the Bottom of the Sea",
+    id: 28, name: "The Deep Below",
     winddir: 4, windspeed: 3, windchange: 6,
     ships: [
-      {"name":"Seaview","spec":71,"nationality":0,"row":6,"col":3,"dir":3},
-      {"name":"Flying Sub","spec":64,"nationality":0,"row":8,"col":3,"dir":3},
+      {"name":"Seafarer","spec":71,"nationality":0,"row":6,"col":3,"dir":3},
+      {"name":"Flying Fish","spec":64,"nationality":0,"row":8,"col":3,"dir":3},
       {"name":"Mermaid","spec":70,"nationality":1,"row":2,"col":5,"dir":5},
       {"name":"Giant Squid","spec":53,"nationality":2,"row":10,"col":30,"dir":8},
     ],
@@ -430,17 +431,17 @@ export const SCENARIOS = [
     ],
   },
   {
-    id: 31, name: "Star Trek",
+    id: 31, name: "Among the Stars",
     winddir: 1, windspeed: 3, windchange: 4,
     ships: [
-      {"name":"Enterprise","spec":76,"nationality":5,"row":-10,"col":60,"dir":7},
+      {"name":"Endeavour","spec":76,"nationality":5,"row":-10,"col":60,"dir":7},
       {"name":"Yorktown","spec":77,"nationality":5,"row":0,"col":70,"dir":7},
-      {"name":"Reliant","spec":78,"nationality":5,"row":10,"col":70,"dir":7},
+      {"name":"Resolute","spec":78,"nationality":5,"row":10,"col":70,"dir":7},
       {"name":"Galileo","spec":79,"nationality":5,"row":20,"col":60,"dir":7},
-      {"name":"Kobayashi Maru","spec":80,"nationality":6,"row":0,"col":120,"dir":7},
-      {"name":"Klingon II","spec":81,"nationality":6,"row":10,"col":120,"dir":7},
-      {"name":"Red Orion","spec":82,"nationality":7,"row":0,"col":0,"dir":3},
-      {"name":"Blue Orion","spec":83,"nationality":7,"row":10,"col":0,"dir":3},
+      {"name":"Korvan Star","spec":80,"nationality":6,"row":0,"col":120,"dir":7},
+      {"name":"Korvan II","spec":81,"nationality":6,"row":10,"col":120,"dir":7},
+      {"name":"Red Outlander","spec":82,"nationality":7,"row":0,"col":0,"dir":3},
+      {"name":"Blue Outlander","spec":83,"nationality":7,"row":10,"col":0,"dir":3},
     ],
   },
 ];

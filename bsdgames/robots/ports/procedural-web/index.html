@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>robots — Pied Type</title>
+<meta name="description" content="robots(6), the 1984 BSD game, set in wood type and lead. Every pixel and sound is made by code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600&family=IBM+Plex+Mono:wght@400;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/ui/style.css">
+<script type="importmap">{ "imports": { "three": "./src/vendor/three.module.js" } }</script>
+</head>
+<body class="view-modern">
+<header id="bar" role="toolbar" aria-label="Settings">
+  <div class="brand"><span class="glyph">+</span> robots <em>set in wood &amp; lead</em></div>
+  <div class="tools">
+    <button id="b-new" title="New game (setup)">New</button>
+    <button id="b-view" title="View: modern / classic / split (v)" aria-pressed="false">Modern</button>
+    <button id="b-preview" title="Next-turn preview (p)" aria-pressed="true">Preview</button>
+    <button id="b-hint" title="Hint panel (`)" aria-pressed="false">Hint</button>
+    <button id="b-override" title="Override (\)" aria-pressed="false">Override</button>
+    <button id="b-sound" title="Sound (m)" aria-pressed="false">Sound off</button>
+    <button id="b-settings" title="Settings">Settings</button>
+    <button id="b-help" title="Help (?)">?</button>
+  </div>
+</header>
+<main id="views">
+  <canvas id="scene" aria-label="The forme: robots as red plus signs, you as the at-sign" role="img"></canvas>
+  <div id="classic" aria-hidden="true"><pre id="term"></pre><span id="cursor"></span></div>
+  <div id="combo" aria-hidden="true"></div>
+  <div id="slug" aria-hidden="true"></div>
+  <div id="badge" hidden>OVERRIDE ACTIVE</div>
+  <div id="toast" role="status"></div>
+</main>
+<footer id="foot" aria-label="Status">
+  <span id="f-level">Level 1</span>
+  <span id="f-robots">10 robots</span>
+  <span id="f-score">Score 0</span>
+  <span id="f-wait"></span>
+  <span id="f-count"></span>
+  <span id="f-mode"></span>
+  <span class="touch">
+    <button data-key="t" title="Teleport">t</button>
+    <button data-key="w" title="Wait for the end (risky)">w</button>
+    <button data-key=">" title="Stay until a robot is next to you">&gt;</button>
+    <button data-key="." title="Stay one turn">.</button>
+  </span>
+</footer>
+<div id="panels"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<noscript><p class="nojs">This port needs JavaScript. The original is in any BSD games package: <code>robots</code>.</p></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -149,7 +149,7 @@ export function mergeOrders(orders, patch) {
 export const FEATURED = [
   { id: 13, mood: 'golden', tag: 'Frigate duel', year: 1813, blurb: 'Off Boston light, Broke\'s drilled Shannon waits for the green-crewed Chesapeake. A classic single-ship action in a fresh breeze.' },
   { id: 10, mood: 'gale', tag: 'Frigate duel in a gale', year: 1812, blurb: 'Old Ironsides against the Guerriere, far out in the Atlantic south-east of Halifax. A gale is blowing: heavy seas favour the flush-decked frigate.' },
-  { id: 21, mood: 'tropic', tag: 'Frigate vs. ship of the line', year: 1808, blurb: 'Forester\'s Lydia, 36, meets the Spanish 50-gun Natividad in the Pacific. Speed and nerve against weight of metal.' },
+  { id: 21, mood: 'tropic', tag: 'Frigate vs. ship of the line', year: 1808, blurb: 'An imagined action: the Larkspur, 36, meets the Spanish 50-gun Candela in the Pacific. Speed and nerve against weight of metal.' },
   { id: 17, mood: 'dusk', tag: 'High seas', year: 1797, blurb: 'Two frigates harry a French 74 on a lee shore in rising seas — the storm keeps her lower ports shut. The man page\'s own example.' },
   { id: 18, mood: 'haze', tag: 'Line battle', year: 1801, blurb: 'Saumarez\'s squadron against Spanish and French ships of the line in the Gut of Gibraltar. Ten ships, three nations, 112-gun three-deckers.' },
 ];

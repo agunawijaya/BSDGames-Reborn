@@ -153,14 +153,16 @@ saved battle continues identically.
 ### Ships (`render/hull.js`, `rig.js`, `ship.js`, `flags.js`)
 
 See [ADR 005](./decisions/005-ship-rigging-and-masts.md) for the
-engine-value → visual table. Hulls are lofted from cross-sections
-(sheer, tumblehome, raked stem and transom, the run), painted on a
-per-ship canvas (copper, wales, gun-deck bands, ports, planking,
-weathering; port openings marked in alpha so fire shows through them).
-The hull material carries 24 shot-hole slots, soot and burn uniforms.
-Sails bulge in the vertex shader (normals from finite differences),
-tear in the fragment shader, glow when back-lit. Rigging is line
-segments per mast group, so it falls with the mast.
+engine-value → visual table. Hulls, spars and ropes are five models
+made by `scripts/ships` and loaded by `ship-models.js`, each at three
+levels of detail. Every corner and rope end names the spar it belongs
+to; `rig.js` hands the shaders one matrix a spar each frame, so masts
+fall, yards brace and ropes follow with no work per part. Gun ports are
+numbered the same way (open, shut, shot away). The hull material
+carries 24 shot-hole slots, soot and burn uniforms. All fifteen sails
+of a ship are one mesh: they bulge and furl in the vertex shader, tear
+in the fragment shader and let the sun through. Ropes are instanced
+ribbons with sag, never drawn thinner than a pixel.
 
 ### Effects (`render/fx.js`)
 

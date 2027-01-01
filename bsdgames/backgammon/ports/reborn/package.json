@@ -1,0 +1,16 @@
+{
+  "name": "@usr-games/game-backgammon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Homeward: race your fifteen home with a coach at your elbow. Inspired by backgammon and teachgammon (BSD games).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@usr-games/kit": "*"
+  }
+}

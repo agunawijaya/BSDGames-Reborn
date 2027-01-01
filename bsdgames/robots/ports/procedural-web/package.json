@@ -1,0 +1,20 @@
+{
+  "name": "@bsdgames/robots-procedural-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Pied Type: robots(6) set in wood type and lead. A zero-raster procedural port: vendored Three.js + GLSL, Web Audio synthesis, an engine golden-tested against the original C.",
+  "author": "Agun Wijaya",
+  "license": "MIT",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.js",
+    "check:raster": "node scripts/check-no-raster.mjs",
+    "oracle": "node scripts/oracle/capture.mjs",
+    "shots": "node scripts/shots.mjs",
+    "compare": "node scripts/compare.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

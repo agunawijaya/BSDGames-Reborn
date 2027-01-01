@@ -16,7 +16,7 @@ const turn = (st, orders = {}) => resolveTurn(st, { [st.players[0]]: orders });
 test('T-01 scenario menu lists all 32 original scenarios', () => {
   assert.equal(SCENARIOS.length, 32);
   assert.equal(SCENARIOS[0].name, 'Ranger vs. Drake');
-  assert.equal(SCENARIOS[31].name, 'Star Trek');
+  assert.equal(SCENARIOS[31].name, 'Among the Stars');
   for (const f of FEATURED) assert.ok(SCENARIOS[f.id], `featured ${f.id} exists`);
 });
 
@@ -32,14 +32,14 @@ test('staged scenarios: 22 historical actions, each with a known mood', () => {
   }
 });
 
-test('T-02 scenario 21 is Hornblower and the Natividad', () => {
-  assert.equal(SCENARIOS[21].name, 'Hornblower and the Natividad');
+test('T-02 scenario 21 is Larkspur vs. Candela', () => {
+  assert.equal(SCENARIOS[21].name, 'Larkspur vs. Candela');
 });
 
-test('T-03 ship 0 of scenario 21 is the British Lydia', () => {
+test('T-03 ship 0 of scenario 21 is the British Larkspur', () => {
   const st = createGame({ scenarioId: 21, playerShip: 0, seed: 1 });
   const me = st.ships[0];
-  assert.equal(me.name, 'Lydia');
+  assert.equal(me.name, 'Larkspur');
   assert.equal(COUNTRY[me.nationality], 'British');
   assert.equal(me.human, true);
   assert.equal(glyph(st, me), 'b0');
@@ -326,22 +326,22 @@ test('T-23 two captains in one battle (engine-level; network join is ADR 003)', 
 test('T-24 top ten sailors, ranked by net points', () => {
   let board = [];
   const add = (captain, points, shipPts) => {
-    ({ board } = recordScore(board, { captain, login: captain.toLowerCase(), ship: 'Lydia', scenario: 'x', points, shipPts }));
+    ({ board } = recordScore(board, { captain, login: captain.toLowerCase(), ship: 'Larkspur', scenario: 'x', points, shipPts }));
   };
-  add('Hornblower', 20, 13);
+  add('Whitlock', 20, 13);
   add('Bush', 10, 13);
   add('Pellew', 60, 14);
   for (let i = 0; i < 12; i++) add(`Mid${i}`, i + 1, 20);
   assert.equal(board.length, 10);
   assert.equal(board[0].captain, 'Pellew');
-  assert.equal(board[1].captain, 'Hornblower');
+  assert.equal(board[1].captain, 'Whitlock');
   assert.ok(board.every((r, i) => i === 0 || board[i - 1].net >= r.net));
   assert.match(formatBoard(board)[1], /Pellew/);
 });
 
 test('T-25 score display with login names', () => {
-  const { board } = recordScore([], { captain: 'Hornblower', login: 'horatio', ship: 'Lydia', scenario: 's', points: 13, shipPts: 13 });
-  assert.match(formatBoard(board, { logins: true })[1], /Hornblower \(horatio\)/);
+  const { board } = recordScore([], { captain: 'Whitlock', login: 'horatio', ship: 'Larkspur', scenario: 's', points: 13, shipPts: 13 });
+  assert.match(formatBoard(board, { logins: true })[1], /Whitlock \(horatio\)/);
   assert.doesNotMatch(formatBoard(board)[1], /horatio/);
 });
 

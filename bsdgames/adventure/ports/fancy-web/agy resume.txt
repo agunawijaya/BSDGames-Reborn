@@ -1,0 +1,2 @@
+Resume with -c (or command below):
+agy --conversation=7889bbad-e0d9-402e-a4bb-31e56116d81b

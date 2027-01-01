@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>hangman · fancy-web · POC — Escape the Gallows</title>
+<title>Escape the Gallows</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -11,6 +11,8 @@
     --parchment: #d8c9a8;
     --parchment-soft: #8a7f68;
     --parchment-faint: #58513f;
+    /* The faint ink for small text: --parchment-faint is 2.6:1 on the rooms' dark floors, this is 4.7:1 or better. */
+    --parchment-dim: #857a63;
     --danger: #d4574a;
     --success: #7ec48f;
     --gold: #d4a44a;
@@ -81,7 +83,7 @@
   .eyebrow {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px; letter-spacing: 0.32em;
-    color: var(--parchment-faint); text-transform: uppercase;
+    color: var(--parchment-dim); text-transform: uppercase;
   }
   .title { font-size: 24px; font-weight: 400; letter-spacing: 0.04em; color: var(--parchment); font-style: italic; }
   .theme-picker { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
@@ -109,10 +111,19 @@
     color: var(--parchment-soft);
   }
   .hud-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .hud-label { color: var(--parchment-faint); font-size: 8px; letter-spacing: 0.3em; }
+  .hud-label { color: var(--parchment-dim); font-size: 8px; letter-spacing: 0.3em; }
   .hud-value { color: var(--parchment); font-size: 11px; }
   .hud-value.danger { color: var(--danger); }
-  .hud-sep { color: var(--parchment-faint); }
+  .hud-sep { color: var(--parchment-dim); }
+  .hud-pause {
+    padding: 4px 12px; background: rgba(0,0,0,0.4);
+    border: 1px solid var(--parchment-faint); border-radius: 999px;
+    color: var(--parchment-soft); cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  .hud-pause:hover { color: var(--parchment); border-color: var(--parchment-soft); }
+  .hud-pause kbd { font: inherit; opacity: 0.8; margin-left: 4px; }
 
   /* STAGE */
   .stage {
@@ -132,13 +143,12 @@
 
   .scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-  /* Absolute-positioned asset containers (host <img> assets) */
+  /* Absolute-positioned containers for the pictures drawn in code */
   .asset {
     position: absolute;
     pointer-events: none;
     display: flex; align-items: center; justify-content: center;
   }
-  .asset img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
   /* ─── PIRATE ─── */
   .pirate-wall {
@@ -148,12 +158,9 @@
   /* Wood grain from reference — keep grain visible, only lightly tint/darken */
   .pirate-planks-bg {
     position: absolute; inset: 0;
-    background-image: url('./references/wood_grain_texture.svg');
-    background-size: 380px auto;
-    background-repeat: repeat;
-    filter: sepia(0.6) saturate(0.85) brightness(0.48) contrast(1.15);
-    opacity: 1;
+    filter: brightness(0.82);
   }
+  [data-art] > svg { width: 100%; height: 100%; display: block; overflow: visible; }
   /* Subtle darken vignette for depth — NOT crushing the grain */
   .pirate-planks-tint {
     position: absolute; inset: 0;
@@ -163,7 +170,7 @@
     pointer-events: none;
   }
 
-  /* Torch (uses torch.jpg base + animated SVG flame overlay) */
+  /* Wall torch: the iron sconce (src/art/hold.mjs) under the animated SVG flame */
   .pirate-torch {
     position: absolute;
     width: 82px; height: 220px;
@@ -175,8 +182,6 @@
   .torch-base {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
-    object-fit: contain;
-    filter: url(#removeWhite) brightness(1.05) contrast(1.1);
   }
   .torch-flame-svg {
     position: absolute;
@@ -203,95 +208,73 @@
     pointer-events: none;
     filter: brightness(0.75) saturate(1.05) drop-shadow(0 6px 10px rgba(0,0,0,0.6));
   }
-  .pirate-chest img { width: 100%; height: 100%; object-fit: contain; }
 
   /* Barrel container that follows the water surface */
   .pirate-barrel {
     position: absolute;
     right: 22%; width: 110px; height: 140px;
-    transform-origin: 50% 100%;
-    animation: barrelBob 4.2s ease-in-out infinite;
+    transform-origin: 50% 72%;
+    animation: barrelBob 3.4s ease-in-out infinite;
     transition: bottom 1.1s cubic-bezier(0.3, 0.7, 0.4, 1);
-    filter: brightness(0.55) saturate(1.1) contrast(1.2);
+    filter: brightness(0.82) saturate(1.05);
     z-index: 2;
   }
-  .pirate-barrel img { filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6)); }
+  /* Afloat: it rides each small wave, rolls a little and drifts with the swell. */
   @keyframes barrelBob {
-    0%   { transform: translateY(0)    rotate(-2deg); }
-    50%  { transform: translateY(-6px) rotate(2deg); }
-    100% { transform: translateY(0)    rotate(-2deg); }
+    0%   { transform: translate(0, 0)      rotate(-5deg); }
+    25%  { transform: translate(3px, -9px) rotate(1deg); }
+    50%  { transform: translate(5px, -3px) rotate(6deg); }
+    75%  { transform: translate(1px, -10px) rotate(0deg); }
+    100% { transform: translate(0, 0)      rotate(-5deg); }
   }
 
-  /* Pirate character (uses pirates_01.png — full color skeleton pirate, native transparency) */
+  /* Captain Blackrot (src/art/captain.mjs) */
   .pirate-character {
     position: absolute;
-    left: 40%; top: 38%;
-    height: 58%; width: auto;
+    left: 40%; top: 30%;
+    height: 66%; aspect-ratio: 420 / 800;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
     z-index: 2;
     pointer-events: none;
   }
-  .pirate-character img {
-    height: 100%; width: auto;
-    display: block;
-    filter: contrast(1.05) brightness(0.95) drop-shadow(0 4px 8px rgba(0,0,0,0.5));
-  }
 
   /* ─── LAB ─── */
-  .lab-wall {
-    position: absolute; inset: 0;
-    background:
-      linear-gradient(180deg, #1c2830 0%, #08101a 100%);
-  }
+  .lab-wall { position: absolute; inset: 0; }
   .lab-tiles {
+    display: none;
     position: absolute; inset: 0;
     background-image:
       linear-gradient(90deg, rgba(6,10,14,0.5) 0px, rgba(6,10,14,0.5) 1px, transparent 1px, transparent 80px),
       linear-gradient(180deg, rgba(6,10,14,0.5) 0px, rgba(6,10,14,0.5) 1px, transparent 1px, transparent 80px);
   }
   .lab-periodic {
-    position: absolute; top: 8%; left: 8%; width: 24%; height: 40%;
-    opacity: 0.4;
+    position: absolute; top: 9%; left: 9%; width: 24%; height: 34%;
+    opacity: 0.92;
     filter: drop-shadow(0 0 12px rgba(138, 255, 126, 0.3));
   }
-  .lab-periodic img { filter: hue-rotate(60deg) saturate(0.7) brightness(1.1); }
 
   /* Vitruvian Man on upper right wall, aligned with periodic table */
   .lab-vitruvian {
-    position: absolute; top: 8%; right: 8%; width: 22%; height: 40%;
-    opacity: 0.55;
+    position: absolute; top: 9%; right: 9%; width: 20%; height: 40%;
+    opacity: 0.95;
     z-index: 1;
     filter: drop-shadow(0 0 12px rgba(138, 255, 126, 0.3));
-  }
-  .lab-vitruvian img {
-    width: 100%; height: 100%; object-fit: contain;
-    /* SVG uses pure black lines — invert first to make them light on dark bg */
-    filter: invert(0.9) hue-rotate(60deg) saturate(0.6) brightness(1.05);
   }
 
   /* Atom — spinning + glowing pulse */
   .lab-atom {
-    position: absolute; top: 22%; left: 42%; width: 16%; height: 30%;
-    opacity: 0.85;
+    position: absolute; top: 20%; left: 42%; width: 16%; height: 30%;
+    opacity: 0.95;
     animation: atomSpin 8s linear infinite;
+  }
+  .lab-atom [data-art] { width: 100%; height: 100%; animation: atomGlow 2.4s ease-in-out infinite; }
+  @keyframes atomGlow {
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(138, 255, 126, 0.5)); }
+    50% { filter: brightness(1.3) drop-shadow(0 0 22px rgba(200, 255, 180, 0.9)); }
   }
   @keyframes atomSpin {
     0%   { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
-  }
-  .lab-atom img {
-    animation: atomPulse 2.4s ease-in-out infinite;
-  }
-  @keyframes atomPulse {
-    0%, 100% {
-      filter: hue-rotate(60deg) saturate(1.4) brightness(1.2)
-              drop-shadow(0 0 10px rgba(138, 255, 126, 0.6))
-              drop-shadow(0 0 22px rgba(138, 255, 126, 0.3));
-    }
-    50% {
-      filter: hue-rotate(60deg) saturate(1.55) brightness(1.55)
-              drop-shadow(0 0 22px rgba(200, 255, 180, 0.95))
-              drop-shadow(0 0 50px rgba(138, 255, 126, 0.65));
-    }
   }
 
   /* Tesla coil — 2x size, glowing pulse (dimmer), feet on floor (slightly raised) */
@@ -301,23 +284,9 @@
     z-index: 2;
     animation: teslaGlow 2.6s ease-in-out infinite;
   }
-  .lab-tesla img {
-    width: 100%; height: 100%;
-    object-fit: contain;
-    object-position: bottom;
-    display: block;
-  }
   @keyframes teslaGlow {
-    0%, 100% {
-      filter: brightness(0.95)
-              drop-shadow(0 0 14px rgba(138, 255, 126, 0.4))
-              drop-shadow(0 0 30px rgba(138, 255, 126, 0.22));
-    }
-    50% {
-      filter: brightness(1.35)
-              drop-shadow(0 0 30px rgba(200, 255, 180, 0.95))
-              drop-shadow(0 0 65px rgba(138, 255, 126, 0.55));
-    }
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(138, 255, 126, 0.3)); }
+    50% { filter: drop-shadow(0 0 22px rgba(203, 188, 255, 0.55)) drop-shadow(0 0 40px rgba(138, 255, 126, 0.3)); }
   }
 
   /* Lab tools now sit ON the drawn steel table (tabletop at ~22% from bottom) */
@@ -327,41 +296,22 @@
     z-index: 2;
     filter: brightness(0.85) drop-shadow(0 0 10px rgba(138, 255, 126, 0.3));
   }
-  .lab-distillation img {
-    width: 100%; height: 100%;
-    object-fit: contain;
-    object-position: bottom;
-    display: block;
-  }
   .lab-labtool {
     position: absolute; bottom: 22%; right: 24%;
     width: 12%; height: 34%;
     z-index: 2;
     filter: brightness(0.85) drop-shadow(0 0 8px rgba(138, 255, 126, 0.25));
   }
-  .lab-labtool img {
-    width: 100%; height: 100%;
-    object-fit: contain;
-    object-position: bottom;
-    display: block;
-  }
 
-  /* Alchemist character — alive at center, suffocated shifted left so body stays at same visual spot */
+  /* Doktor Formalin. His container's data-slump (the miss count) poses him; he sinks and finally
+     lies across the floor to the right, outside his box, so the box lets him overflow. */
   .lab-character {
     position: absolute;
-    left: 36%; bottom: 4%;
-    height: 46%; width: auto;
+    left: 36%; bottom: 3%;
+    height: 50%; aspect-ratio: 320 / 560;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6));
     z-index: 3;
     pointer-events: none;
-  }
-  /* Suffocated state (jpeg) — the person is off-center in the source image,
-     so shift container left to keep the body in the same visual position (no transition, instant swap) */
-  .lab-character:has(img[src$=".jpeg"]) {
-    left: 24%;
-  }
-  .lab-character img {
-    height: 100%; width: auto; display: block;
-    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6));
   }
 
   /* ─── TEMPLE ─── */
@@ -377,7 +327,7 @@
     pointer-events: none;
   }
 
-  /* Torch (reuses torch.jpg + SVG flame overlay) — see pirate-torch styling */
+  /* Temple torch: the gilded lotus sconce (src/art/tomb.mjs) under the same animated flame */
   .temple-torch { position: absolute; width: 82px; height: 220px; z-index: 3; pointer-events: none; }
   .temple-torch-l { left: 8%; top: 8%; }
   .temple-torch-r { right: 8%; top: 8%; transform: scale(0.9); opacity: 0.92; }
@@ -387,86 +337,75 @@
     position: absolute;
     height: 22%;
     width: 11%;
-    opacity: 0.78;
-    filter: sepia(0.7) saturate(1.3) brightness(0.9) contrast(1.05)
-            drop-shadow(0 0 6px rgba(240, 176, 64, 0.35));
+    opacity: 0.82;
+    filter: saturate(0.85) drop-shadow(0 0 6px rgba(240, 176, 64, 0.25));
     z-index: 1;
     pointer-events: none;
   }
-  .temple-frieze img { width: 100%; height: 100%; object-fit: contain; }
   /* Row 2 friezes (mid-wall, mirrored for variety) */
   .temple-frieze-row2 { transform: scaleX(-1); opacity: 0.55; }
 
-  /* Sarcophagus (from sarcophagus.png) — back-center, behind character */
+  /* Sarcophagus — back-centre, behind the people of the tomb */
   .temple-sarcophagus {
     position: absolute;
     left: 45%;
     bottom: 12%;
     height: 55%;
-    width: auto;
+    aspect-ratio: 120 / 380;
     z-index: 1;
     transform: translateX(-50%);
-    filter: url(#removeWhite) brightness(0.8) saturate(0.95)
-            drop-shadow(0 6px 12px rgba(0,0,0,0.6));
+    filter: brightness(0.85) drop-shadow(0 6px 12px rgba(0,0,0,0.6));
     pointer-events: none;
   }
-  .temple-sarcophagus img { height: 100%; width: auto; display: block; }
 
-  /* Sphinx — floor statue from sphinx.png (no mirror) */
+  /* Sphinx — floor statue */
   .temple-sphinx {
     position: absolute;
     right: 4%;
     bottom: 2%;
-    height: 19%;
-    width: auto;
+    height: 21%;
+    aspect-ratio: 360 / 240;
     z-index: 3;
     filter: drop-shadow(0 6px 10px rgba(0,0,0,0.7));
     pointer-events: none;
   }
-  .temple-sphinx img { height: 100%; width: auto; display: block; }
 
-  /* Apis — floor statue from Apis.png */
+  /* Apis bull — floor statue */
   .temple-apis {
     position: absolute;
     left: 20%;
     bottom: 2%;
-    height: 20%;
-    width: auto;
+    height: 21%;
+    aspect-ratio: 300 / 240;
     z-index: 3;
     filter: drop-shadow(0 6px 10px rgba(0,0,0,0.7));
     pointer-events: none;
   }
-  .temple-apis img { height: 100%; width: auto; display: block; }
 
   /* Mummy — standing floor object, far-left */
   .temple-mummy {
     position: absolute;
     left: 1%;
     bottom: 3%;
-    height: 42%;
-    width: auto;
+    height: 44%;
+    aspect-ratio: 210 / 422;
     z-index: 2;
     filter: sepia(0.4) brightness(0.75) contrast(1.05)
             drop-shadow(0 6px 10px rgba(0,0,0,0.6))
             drop-shadow(0 0 10px rgba(240,176,64,0.2));
     pointer-events: none;
   }
-  .temple-mummy img { height: 100%; width: auto; display: block; }
 
-  /* Worker character (worker.jpg — whole group, white bg → transparent, feet on sand) */
+  /* The people of the tomb (src/art/court.mjs), feet on the sand */
   .temple-worker {
     position: absolute;
-    left: 30%;
+    left: 28%;
     bottom: 5%;
     height: 52%;
-    width: auto;
+    aspect-ratio: 560 / 420;
     z-index: 4;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6));
     pointer-events: none;
-  }
-  .temple-worker img {
-    height: 100%; width: auto; display: block;
-    filter: contrast(1.05) brightness(0.95)
-            drop-shadow(0 6px 10px rgba(0,0,0,0.6));
   }
 
   /* Sand-rain particle + trap layer: front-most in temple only */
@@ -494,12 +433,9 @@
   }
 
   /* ─── CRYPT (Vampire) ─── */
-  .crypt-wall {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse at 50% 25%, #1a1a28 0%, #0a0812 55%, #050308 100%);
-  }
+  .crypt-wall { position: absolute; inset: 0; }
   .crypt-stones {
+    display: none;
     position: absolute; inset: 0;
     background-image:
       linear-gradient(180deg, rgba(4,4,10,0.6) 0px, rgba(4,4,10,0.6) 2px, transparent 2px, transparent 100px),
@@ -517,47 +453,38 @@
     50%      { opacity: 1.0; }
   }
 
-  /* Vampire (uses vampire_02.png — moves closer per wrong guess, natural LEFT-facing) */
+  /* Count Nachtvorn (src/art/crypt.mjs) — faces left and moves closer with every wrong guess */
   .vampire-count {
     position: absolute;
     bottom: 8%; right: 8%;
-    height: 60%; width: auto;
+    height: 60%; aspect-ratio: 380 / 520;
     transition: right 1.1s cubic-bezier(0.3, 0.7, 0.4, 1);
     z-index: 3;
     pointer-events: none;
     filter: drop-shadow(0 0 10px rgba(160, 24, 32, 0.45));
   }
-  .vampire-count img {
-    height: 100%; width: auto; display: block;
-  }
 
-  /* Werewolf (uses werewolf_01.png — the prisoner) with thin moonlight halo */
+  /* The werewolf, the Count's prisoner, with a thin moonlight halo */
   .crypt-werewolf {
     position: absolute;
     left: 30%; bottom: 8%;
-    height: 55%; width: auto;
+    height: 55%; aspect-ratio: 300 / 480;
     z-index: 3;
+    filter: drop-shadow(0 0 4px rgba(240, 220, 150, 0.45)) drop-shadow(0 6px 10px rgba(0,0,0,0.6));
     pointer-events: none;
   }
-  .crypt-werewolf img {
-    height: 100%; width: auto; display: block;
-    filter: drop-shadow(0 0 4px rgba(240, 220, 150, 0.55))
-            drop-shadow(0 0 10px rgba(240, 200, 100, 0.25))
-            drop-shadow(0 6px 10px rgba(0,0,0,0.6));
-  }
 
-  /* Candlestick (candlestick_01.png) — small, on tall table, dimmed to match theme */
+  /* Candelabrum — small, on a tall table; its candles carry the animated flames */
   .crypt-candlestick {
     position: absolute;
     left: 10%; bottom: 36%;
-    height: 22%; width: auto;
+    height: 22%; aspect-ratio: 100 / 170;
     z-index: 2;
     pointer-events: none;
-    filter: brightness(0.65) saturate(0.75) contrast(1.1)
+    filter: brightness(0.85) saturate(0.9)
             drop-shadow(0 4px 8px rgba(0,0,0,0.6))
             drop-shadow(0 0 18px rgba(240, 160, 60, 0.25));
   }
-  .crypt-candlestick img { height: 100%; width: auto; display: block; }
   /* SVG flame overlay + strong bloom halo */
   .crypt-candlestick .candle-flames {
     position: absolute; inset: 0;
@@ -570,32 +497,45 @@
             drop-shadow(0 0 32px rgba(255, 90, 20, 0.4));
   }
 
-  /* Bats — constrained to fly INSIDE the window area only */
-  .crypt-window-bats {
-    position: absolute;
-    top: 22%; left: 36%; width: 28%; height: 40%;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 1;
+  /* Bats: each flies its own looping path across the crypt, now near, now far. */
+  .crypt-bats { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+  .crypt-bat-fly { position: absolute; width: 4.2%; aspect-ratio: 60 / 36; left: -10%; top: 20%; }
+  .crypt-bat-fly > svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 2px rgba(240, 212, 136, 0.55)); }
+  .crypt-bat-fly.f1 { animation: batFlight1 11s ease-in-out infinite; }
+  .crypt-bat-fly.f2 { animation: batFlight2 14s ease-in-out infinite -3s; width: 3.2%; }
+  .crypt-bat-fly.f3 { animation: batFlight3 9s ease-in-out infinite -5s; width: 2.6%; }
+  .crypt-bat-fly.f4 { animation: batFlight4 16s ease-in-out infinite -8s; width: 5%; }
+  .crypt-bat-fly.f5 { animation: batFlight2 12s ease-in-out infinite -9s; width: 2.2%; }
+  .crypt-bat-fly.f6 { animation: batFlight3 13s ease-in-out infinite -1s; width: 3.6%; }
+  .crypt-bat-fly.f7 { animation: batFlight1 15s ease-in-out infinite -11s; width: 2%; }
+  @keyframes batFlight1 {
+    0% { left: -8%; top: 30%; transform: scale(0.7); } 18% { left: 22%; top: 12%; transform: scale(1); }
+    34% { left: 44%; top: 34%; transform: scale(0.85); } 52% { left: 58%; top: 18%; transform: scale(1.1); }
+    70% { left: 80%; top: 40%; transform: scale(0.9); } 86% { left: 66%; top: 8%; transform: scale(0.75); }
+    100% { left: 108%; top: 22%; transform: scale(0.7); }
   }
-  .crypt-bat {
-    position: absolute;
-    width: 20px; height: 12px;
-    animation: batFlap 0.4s ease-in-out infinite alternate,
-               batWander 12s linear infinite;
+  @keyframes batFlight2 {
+    0% { left: 106%; top: 14%; transform: scale(0.8); } 20% { left: 70%; top: 30%; transform: scale(1); }
+    40% { left: 46%; top: 10%; transform: scale(0.9); } 60% { left: 30%; top: 42%; transform: scale(1.15); }
+    80% { left: 12%; top: 20%; transform: scale(0.85); } 100% { left: -10%; top: 36%; transform: scale(0.7); }
   }
-  @keyframes batFlap {
-    from { transform: scaleY(1); }
-    to   { transform: scaleY(0.5); }
+  @keyframes batFlight3 {
+    0% { left: 40%; top: -8%; transform: scale(0.6); } 25% { left: 52%; top: 26%; transform: scale(1); }
+    45% { left: 36%; top: 44%; transform: scale(0.9); } 65% { left: 60%; top: 52%; transform: scale(1.05); }
+    85% { left: 74%; top: 24%; transform: scale(0.8); } 100% { left: 62%; top: -10%; transform: scale(0.6); }
   }
-  @keyframes batWander {
-    0%   { left: 10%; top: 20%; }
-    30%  { left: 35%; top: 10%; }
-    60%  { left: 65%; top: 30%; }
-    100% { left: 85%; top: 15%; }
+  @keyframes batFlight4 {
+    0% { left: -12%; top: 50%; transform: scale(0.9); } 15% { left: 14%; top: 26%; transform: scale(1.2); }
+    35% { left: 36%; top: 48%; transform: scale(1); } 50% { left: 50%; top: 22%; transform: scale(1.3); }
+    70% { left: 72%; top: 46%; transform: scale(1); } 85% { left: 90%; top: 16%; transform: scale(1.15); }
+    100% { left: 112%; top: 34%; transform: scale(0.9); }
   }
-  .crypt-bat.b2 { animation-delay: 0.15s, -4s; animation-duration: 0.35s, 14s; }
-  .crypt-bat.b3 { animation-delay: 0.05s, -8s; animation-duration: 0.5s, 16s; }
+  /* The coil's streamers: a soft glow around bolts drawn afresh every few frames. */
+  .lab-arcs {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 3; overflow: visible;
+    filter: drop-shadow(0 0 3px rgba(203, 188, 255, 0.9)) drop-shadow(0 0 10px rgba(138, 255, 216, 0.55));
+  }
 
   /* Lab: full-screen gas fog overlay (in front of all scene content, behind text overlay) */
   [data-theme="lab"] .trap { display: none; }
@@ -626,10 +566,9 @@
   }
 
   /* Temple: worker dead + mummy emerging (lose state) */
-  .temple-worker.dead { height: 26%; bottom: 5%; }
+  .temple-worker.dead { height: 22%; bottom: 5%; aspect-ratio: 670 / 214; }
   .temple-mummy.emerging {
-    transform: scaleX(-1);
-    left: -9%;
+    left: 4%;
     z-index: 3;
     filter: sepia(0.4) brightness(0.85) contrast(1.1)
             drop-shadow(0 6px 10px rgba(0,0,0,0.7))
@@ -638,6 +577,16 @@
 
   /* ─── LOSE STATE (per-theme death visuals) ─── */
   .hidden { display: none !important; }
+
+  /* The Hall's pause (and a hidden tab) holds every animation where it is. */
+  .is-paused *, .is-paused *::before, .is-paused *::after { animation-play-state: paused !important; }
+  /* Reduced motion, the player's or the Hall's: the rooms keep still. */
+  .reduced-motion .stage *, .reduced-motion .stage *::before, .reduced-motion .stage *::after { animation: none !important; }
+  .reduced-motion .crypt-bats { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .stage *, .stage *::before, .stage *::after { animation: none !important; }
+    .crypt-bats { display: none; }
+  }
 
   /* Pirate: scattered floating messy bodies */
   .pirate-messy-container {
@@ -652,52 +601,55 @@
     transition: bottom 1.1s cubic-bezier(0.3, 0.7, 0.4, 1);
     pointer-events: none;
   }
-  .pirate-messy-scattered img {
-    width: 100%; height: auto; display: block;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.5));
-  }
+  .pirate-messy-scattered > div { width: 100%; }
+  .pirate-messy-scattered svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.5)); }
 
-  /* Alchemist suffocated (JPEG needs white-bg keying) */
-  .lab-character img[src$=".jpeg"] {
-    filter: url(#removeWhite) contrast(1.03) brightness(0.92)
-            drop-shadow(0 6px 10px rgba(0,0,0,0.6));
-  }
 
   /* Crypt: dracula killing werewolf, hidden by default */
   .crypt-dracula-kill {
     position: absolute;
-    left: 22%; bottom: 8%;
-    height: 65%; width: auto;
+    left: 27%; bottom: 8%;
+    height: 64%; aspect-ratio: 440 / 520;
+    filter: brightness(0.6) drop-shadow(0 0 6px rgba(240, 220, 150, 0.45));
     z-index: 5;
     display: none;
     pointer-events: none;
   }
   .crypt-dracula-kill.visible { display: block; }
-  .crypt-dracula-kill img {
-    height: 100%; width: auto; display: block;
-    /* Thin moonlight halo — matching the golden moon */
-    filter: drop-shadow(0 0 5px rgba(240, 220, 150, 0.6))
-            drop-shadow(0 0 12px rgba(240, 200, 100, 0.35))
-            drop-shadow(0 8px 12px rgba(0,0,0,0.6));
+  /* The end in the crypt: the candles go out one by one and the room falls dark but for the moon. */
+  .crypt-candlestick.snuffed .candle-flames use { animation: candleSnuff 0.6s ease forwards; }
+  .crypt-candlestick.snuffed .candle-flames use:nth-of-type(2) { animation-delay: 0.45s; }
+  .crypt-candlestick.snuffed .candle-flames use:nth-of-type(3) { animation-delay: 0.9s; }
+  .crypt-candlestick.snuffed .candle-flames use:nth-of-type(4) { animation-delay: 1.35s; }
+  .crypt-candlestick.snuffed .candle-flames use:nth-of-type(5) { animation-delay: 1.8s; }
+  @keyframes candleSnuff { to { opacity: 0; } }
+  .crypt-dark {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 20% 32% at 50% 40%, transparent 0%, rgba(2, 1, 6, 0.55) 60%, rgba(2, 1, 6, 0.82) 100%);
+    opacity: 0;
+    transition: opacity 2.6s ease 0.6s;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .scene-crypt.darkened .crypt-dark { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .crypt-candlestick.snuffed .candle-flames use { animation-duration: 0.01s; animation-delay: 0s; }
+    .crypt-dark { transition: none; }
   }
 
   /* ─── VOID ─── */
   [data-theme="void"] .trap { display: none; }
 
-  /* Deep space background (background_07.webp) — slow drift = spaceship in motion */
+  /* Deep space (src/art/void.mjs) — a slow drift: the ship is moving */
   .void-background {
-    position: absolute; inset: 0;
-    background-image: url('./references/background_07.webp');
-    background-size: 118%;
-    background-position: 50% 50%;
-    background-repeat: no-repeat;
+    position: absolute; inset: -6%;
     z-index: 0;
     animation: voidBgDrift 90s ease-in-out infinite alternate;
   }
   @keyframes voidBgDrift {
-    0%   { background-position: 40% 46%; }
-    50%  { background-position: 50% 52%; }
-    100% { background-position: 60% 48%; }
+    0%   { transform: translate(-2%, -1%); }
+    50%  { transform: translate(0, 1%); }
+    100% { transform: translate(2%, 0); }
   }
 
   /* Cockpit window area — enlarged so objects have room to maneuver */
@@ -708,61 +660,15 @@
     z-index: 1;
   }
 
-  /* Cockpit frame overlay (cockpit.png) — on top of everything except HUD & text overlay */
+  /* The bridge around the window — on top of everything except the HUD and the text overlay */
   .void-cockpit-overlay {
     position: absolute;
     inset: 0;
     width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: center;
     z-index: 2;
     pointer-events: none;
   }
 
-  /* Oxygen dashboard — death indicator, green → red */
-  .void-oxygen-dashboard {
-    position: absolute;
-    top: 2%; left: 32%; right: 32%;
-    padding: 5px 12px;
-    background: rgba(6, 14, 28, 0.9);
-    border: 1px solid rgba(106, 226, 255, 0.55);
-    border-radius: 4px;
-    display: flex; align-items: center; gap: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase;
-    color: rgba(180, 220, 255, 0.9);
-    z-index: 5;
-    box-shadow: 0 0 18px rgba(106, 226, 255, 0.45), inset 0 0 8px rgba(106, 226, 255, 0.15);
-  }
-  .oxygen-label { color: rgba(150, 240, 200, 0.95); font-weight: 700; }
-  .oxygen-bar-container {
-    flex: 1; height: 9px;
-    background: rgba(0, 0, 0, 0.8);
-    border: 1px solid rgba(106, 226, 255, 0.35);
-    border-radius: 2px;
-    overflow: hidden;
-    position: relative;
-  }
-  .oxygen-bar-fill {
-    height: 100%; width: 100%;
-    background: linear-gradient(90deg, #4ec87c 0%, #90e8a8 100%);
-    transition: width 0.6s ease, background 0.6s ease, box-shadow 0.6s ease;
-    box-shadow: 0 0 6px rgba(78, 200, 124, 0.7) inset;
-  }
-  .oxygen-bar-fill.warn {
-    background: linear-gradient(90deg, #d4a44a 0%, #f0d488 100%);
-    box-shadow: 0 0 6px rgba(212, 164, 74, 0.8) inset;
-  }
-  .oxygen-bar-fill.critical {
-    background: linear-gradient(90deg, #d4574a 0%, #ff8080 100%);
-    box-shadow: 0 0 10px rgba(212, 87, 74, 0.9) inset;
-    animation: oxygenPulse 0.8s ease-in-out infinite;
-  }
-  @keyframes oxygenPulse {
-    0%, 100% { opacity: 1; }
-    50%      { opacity: 0.6; }
-  }
-  .oxygen-value { color: rgba(180, 220, 255, 0.95); min-width: 34px; text-align: right; font-weight: 600; }
 
   /* Space animations (inside cockpit viewport) */
   .void-shuttle {
@@ -827,15 +733,6 @@
     top: 22%; left: 9%;
     animation: stationRotate 45s linear infinite reverse;
     filter: drop-shadow(0 0 6px rgba(106, 226, 255, 0.4));
-  }
-  /* Constrain img inside station containers (SVG has huge natural viewBox size) */
-  .void-station img,
-  .void-station-2 img,
-  .void-shuttle img,
-  .void-astronaut img {
-    width: 100%; height: 100%;
-    object-fit: contain;
-    display: block;
   }
   @keyframes stationRotate {
     0%   { transform: rotate(0deg); }
@@ -905,6 +802,24 @@
     background: linear-gradient(180deg, var(--trap-a) 0%, var(--trap-b) 40%, var(--trap-c) 100%);
   }
   .trap-waves { position: absolute; left: -8%; right: -8%; top: -8px; height: 40px; pointer-events: none; }
+  .trap-waves .water-surface { position: absolute; left: 0; top: -34px; width: 100%; height: 78px; display: block; }
+  /* The hold's waves are the top of the water (src/art/water.mjs): they rise above the flood's
+     box, and the flood's own colour fades in under them so it never shows a straight edge. */
+  [data-theme="pirate"] .trap { overflow: visible; }
+  [data-theme="pirate"] .trap-fill {
+    background: linear-gradient(180deg, transparent 0, var(--trap-a) 36px, var(--trap-b) 40%, var(--trap-c) 100%);
+  }
+  /* Light from the torches rippling across the flood. */
+  [data-theme="pirate"] .trap-fill::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(176deg, transparent 0 14px, rgba(220, 235, 255, 0.07) 14px 16px, transparent 16px 34px),
+      repeating-linear-gradient(4deg, transparent 0 22px, rgba(220, 235, 255, 0.05) 22px 24px, transparent 24px 46px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 44px);
+    mask-image: linear-gradient(180deg, transparent 0, #000 44px);
+    animation: floodRipple 7s linear infinite;
+  }
+  @keyframes floodRipple { from { background-position: 0 0, 0 0; } to { background-position: 120px 0, -90px 0; } }
   .trap-waves svg { position: absolute; width: 116%; left: 0; }
   .trap-waves .wave-1 { top: 0; opacity: 0.9; animation: waveDrift 6s ease-in-out infinite; }
   .trap-waves .wave-2 { top: 8px; opacity: 0.6; animation: waveDrift 8s ease-in-out infinite reverse; }
@@ -1052,10 +967,12 @@
     gap: 10px;
     background: transparent;
     opacity: 0; pointer-events: none;
-    transition: opacity 0.6s ease;
+    /* Hidden for good once it has faded, so its buttons are out of the tab order and the screen reader's reach. */
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0s linear 0.6s;
     z-index: 40; padding: 18px 20px 22px; text-align: center;
   }
-  .overlay.visible { opacity: 1; pointer-events: auto; }
+  .overlay.visible { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity 0.6s ease, visibility 0s; }
   /* Win state: still needs a soft dim so victory feels celebratory */
   .overlay.win-mode {
     background: radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.92) 100%);
@@ -1101,15 +1018,65 @@
     color: var(--parchment);
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
-    cursor: pointer; transition: all 0.2s ease;
+    /* Not `all`: the button's visibility follows the overlay's at once, so it can take focus the moment the overlay shows. */
+    cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     box-shadow: 0 2px 12px rgba(0,0,0,0.6);
   }
-  .overlay-btn:hover { border-color: var(--accent); color: var(--accent-hot); background: rgba(0,0,0,0.7); }
+.overlay-btn:hover { border-color: var(--accent); color: var(--accent-hot); background: rgba(0,0,0,0.7); }
+  .overlay-btn.primary { border-color: var(--accent); color: var(--accent-hot); }
+  .overlay-btn kbd { font: inherit; opacity: 0.8; margin-left: 8px; }
+  .overlay-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+  /* The start and pause cards: the same dim as the win overlay, one card in the middle of the room. */
+  .panel {
+    position: absolute; inset: 0; z-index: 45;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.93) 100%);
+  }
+  .panel[hidden] { display: none; }
+  .panel-card { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 460px; text-align: center; }
+  .panel-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--parchment-dim);
+  }
+  .panel-title {
+    font-size: 34px; font-style: italic; font-weight: 400; letter-spacing: 0.04em; color: var(--parchment);
+    text-shadow: 0 0 6px rgba(0,0,0,0.95), 0 0 14px rgba(0,0,0,0.85);
+  }
+  .panel-text { font-size: 13px; font-style: italic; line-height: 1.5; color: var(--parchment); }
+  .panel-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+
+  /* A ring for every control, in the room's own accent. */
+  .key:focus-visible, .theme-btn:focus-visible, .overlay-btn:focus-visible, .hud-pause:focus-visible {
+    outline: 2px solid var(--accent-hot); outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  /* Back to the Hall is only offered inside the Hall's frame; main.mjs marks the page when it is. */
+  html:not([data-hosted]) .hall-only { display: none; }
 
   .footnote {
     font-family: 'JetBrains Mono', monospace;
     font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase;
-    color: var(--parchment-faint); text-align: center; padding-top: 8px;
+    color: var(--parchment-dim); text-align: center; padding-top: 8px;
+  }
+
+  /* A short window (the Hall's frame at 1280 × 720): the stage shrinks with the height and the
+     text around it tightens, so the cipher and the keyboard stay in view below the room. */
+  @media (max-height: 860px) {
+    body { padding: 8px 16px; gap: 6px; }
+    .header { gap: 0; }
+    .title { font-size: 20px; }
+    .stage { width: min(880px, 96vw, calc((100vh - 312px) * 16 / 9)); }
+    .story { font-size: 13px; line-height: 1.35; min-height: 18px; }
+    .word { padding: 0; gap: 8px; }
+    .letter-slot { width: 30px; height: 34px; font-size: 20px; padding-bottom: 3px; }
+    .keyboard, .kb-row { gap: 3px; }
+    .key { width: 28px; height: 30px; font-size: 11px; }
+    .footnote { display: none; }
   }
 
   /* Character silhouette shared */
@@ -1117,18 +1084,6 @@
 </style>
 </head>
 <body data-theme="pirate">
-
-<!-- Global SVG filter: remove white background from JPEGs (feColorMatrix keys out near-white to alpha 0) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="removeWhite" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values="1 0 0 0 0
-                                           0 1 0 0 0
-                                           0 0 1 0 0
-                                          -1 -1 -1 3 0"/>
-    </filter>
-  </defs>
-</svg>
 
 <div class="header">
   <div class="eyebrow" id="eyebrow">Level 1 of 5 · Pirate's Hold</div>
@@ -1151,6 +1106,7 @@
   <div class="hud-item"><div class="hud-label">Errors</div><div class="hud-value" id="hud-errors">0 / 6</div></div>
   <div class="hud-sep">·</div>
   <div class="hud-item"><div class="hud-label">Word</div><div class="hud-value" id="hud-word">— letters</div></div>
+  <button class="hud-pause" id="pause-btn" type="button" hidden>Pause <kbd>Esc</kbd></button>
 </div>
 
 <div class="stage" id="stage">
@@ -1158,25 +1114,11 @@
   <!-- ═════════════════════════════ PIRATE ═════════════════════════════ -->
   <div class="scene scene-pirate active">
     <div class="pirate-wall"></div>
-    <div class="pirate-planks-bg"></div>
+    <div class="pirate-planks-bg" data-art="holdWall"></div>
     <div class="pirate-planks-tint"></div>
 
     <!-- SVG overlay for horizontal plank seams, rivets, and porthole -->
     <svg class="scene-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <!-- Horizontal plank seams (irregular, procedural — filled by JS on load) -->
-      <g id="p-seams" fill="#050201" opacity="0.85"></g>
-      <!-- Highlight strokes just below each seam (JS-generated) -->
-      <g id="p-seams-hi" fill="none" stroke="#4a2810" stroke-width="1.2" opacity="0.35"></g>
-
-      <!-- Iron nails/rivets on plank ends -->
-      <g fill="#0a0503">
-        <circle cx="40" cy="63" r="5"/> <circle cx="1560" cy="63" r="5"/>
-        <circle cx="40" cy="189" r="5"/> <circle cx="1560" cy="189" r="5"/>
-        <circle cx="40" cy="315" r="5"/> <circle cx="1560" cy="315" r="5"/>
-        <circle cx="40" cy="441" r="5"/> <circle cx="1560" cy="441" r="5"/>
-        <circle cx="40" cy="567" r="5"/> <circle cx="1560" cy="567" r="5"/>
-        <circle cx="40" cy="693" r="5"/> <circle cx="1560" cy="693" r="5"/>
-      </g>
 
       <!-- Porthole with animated stormy sea -->
       <g id="p-porthole">
@@ -1228,9 +1170,9 @@
       </g>
     </svg>
 
-    <!-- Torch (left) — torch.jpg base + mirror-symmetric animated SVG flame overlay -->
+    <!-- Torch (left) — iron sconce drawn in code + mirror-symmetric animated SVG flame overlay -->
     <div class="pirate-torch pirate-torch-l">
-      <img class="torch-base" src="./references/torch.jpg" alt="">
+      <div class="torch-base" data-art="wallTorch"></div>
       <svg class="torch-flame-svg" viewBox="-50 -100 100 100" preserveAspectRatio="xMidYMax meet">
         <defs>
           <radialGradient id="flameOuter1" cx="0.5" cy="0.85" r="0.6">
@@ -1289,7 +1231,7 @@
 
     <!-- Torch (right) — dimmer -->
     <div class="pirate-torch pirate-torch-r">
-      <img class="torch-base" src="./references/torch.jpg" alt="">
+      <div class="torch-base" data-art="wallTorch"></div>
       <svg class="torch-flame-svg" viewBox="-50 -100 100 100" preserveAspectRatio="xMidYMax meet"
            style="animation-duration: 1.1s;">
         <defs>
@@ -1344,17 +1286,17 @@
 
     <!-- Treasure chest (fixed, does not float) -->
     <div class="pirate-chest">
-      <img src="./references/treasure_chest.svg" alt="">
+      <div data-art="chest" style="width:100%;height:100%"></div>
     </div>
 
     <!-- Pirate character (skeleton pirate, native colors, PNG w/ transparency) -->
     <div class="pirate-character">
-      <img src="./references/pirates_01.png" alt="">
+      <div data-art="captain" style="width:100%;height:100%"></div>
     </div>
 
     <!-- Floating barrel (still on right side, bobs on water surface) -->
     <div class="pirate-barrel" id="pirateBarrel" style="bottom: 10%;">
-      <img src="./references/barrel.svg" alt="">
+      <div data-art="barrel" style="width:100%;height:100%"></div>
     </div>
 
     <!-- Container for scattered pirate bodies (spawned on lose state) -->
@@ -1363,29 +1305,32 @@
 
   <!-- ═════════════════════════════ LAB ═════════════════════════════ -->
   <div class="scene scene-lab">
-    <div class="lab-wall"></div>
+    <div class="lab-wall" data-art="labWall"></div>
     <div class="lab-tiles"></div>
 
     <!-- Periodic table on wall (upper left) -->
-    <div class="asset lab-periodic"><img src="./references/periodic_table.svg" alt=""></div>
+    <div class="asset lab-periodic"><div data-art="periodicChart" style="width:100%;height:100%"></div></div>
 
     <!-- Vitruvian Man on wall (upper right, aligned with periodic table) -->
-    <div class="lab-vitruvian"><img src="./references/Vitruvian-Man.svg" alt=""></div>
+    <div class="lab-vitruvian"><div data-art="proportions" style="width:100%;height:100%"></div></div>
 
     <!-- Atom model (spinning + pulsing green glow) -->
-    <div class="asset lab-atom"><img src="./references/Atom_Model.svg" alt=""></div>
+    <div class="asset lab-atom"><div data-art="atom"></div></div>
 
     <!-- Tesla coil (2x, glowing pulse, feet on floor) -->
-    <div class="lab-tesla"><img src="./references/tesla_coil.svg" alt=""></div>
+    <div class="lab-tesla"><div data-art="teslaCoil" style="width:100%;height:100%"></div></div>
 
     <!-- Distillation apparatus (on table) -->
-    <div class="lab-distillation"><img src="./references/distillation.svg" alt=""></div>
+    <div class="lab-distillation"><div data-art="distillation" style="width:100%;height:100%"></div></div>
 
     <!-- Additional lab tool (on table) -->
-    <div class="lab-labtool"><img src="./references/Laboratory-2.svg" alt=""></div>
+    <div class="lab-labtool"><div data-art="droppingFunnel" style="width:100%;height:100%"></div></div>
 
     <!-- Alchemist character -->
-    <div class="lab-character"><img src="./references/alchemist.png" alt=""></div>
+    <div class="lab-character" data-art="alchemist"></div>
+
+    <!-- High-voltage streamers from the coil, redrawn many times a second by src/art/lightning.mjs -->
+    <svg class="lab-arcs" id="labArcs" aria-hidden="true"></svg>
 
     <!-- Poison gas fog (opacity grows per wrong guess) -->
     <div class="lab-gas-fog" id="labGasFog"></div>
@@ -1406,10 +1351,10 @@
       <g fill="#1a2830" stroke="#0a1218" stroke-width="1">
         <rect x="0" y="60" width="1600" height="22"/>
         <rect x="0" y="82" width="1600" height="3" fill="#2c4048"/>
-        <rect x="240" y="82" width="14" height="40"/>
+        <rect x="600" y="82" width="14" height="40"/>
         <rect x="1360" y="82" width="14" height="50"/>
-        <circle cx="247" cy="132" r="18" fill="#0a1218" stroke="#2c4048" stroke-width="2"/>
-        <circle cx="247" cy="132" r="4" fill="#2c4048"/>
+        <circle cx="607" cy="132" r="18" fill="#0a1218" stroke="#2c4048" stroke-width="2"/>
+        <circle cx="607" cy="132" r="4" fill="#2c4048"/>
       </g>
 
       <!-- Steel lab table (right side) supports distillation + labtool -->
@@ -1428,73 +1373,6 @@
         <circle cx="313" cy="35" r="2" fill="#050a10"/>
         <circle cx="-313" cy="83.5" r="2" fill="#050a10"/>
         <circle cx="313" cy="83.5" r="2" fill="#050a10"/>
-      </g>
-
-      <!-- Tesla lightning arcs — origin (224, 573) at coil's central emitter -->
-      <g stroke="#e0ffdc" stroke-width="2.6" fill="none" filter="url(#lab-glow)" stroke-linecap="round">
-        <!-- Spark 1: straight up, long -->
-        <path opacity="0">
-          <animate attributeName="d"
-            values="M 224,573 L 218,510 L 232,450 L 216,390 L 230,330 L 222,270;
-                    M 224,573 L 232,506 L 216,448 L 236,386 L 220,328 L 232,268;
-                    M 224,573 L 218,510 L 232,450 L 216,390 L 230,330 L 222,270"
-            dur="0.4s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0;1;0;0.9;0.2;1;0" dur="1.1s" repeatCount="indefinite"/>
-        </path>
-        <!-- Spark 2: up-right long diagonal -->
-        <path opacity="0">
-          <animate attributeName="d"
-            values="M 224,573 L 262,530 L 302,486 L 344,442 L 386,398 L 428,354;
-                    M 224,573 L 270,528 L 298,494 L 352,438 L 380,404 L 420,358;
-                    M 224,573 L 262,530 L 302,486 L 344,442 L 386,398 L 428,354"
-            dur="0.36s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0;0.95;0;0.75;0" dur="1.3s" repeatCount="indefinite" begin="0.15s"/>
-        </path>
-        <!-- Spark 3: up-left long diagonal -->
-        <path opacity="0">
-          <animate attributeName="d"
-            values="M 224,573 L 186,530 L 146,486 L 104,442 L 62,398 L 20,354;
-                    M 224,573 L 194,526 L 150,492 L 100,446 L 68,400 L 28,350;
-                    M 224,573 L 186,530 L 146,486 L 104,442 L 62,398 L 20,354"
-            dur="0.32s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0;0.85;0;0.6;0.9;0" dur="1.5s" repeatCount="indefinite" begin="0.35s"/>
-        </path>
-        <!-- Spark 4: right horizontal, long -->
-        <path opacity="0">
-          <animate attributeName="d"
-            values="M 224,573 L 262,566 L 302,580 L 342,568 L 384,578 L 428,568 L 470,576;
-                    M 224,573 L 268,580 L 298,566 L 346,580 L 380,568 L 432,580 L 466,568;
-                    M 224,573 L 262,566 L 302,580 L 342,568 L 384,578 L 428,568 L 470,576"
-            dur="0.42s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0;0.8;0;0.95;0" dur="1.2s" repeatCount="indefinite" begin="0.1s"/>
-        </path>
-        <!-- Spark 5: left horizontal, long -->
-        <path opacity="0">
-          <animate attributeName="d"
-            values="M 224,573 L 186,566 L 148,580 L 108,568 L 68,578 L 26,568;
-                    M 224,573 L 192,580 L 150,566 L 106,580 L 70,568 L 30,580;
-                    M 224,573 L 186,566 L 148,580 L 108,568 L 68,578 L 26,568"
-            dur="0.38s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0;0.85;0;0.55;0" dur="1.4s" repeatCount="indefinite" begin="0.3s"/>
-        </path>
-        <!-- Spark 6: down-right arc -->
-        <path opacity="0">
-          <animate attributeName="d"
-            values="M 224,573 L 266,608 L 308,644 L 350,678 L 392,708 L 434,732;
-                    M 224,573 L 272,604 L 310,648 L 344,680 L 396,706 L 428,736;
-                    M 224,573 L 266,608 L 308,644 L 350,678 L 392,708 L 434,732"
-            dur="0.48s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0;0.75;0" dur="1.7s" repeatCount="indefinite" begin="0.5s"/>
-        </path>
-        <!-- Spark 7: down-left arc -->
-        <path opacity="0">
-          <animate attributeName="d"
-            values="M 224,573 L 182,608 L 138,644 L 96,680 L 54,710 L 12,736;
-                    M 224,573 L 188,604 L 132,648 L 98,676 L 48,710 L 18,734;
-                    M 224,573 L 182,608 L 138,644 L 96,680 L 54,710 L 12,736"
-            dur="0.44s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0;0.7;0" dur="1.6s" repeatCount="indefinite" begin="0.65s"/>
-        </path>
       </g>
 
       <!-- Floor: metal grating -->
@@ -1522,26 +1400,26 @@
     <svg class="temple-stones-svg" id="t-stones" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 
     <!-- Wall friezes ROW 1 (top row, 7 molumen_*.svg) -->
-    <div class="temple-frieze" style="top: 3%; left: 2.5%;"><img src="./references/molumen_Anubis.svg" alt=""></div>
-    <div class="temple-frieze" style="top: 3%; left: 16%;"><img src="./references/molumen_Seth.svg" alt=""></div>
-    <div class="temple-frieze" style="top: 3%; left: 29.5%;"><img src="./references/molumen_Thot.svg" alt=""></div>
-    <div class="temple-frieze" style="top: 3%; left: 43%;"><img src="./references/molumen_Chons.svg" alt=""></div>
-    <div class="temple-frieze" style="top: 3%; left: 56.5%;"><img src="./references/molumen_Chmun.svg" alt=""></div>
-    <div class="temple-frieze" style="top: 3%; left: 70%;"><img src="./references/molumen_Atmun.svg" alt=""></div>
-    <div class="temple-frieze" style="top: 3%; left: 83.5%;"><img src="./references/molumen_Amun.svg" alt=""></div>
+    <div class="temple-frieze" style="top: 3%; left: 2.5%;"><div data-art="deity" data-kind="anubis" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze" style="top: 3%; left: 16%;"><div data-art="deity" data-kind="seth" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze" style="top: 3%; left: 29.5%;"><div data-art="deity" data-kind="thoth" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze" style="top: 3%; left: 43%;"><div data-art="deity" data-kind="khonsu" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze" style="top: 3%; left: 56.5%;"><div data-art="deity" data-kind="khnum" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze" style="top: 3%; left: 70%;"><div data-art="deity" data-kind="atum" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze" style="top: 3%; left: 83.5%;"><div data-art="deity" data-kind="amun" style="width:100%;height:100%"></div></div>
 
     <!-- Wall friezes ROW 2 (mid-wall, reordered + mirrored for variety) -->
-    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 2.5%;"><img src="./references/molumen_Amun.svg" alt=""></div>
-    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 16%;"><img src="./references/molumen_Chmun.svg" alt=""></div>
-    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 29.5%;"><img src="./references/molumen_Atmun.svg" alt=""></div>
-    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 43%;"><img src="./references/molumen_Thot.svg" alt=""></div>
-    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 56.5%;"><img src="./references/molumen_Anubis.svg" alt=""></div>
-    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 70%;"><img src="./references/molumen_Chons.svg" alt=""></div>
-    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 83.5%;"><img src="./references/molumen_Seth.svg" alt=""></div>
+    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 2.5%;"><div data-art="deity" data-kind="amun" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 16%;"><div data-art="deity" data-kind="khnum" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 29.5%;"><div data-art="deity" data-kind="atum" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 43%;"><div data-art="deity" data-kind="thoth" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 56.5%;"><div data-art="deity" data-kind="anubis" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 70%;"><div data-art="deity" data-kind="khonsu" style="width:100%;height:100%"></div></div>
+    <div class="temple-frieze temple-frieze-row2" style="top: 27%; left: 83.5%;"><div data-art="deity" data-kind="seth" style="width:100%;height:100%"></div></div>
 
-    <!-- Torch (left) — torch.jpg + mirror-symmetric animated SVG flame -->
+    <!-- Torch (left) — gilded lotus sconce + mirror-symmetric animated SVG flame -->
     <div class="temple-torch temple-torch-l">
-      <img class="torch-base" src="./references/torch.jpg" alt="">
+      <div class="torch-base" data-art="lotusTorch"></div>
       <svg class="torch-flame-svg" viewBox="-50 -100 100 100" preserveAspectRatio="xMidYMax meet">
         <defs>
           <radialGradient id="t-flameOuter1" cx="0.5" cy="0.85" r="0.6">
@@ -1594,7 +1472,7 @@
     </div>
     <!-- Torch (right) — dimmer copy -->
     <div class="temple-torch temple-torch-r">
-      <img class="torch-base" src="./references/torch.jpg" alt="">
+      <div class="torch-base" data-art="lotusTorch"></div>
       <svg class="torch-flame-svg" viewBox="-50 -100 100 100" preserveAspectRatio="xMidYMax meet" style="animation-duration:1.1s;">
         <use href="#t-flameOuterHalf-1" fill="url(#t-flameOuter1)"/>
         <use href="#t-flameOuterHalf-1" fill="url(#t-flameOuter1)" transform="scale(-1, 1)"/>
@@ -1605,22 +1483,22 @@
       </svg>
     </div>
 
-    <!-- Sarcophagus (from sarcophagus.png) — back center, behind character -->
-    <div class="temple-sarcophagus"><img src="./references/sarcophagus.png" alt=""></div>
+    <!-- Sarcophagus — back centre, behind the people of the tomb -->
+    <div class="temple-sarcophagus"><div data-art="sarcophagus" style="width:100%;height:100%"></div></div>
 
-    <!-- Sphinx statue (left foreground, from sphinx.png, no mirror) -->
-    <div class="temple-sphinx"><img src="./references/sphinx.png" alt=""></div>
+    <!-- Sphinx statue (right foreground) -->
+    <div class="temple-sphinx"><div data-art="sphinx" style="width:100%;height:100%"></div></div>
 
-    <!-- Apis bull statue (right foreground, from Apis.png) -->
-    <div class="temple-apis"><img src="./references/Apis.png" alt=""></div>
+    <!-- Apis bull statue (left foreground) -->
+    <div class="temple-apis"><div data-art="apis" style="width:100%;height:100%"></div></div>
 
     <!-- Mummy — standing floor object (not on wall) -->
-    <div class="temple-mummy"><img src="./references/mummy.svg" alt=""></div>
+    <div class="temple-mummy"><div data-art="mummy" style="width:100%;height:100%"></div></div>
 
-    <!-- Worker character (worker.png — whole 4-figure group, native transparency) -->
-    <div class="temple-worker"><img src="./references/worker.png" alt=""></div>
+    <!-- The people of the tomb: two priestesses, a scribe and a kneeling noble -->
+    <div class="temple-worker" data-art="templeCourt"></div>
 
-    <!-- SVG overlay: braziers only (statues + friezes now via <img>) -->
+    <!-- SVG overlay: braziers only (the statues and friezes are pictures drawn in code) -->
     <svg class="scene-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <radialGradient id="t-brazier">
@@ -1664,41 +1542,40 @@
 
   <!-- ═════════════════════════════ CRYPT (Vampire) ═════════════════════════════ -->
   <div class="scene scene-crypt">
-    <div class="crypt-wall"></div>
+    <div class="crypt-wall" data-art="cryptWall"></div>
     <div class="crypt-stones"></div>
     <div class="crypt-moonlight"></div>
 
-    <!-- Bats flying — CONSTRAINED to inside the window area only -->
-    <div class="crypt-window-bats">
-      <svg class="crypt-bat" viewBox="0 0 20 12" style="top:20%;left:15%;">
-        <path d="M 10,6 L 6,3 L 2,5 L 4,7 L 8,7 L 10,10 L 12,7 L 16,7 L 18,5 L 14,3 Z" fill="#050205"/>
-      </svg>
-      <svg class="crypt-bat b2" viewBox="0 0 20 12" style="top:35%;left:40%;">
-        <path d="M 10,6 L 6,3 L 2,5 L 4,7 L 8,7 L 10,10 L 12,7 L 16,7 L 18,5 L 14,3 Z" fill="#050205"/>
-      </svg>
-      <svg class="crypt-bat b3" viewBox="0 0 20 12" style="top:55%;left:65%;">
-        <path d="M 10,6 L 6,3 L 2,5 L 4,7 L 8,7 L 10,10 L 12,7 L 16,7 L 18,5 L 14,3 Z" fill="#050205"/>
-      </svg>
+    <!-- Bats: wings beating (SMIL in the picture), flying all over the crypt (CSS flight paths) -->
+    <div class="crypt-bats" aria-hidden="true">
+      <div class="crypt-bat-fly f1" data-art="bat" data-phase="0"></div>
+      <div class="crypt-bat-fly f2" data-art="bat" data-phase="0.07"></div>
+      <div class="crypt-bat-fly f3" data-art="bat" data-phase="0.15"></div>
+      <div class="crypt-bat-fly f4" data-art="bat" data-phase="0.21"></div>
+      <div class="crypt-bat-fly f5" data-art="bat" data-phase="0.11"></div>
+      <div class="crypt-bat-fly f6" data-art="bat" data-phase="0.04"></div>
+      <div class="crypt-bat-fly f7" data-art="bat" data-phase="0.18"></div>
     </div>
 
-    <!-- Vampire (vampire_02.png — moves closer per wrong guess, mirror-flipped horizontal) -->
+    <!-- Count Nachtvorn — moves closer with every wrong guess -->
     <div class="vampire-count" id="vampireCount">
-      <img src="./references/vampire_02.png" alt="">
+      <div data-art="count" style="width:100%;height:100%"></div>
     </div>
 
-    <!-- Werewolf as prisoner (werewolf_01.png) -->
+    <!-- The werewolf, the Count's prisoner -->
     <div class="crypt-werewolf">
-      <img src="./references/werewolf_01.png" alt="">
+      <div data-art="werewolf" style="width:100%;height:100%"></div>
     </div>
 
     <!-- Dracula killing werewolf (shown on lose state) -->
     <div class="crypt-dracula-kill">
-      <img src="./references/dracula_kill_werewolf.png" alt="">
+      <div data-art="cloaked" style="width:100%;height:100%"></div>
     </div>
+    <div class="crypt-dark"></div>
 
-    <!-- Candlestick (candlestick_01.png) + 5 animated SVG candle flames -->
+    <!-- Candelabrum + 5 animated SVG candle flames -->
     <div class="crypt-candlestick">
-      <img src="./references/candlestick_01.png" alt="">
+      <div data-art="candelabrum" style="position:absolute;inset:0"></div>
       <svg class="candle-flames" viewBox="0 0 100 170" preserveAspectRatio="none">
         <defs>
           <radialGradient id="candle-halo" cx="0.5" cy="0.5" r="0.5">
@@ -1808,7 +1685,6 @@
         <path d="M 1580,30 Q 1540,30 1520,60 Q 1500,90 1520,110"/>
       </g>
 
-      <!-- Candelabra removed (replaced by candlestick_01.png outside scene-svg) -->
 
       <!-- Open coffin (right, foreground — vampire's origin) -->
       <g transform="translate(1300, 620)" opacity="0.9">
@@ -1830,7 +1706,6 @@
               fill="#2a0a10" opacity="0.85"/>
       </g>
 
-      <!-- Prisoner removed (replaced by werewolf_01.png outside scene-svg) -->
 
       <!-- Wooden table (slim + tall) supports the candlestick at werewolf head height -->
       <g id="c-table" transform="translate(215, 570)">
@@ -1879,15 +1754,15 @@
 
   <!-- ═════════════════════════════ VOID ═════════════════════════════ -->
   <div class="scene scene-void">
-    <!-- Deep space background (background_07.webp) -->
-    <div class="void-background"></div>
+    <!-- Deep space, drawn in code -->
+    <div class="void-background" data-art="spaceBackdrop"></div>
 
     <!-- Space objects animating IN the cockpit window area (behind cockpit frame) -->
     <div class="void-viewport-inside">
-      <div class="void-station"><img src="./references/space_station.svg" alt=""></div>
-      <div class="void-station-2"><img src="./references/space_station_02.svg" alt=""></div>
-      <div class="void-shuttle"><img src="./references/space_shuttle.svg" alt=""></div>
-      <div class="void-astronaut"><img src="./references/astronaut.svg" alt=""></div>
+      <div class="void-station"><div data-art="trussStation" style="width:100%;height:100%"></div></div>
+      <div class="void-station-2"><div data-art="wheelStation" style="width:100%;height:100%"></div></div>
+      <div class="void-shuttle"><div data-art="spaceplane" style="width:100%;height:100%"></div></div>
+      <div class="void-astronaut"><div data-art="astronaut" style="width:100%;height:100%"></div></div>
     </div>
 
     <!-- Shattered cockpit glass (behind cockpit — cracks generated procedurally in JS for randomness) -->
@@ -1895,17 +1770,10 @@
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" id="voidShatterSvg"></svg>
     </div>
 
-    <!-- Cockpit frame (cockpit.png) — on top, opaque parts hide cracks outside the transparent window -->
-    <img class="void-cockpit-overlay" src="./references/cockpit.png" alt="">
+    <!-- The bridge — on top; its opaque frame hides the cracks outside the open window, and its
+         life-support monitors read the cabin's air after every miss (src/art/void.mjs) -->
+    <div class="void-cockpit-overlay" data-art="bridge"></div>
 
-    <!-- Oxygen dashboard (death indicator: green → amber → red) -->
-    <div class="void-oxygen-dashboard">
-      <div class="oxygen-label">O2</div>
-      <div class="oxygen-bar-container">
-        <div class="oxygen-bar-fill" id="oxygenBarFill"></div>
-      </div>
-      <div class="oxygen-value" id="oxygenValue">100%</div>
-    </div>
   </div>
 
   <div class="accent-glow"></div>
@@ -1921,7 +1789,20 @@
     <div class="overlay-title" id="overlay-title">·</div>
     <div class="overlay-sub" id="overlay-sub">·</div>
     <div class="overlay-boss" id="overlay-boss"></div>
-    <button class="overlay-btn" id="overlay-btn">Try Again</button>
+    <div class="overlay-actions">
+      <button class="overlay-btn primary" id="overlay-btn" type="button">Play again <kbd>R</kbd></button>
+      <button class="overlay-btn" id="overlay-menu" type="button">Game menu</button>
+      <button class="overlay-btn hall-only" id="overlay-hall" type="button">Back to the Hall <kbd>H</kbd></button>
+    </div>
+  </div>
+
+  <div class="panel" id="panel" hidden>
+    <div class="panel-card" role="dialog" aria-labelledby="panel-title">
+      <div class="panel-kicker" id="panel-kicker"></div>
+      <h2 class="panel-title" id="panel-title"></h2>
+      <p class="panel-text" id="panel-text"></p>
+      <div class="panel-actions" id="panel-actions"></div>
+    </div>
   </div>
 </div>
 
@@ -1931,11 +1812,12 @@
 </div>
 
 <div class="word" id="word"></div>
+<div class="sr-only" id="sr-status" role="status" aria-live="polite"></div>
 
 <div class="keyboard" id="keyboard"></div>
 
 <div class="footnote">
-  POC · procedural SVG + CSS + curated references · switch themes above
+  Five rooms, every picture drawn in code · switch rooms above
 </div>
 
 <script>
@@ -1950,7 +1832,7 @@
         { word: 'DOUBLOON',  clue: 'Spanish gold, the pirate\'s prize.' },
         { word: 'MUTINY',    clue: 'The crew\'s uprising against captain.' },
         { word: 'GALLEON',   clue: 'The great ship of treasure fleets.' },
-        { word: 'KRAKEN',    clue: 'Deep-sea beast of sailor\'s dread.' },
+        { word: 'LEVIATHAN', clue: 'The sea monster of the old charts.' },
         { word: 'ANCHOR',    clue: 'What holds a ship against the tide.' },
         { word: 'PARLEY',    clue: 'The old pirate\'s truce-word.' },
         { word: 'SCHOONER',  clue: 'A swift two-masted rigged ship.' },
@@ -1964,7 +1846,7 @@
         { word: 'TREASURE',  clue: 'Buried gold, marked X on the chart.' },
         { word: 'MAROONED',  clue: 'Abandoned alone on a distant shore.' },
         { word: 'YARDARM',   clue: 'The end of a horizontal mast beam.' },
-        { word: 'CROWSNEST', clue: 'The lookout perch atop the mainmast.' },
+        { word: 'LOOKOUT',   clue: 'The sailor high on the mast who watches for sails.' },
         { word: 'STARBOARD', clue: 'The right side of a ship, facing bow.' },
         { word: 'BOWSPRIT',  clue: 'The spar projecting from a ship\'s bow.' },
         { word: 'HARDTACK',  clue: 'The sailor\'s biscuit, hard as stone.' },
@@ -1981,7 +1863,7 @@
         { word: 'HELMSMAN',  clue: 'The one who steers the great wheel.' },
         { word: 'TEMPEST',   clue: 'The violent storm at sea.' },
         { word: 'MAELSTROM', clue: 'The great swirling whirlpool.' },
-        { word: 'JOLLYROGER',clue: 'The skull-and-crossbones black flag.' },
+        { word: 'CROSSBONES', clue: 'What lies beneath the skull on the black flag.' },
         { word: 'ADMIRAL',   clue: 'The highest rank of the fleet.' },
         { word: 'GANGWAY',   clue: 'The bridge from ship to shore.' },
         { word: 'RUDDER',    clue: 'The stern blade that turns the ship.' },
@@ -2010,15 +1892,15 @@
         { word: 'PHOSPHORUS', clue: 'The element that glows in the dark.' },
         { word: 'DISTILL',    clue: 'To separate by heat and vapour.' },
         { word: 'RETORT',     clue: 'The bulbous flask with a long neck.' },
-        { word: 'ALEMBIC',    clue: 'The still-head of the alchemist.' },
+        { word: 'CONDENSER',  clue: 'The cold coil that turns vapour back to drops.' },
         { word: 'BEAKER',     clue: 'The cylindrical glass vessel.' },
-        { word: 'PIPETTE',    clue: 'The slender tube that meters a drop.' },
-        { word: 'BUNSEN',     clue: 'The burner in every laboratory.' },
+        { word: 'VIAL',       clue: 'The little stoppered glass that holds a single dose.' },
+        { word: 'BURNER',     clue: 'The blue flame under every flask.' },
         { word: 'ELECTRODE',  clue: 'The conductor into the reaction.' },
         { word: 'GALVANIC',   clue: 'Named for the frog-leg experimenter.' },
-        { word: 'TESLA',      clue: 'The lightning-tamer of Colorado Springs.' },
+        { word: 'DYNAMO',     clue: 'The spinning machine that makes the current.' },
         { word: 'ARC',        clue: 'The spark that leaps the electrode gap.' },
-        { word: 'HOMUNCULUS', clue: 'The tiny man of alchemical legend.' },
+        { word: 'CAULDRON',   clue: 'The great black pot of every bubbling brew.' },
         { word: 'CHIMERA',    clue: 'A creature of impossible parts.' },
         { word: 'MUTATION',   clue: 'The change that breeds the monster.' },
         { word: 'GRAFT',      clue: 'To join living tissue to another.' },
@@ -2035,7 +1917,7 @@
         { word: 'OXYGEN',     clue: 'The gas that feeds every fire.' },
         { word: 'HYDROGEN',   clue: 'The lightest of all elements.' },
         { word: 'NITROGEN',   clue: 'Three quarters of the very air.' },
-        { word: 'PHOSPHENE',  clue: 'The light seen when eyes are pressed.' },
+        { word: 'FUMES',      clue: 'What rises, green, from the bubbling flask.' },
         { word: 'ALKALINE',   clue: 'The counter-pole to acid.' },
         { word: 'CHLORINE',   clue: 'The pale green gas of the trenches.' },
       ],
@@ -2054,21 +1936,21 @@
         { word: 'PAPYRUS',   clue: 'Reed of the Nile, page of scribes.' },
         { word: 'SCARAB',    clue: 'Sacred beetle, sign of rebirth.' },
         { word: 'OBELISK',   clue: 'Tall stone finger raised to the sun.' },
-        { word: 'ANUBIS',    clue: 'Jackal-headed guide of the dead.' },
-        { word: 'CARTOUCHE', clue: 'The oval that names a king.' },
+        { word: 'AFTERLIFE', clue: 'The land beyond, where the weighed heart goes.' },
+        { word: 'SCRIBE',    clue: 'The one who writes the words of kings.' },
         { word: 'MUMMY',     clue: 'What sleeps in linen and myrrh.' },
-        { word: 'OSIRIS',    clue: 'The green god of the afterlife.' },
-        { word: 'HORUS',     clue: 'The falcon-headed son of Isis.' },
-        { word: 'THOTH',     clue: 'The ibis-headed god of writing.' },
-        { word: 'SEKHMET',   clue: 'The lion-headed goddess of war.' },
-        { word: 'BASTET',    clue: 'The cat-goddess of Bubastis.' },
-        { word: 'HATHOR',    clue: 'The cow-goddess of joy.' },
+        { word: 'LOTUS',     clue: 'The blue flower that opens with the sun.' },
+        { word: 'FALCON',    clue: 'The hunting bird whose eye was a god\'s.' },
+        { word: 'IBIS',      clue: 'The long-billed bird of the god of writing.' },
+        { word: 'COBRA',     clue: 'The hooded serpent on the royal crown.' },
+        { word: 'SHRINE',    clue: 'The small holy house where offerings are left.' },
+        { word: 'INCENSE',   clue: 'The sweet smoke that drifts before the gods.' },
         { word: 'PYRAMID',   clue: 'The great tomb of stacked stone.' },
         { word: 'SPHINX',    clue: 'Lion-body, human head, guarding Giza.' },
-        { word: 'NEFERTITI', clue: 'The beautiful queen of Amenhotep.' },
-        { word: 'CLEOPATRA', clue: 'The last of the Ptolemaic line.' },
-        { word: 'RAMSES',    clue: 'The pharaoh of a hundred statues.' },
-        { word: 'TUTANKHAMUN',clue: 'The boy-king of the golden mask.' },
+        { word: 'SCEPTER',   clue: 'The rod of rule in a royal hand.' },
+        { word: 'CHARIOT',   clue: 'The two-wheeled car of kings and hunters.' },
+        { word: 'VIZIER',    clue: 'The pharaoh\'s first minister.' },
+        { word: 'TALISMAN',  clue: 'A carved stone said to bring good fortune.' },
         { word: 'AMULET',    clue: 'The charm that guards the wearer.' },
         { word: 'ANKH',      clue: 'The looped cross, sign of life.' },
         { word: 'PLAGUE',    clue: 'The tenth of the biblical curses.' },
@@ -2077,19 +1959,19 @@
         { word: 'SANDSTORM', clue: 'The howling wall of desert sand.' },
         { word: 'MIRAGE',    clue: 'The pool that vanishes on approach.' },
         { word: 'CARAVAN',   clue: 'The line of camels across the dunes.' },
-        { word: 'HIEROGLYPH',clue: 'The picture-writing of the ancients.' },
-        { word: 'CANOPIC',   clue: 'The jar that holds the mummy\'s organs.' },
+        { word: 'RELIC',     clue: 'A sacred thing left from long ago.' },
+        { word: 'LINEN',     clue: 'The cloth that wraps what sleeps within.' },
         { word: 'SARCOPHAGUS',clue: 'The stone coffin of the noble dead.' },
-        { word: 'NECROPOLIS',clue: 'The city of tombs.' },
-        { word: 'BEDOUIN',   clue: 'The nomad of the sands.' },
-        { word: 'CATACOMB',  clue: 'The underground burial passage.' },
+        { word: 'TOMB',      clue: 'The stone house of the long sleepers.' },
+        { word: 'CAMEL',     clue: 'The patient ship of the desert.' },
+        { word: 'MYRRH',     clue: 'The fragrant resin of the embalmers.' },
         { word: 'DYNASTY',   clue: 'A line of rulers, blood to blood.' },
         { word: 'BAZAAR',    clue: 'The eastern marketplace.' },
-        { word: 'ORACLE',    clue: 'The one who speaks for the gods.' },
+        { word: 'CROCODILE', clue: 'The great lizard of the river banks.' },
         { word: 'JACKAL',    clue: 'The desert dog of Anubis.' },
-        { word: 'MEMPHIS',   clue: 'The old capital of Lower Egypt.' },
-        { word: 'THEBES',    clue: 'The old capital of Upper Egypt.' },
-        { word: 'ROSETTA',   clue: 'The stone that unlocked the glyphs.' },
+        { word: 'OASIS',     clue: 'Green water in a sea of sand.' },
+        { word: 'DUNE',      clue: 'A hill of sand the wind keeps moving.' },
+        { word: 'SCROLL',    clue: 'A roll of reed paper, sealed and waiting.' },
       ],
       intro: 'The tomb\'s door will not open without the priest\'s word. Sand pours from the ceiling glyphs — you have moments.',
       onCorrect: 'A glyph glows. The Ka watches, and waits.',
@@ -2104,7 +1986,7 @@
       words: [
         { word: 'COFFIN',     clue: 'The bed of the undead.' },
         { word: 'CRYPT',      clue: 'Stone hall of the buried nobles.' },
-        { word: 'CARPATHIA',  clue: 'The mountain range of his childhood.' },
+        { word: 'DUNGEON',    clue: 'The dark cell beneath the castle keep.' },
         { word: 'NIGHTFALL',  clue: 'The hour that gives him breath again.' },
         { word: 'CHALICE',    clue: 'The cup he raises to his lips.' },
         { word: 'GARGOYLE',   clue: 'The stone watcher on the tower.' },
@@ -2112,7 +1994,7 @@
         { word: 'CATHEDRAL',  clue: 'The great church of pointed arches.' },
         { word: 'CATACOMB',   clue: 'The underground hall of the dead.' },
         { word: 'CASTLE',     clue: 'The fortress on the ridge.' },
-        { word: 'TRANSYLVANIA',clue: 'The Count\'s old country.' },
+        { word: 'DRAWBRIDGE', clue: 'The castle gate that rises on chains.' },
         { word: 'MIDNIGHT',   clue: 'The witching hour.' },
         { word: 'ECLIPSE',    clue: 'When the moon covers the sun.' },
         { word: 'FANGS',      clue: 'The teeth that draw the blood.' },
@@ -2125,7 +2007,7 @@
         { word: 'GRAVEYARD',  clue: 'The garden of stones.' },
         { word: 'TOMBSTONE',  clue: 'The marker of the resting.' },
         { word: 'MAUSOLEUM',  clue: 'The grand tomb of the noble line.' },
-        { word: 'REVENANT',   clue: 'One who returns from the grave.' },
+        { word: 'APPARITION', clue: 'A pale figure, there and then gone.' },
         { word: 'NECROMANCY', clue: 'The art of summoning the dead.' },
         { word: 'CURSE',      clue: 'The spoken doom that lingers.' },
         { word: 'SPECTRE',    clue: 'The ghost that walks the hall.' },
@@ -2135,18 +2017,18 @@
         { word: 'WRAITH',     clue: 'A shade too thin to touch.' },
         { word: 'BANSHEE',    clue: 'The keening woman of Irish lore.' },
         { word: 'INCUBUS',    clue: 'The night-fiend who visits sleepers.' },
-        { word: 'CHUPACABRA', clue: 'The blood-drinker of the south.' },
+        { word: 'COBWEB',     clue: 'Grey lace in every untouched corner.' },
         { word: 'STAKE',      clue: 'The wooden point through the heart.' },
         { word: 'SILVER',     clue: 'The metal the werewolf fears.' },
         { word: 'CRUCIFIX',   clue: 'The cross held up at the door.' },
-        { word: 'HOLYWATER',  clue: 'What the priest sprinkles on evil.' },
+        { word: 'CHAPEL',     clue: 'The little church where the villagers pray.' },
         { word: 'SUNRISE',    clue: 'The hour the Count fears most.' },
         { word: 'VELVET',     clue: 'The cloth of the interior cape.' },
       ],
       intro: 'The crypt door is sealed with an old family cipher. From the coffin behind you, the <em>Count</em> stirs. Solve it — before he crosses the room.',
       onCorrect: 'A tumbler falls. The Count pauses, curious.',
       onWrong: ['The Count takes a step closer. His cape catches the moonlight.', 'Fangs bare. The distance halves.', 'His breath is on your neck. Speak the word, mortal.'],
-      onLose: 'His teeth find your throat.',
+      onLose: 'The cape closes. The candles die.',
     },
     void: {
       eyebrow: "Level 5 of 5 · The Void Vessel",
@@ -2154,9 +2036,9 @@
       bossWeakness: "OVERRIDE",
       bossTaunt: "The Warden has purged three crews. Its cortex resists every intrusion. What ends it is a word: root-access _______.",
       words: [
-        { word: 'AIRLOCK',    clue: 'The door between here and the void.' },
+        { word: 'HATCH',      clue: 'The sealed door between here and the void.' },
         { word: 'REACTOR',    clue: 'The heart that keeps the ship warm.' },
-        { word: 'THRUSTER',   clue: 'What pushes the hull through night.' },
+        { word: 'BOOSTER',    clue: 'The rocket that lifts the hull, then falls away.' },
         { word: 'BULKHEAD',   clue: 'A wall built to save the whole ship.' },
         { word: 'BEACON',     clue: 'The light that says: come, or beware.' },
         { word: 'QUANTUM',    clue: 'The smallest thing that carries meaning.' },
@@ -2172,17 +2054,17 @@
         { word: 'FUSION',     clue: 'What powers the sun and this reactor.' },
         { word: 'FISSION',    clue: 'The splitting of the heavy nucleus.' },
         { word: 'PARSEC',     clue: 'Three-and-a-quarter light years.' },
-        { word: 'LIGHTYEAR',  clue: 'The distance light travels in a year.' },
+        { word: 'PHOTON',     clue: 'One grain of light, crossing the dark.' },
         { word: 'ASTEROID',   clue: 'The stone drifting between worlds.' },
         { word: 'COMET',      clue: 'The dirty snowball with a tail.' },
         { word: 'METEOR',     clue: 'The streak that crosses the sky.' },
-        { word: 'CRYOSLEEP', clue: 'The long freeze for the long voyage.' },
+        { word: 'HIBERNATE', clue: 'To sleep the long sleep of the long voyage.' },
         { word: 'ARTIFICIAL', clue: 'What the mind on this ship is.' },
         { word: 'SINGULARITY',clue: 'Where physics gives up.' },
         { word: 'HORIZON',    clue: 'The event beyond which no light escapes.' },
-        { word: 'TERRAFORM',  clue: 'To make a dead world breathe.' },
+        { word: 'COLONY',     clue: 'A new home on a far world.' },
         { word: 'ANDROID',    clue: 'A machine built to look like us.' },
-        { word: 'CYBORG',     clue: 'Where flesh and circuit meet.' },
+        { word: 'HOLOGRAM',   clue: 'A picture made of light that seems to stand there.' },
         { word: 'CORTEX',     clue: 'The thinking layer of the mind.' },
         { word: 'FIREWALL',   clue: 'The wall between you and the intrusion.' },
         { word: 'ENCRYPTION', clue: 'The lock that only the key opens.' },
@@ -2192,7 +2074,7 @@
         { word: 'TELEMETRY',  clue: 'The stream of numbers from the sensors.' },
         { word: 'MANIFOLD',   clue: 'A shape that curves in more directions.' },
         { word: 'HYPERSPACE', clue: 'The layer beyond the map.' },
-        { word: 'STARSHIP',   clue: 'The vessel that crosses the deep.' },
+        { word: 'SPACESHIP',  clue: 'The vessel that crosses the deep.' },
         { word: 'COSMONAUT',  clue: 'The eastern name for spacefarer.' },
       ],
       intro: 'The Warden has voided the crew and locked the bridge. You breathe on borrowed air. Hack the console before the airlock cycles.',
@@ -2225,6 +2107,15 @@
   const overlaySub = document.getElementById('overlay-sub');
   const overlayBoss = document.getElementById('overlay-boss');
   const overlayBtn = document.getElementById('overlay-btn');
+  const overlayMenu = document.getElementById('overlay-menu');
+  const overlayHall = document.getElementById('overlay-hall');
+  const pauseBtn = document.getElementById('pause-btn');
+  const panel = document.getElementById('panel');
+  const panelKicker = document.getElementById('panel-kicker');
+  const panelTitle = document.getElementById('panel-title');
+  const panelText = document.getElementById('panel-text');
+  const panelActions = document.getElementById('panel-actions');
+  const srStatus = document.getElementById('sr-status');
   const pirateBarrel = document.getElementById('pirateBarrel');
   const vampireCount = document.getElementById('vampireCount');
 
@@ -2386,7 +2277,7 @@
   // Append to .stage (not .scene-temple) so drops render ABOVE the .trap layer
   function spawnSandRain() {
     const stage = document.getElementById('stage');
-    if (!stage) return;
+    if (!stage || document.documentElement.classList.contains('reduced-motion')) return;
     const dropCount = 90;
     for (let i = 0; i < dropCount; i++) {
       const drop = document.createElement('div');
@@ -2421,7 +2312,10 @@
 
   function buildTrap(type) {
     trapWavesEl.innerHTML = '';
-    if (type === 'water') {
+    if (type === 'water' && window.HoldArt?.waterSurface) {
+      trapWavesEl.innerHTML = window.HoldArt.waterSurface();
+      trapWavesEl.firstElementChild.classList.add('water-surface');
+    } else if (type === 'water') {
       const waves = [
         { cls: 'wave-1', h: 22, color: 'rgba(212, 220, 232, 0.6)' },
         { cls: 'wave-2', h: 16, color: 'rgba(160, 190, 210, 0.4)' },
@@ -2484,6 +2378,7 @@
   }
 
   function newGame() {
+    document.dispatchEvent(new CustomEvent('gallows:start', { detail: { theme: currentTheme } }));
     const pick = pickWord();
     target = pick.word;
     clue = pick.clue;
@@ -2497,9 +2392,10 @@
     updateBarrelPosition(10);
     updateVampirePosition(0);
     resetSceneVisuals();
-    updateOxygen();
+    updateAirMonitors();
     overlay.classList.remove('visible', 'win-mode');
     renderWord(); renderKeyboard(); renderHUD();
+    enterPlay();
   }
 
   // ─── Lose-state scene visuals (per theme) ────────────
@@ -2511,22 +2407,30 @@
     const trapPct = 10 + (errors / MAX_ERRORS) * 40;
     void trapPct;
     const currentTrapPct = parseFloat(trapEl.style.height) || trapPct;
-    for (let i = 1; i <= 13; i++) {
-      const idx = String(i).padStart(2, '0');
+    const art = window.HoldArt;
+    if (!art) return;
+    // Flotsam and the captain's own bones, scattered over the whole surface.
+    const pieces = [...art.FLOTSAM.map((k) => ['flotsam', k]), ...art.REMAINS.map((k) => ['remains', k])];
+    const widths = {
+      hat: 120, spar: 190, bottle: 76, crate: 70, rope: 84, lantern: 50,
+      skull: 74, coat: 150, ribs: 86, femur: 100, jaw: 52, pelvis: 76, arm: 92, hand: 54, spine: 92, boot: 76, peg: 92,
+    };
+    const slots = pieces.map((_, i) => i).sort(() => Math.random() - 0.5);
+    pieces.forEach(([set, kind], i) => {
       const div = document.createElement('div');
       div.className = 'pirate-messy-scattered';
-      div.style.left = `${3 + Math.random() * 88}%`;
+      div.style.left = `${1 + (slots[i] / pieces.length) * 88 + Math.random() * 4}%`;
       // Bodies sit AT the water surface (partially submerged: bottom edge below water line)
-      const submergeOffset = 20 + Math.floor(Math.random() * 30); // px below water surface
+      const submergeOffset = 16 + Math.floor(Math.random() * 16); // half under the surface
       div.style.bottom = `calc(${currentTrapPct}% - ${submergeOffset}px)`;
-      const size = 55 + Math.random() * 55;
-      div.style.width = `${size}px`;
+      div.style.width = `${widths[kind]}px`;
       div.style.zIndex = 2 + Math.floor(Math.random() * 3);
       div.style.animationDelay = `${(Math.random() * 3).toFixed(2)}s`;
       div.style.animationDuration = `${(4.5 + Math.random() * 2.5).toFixed(2)}s`; // slower — dead bodies drift
-      div.innerHTML = `<img src="./references/pirates_messy_${idx}.png" alt="">`;
+      const tilt = Math.round((Math.random() - 0.5) * 40);
+      div.innerHTML = `<div style="transform: rotate(${tilt}deg)">${art[set](kind, { id: `lose-${i}-${kind}` })}</div>`;
       container.appendChild(div);
-    }
+    });
   }
 
   function enterLoseState() {
@@ -2534,18 +2438,17 @@
       const character = document.querySelector('.pirate-character');
       if (character) character.classList.add('hidden');
       spawnMessyPirates();
-    } else if (currentTheme === 'lab') {
-      const img = document.querySelector('.lab-character img');
-      if (img) img.src = './references/alchemist_suffocated.jpeg';
     } else if (currentTheme === 'temple') {
-      const img = document.querySelector('.temple-worker img');
-      if (img) img.src = './references/worker_isdead.png';
+      const court = document.querySelector('.temple-worker');
+      if (court && window.TombArt) court.innerHTML = window.TombArt.templeCourtBowed({ id: 'court-bowed' });
       document.querySelector('.temple-worker')?.classList.add('dead');
       document.querySelector('.temple-mummy')?.classList.add('emerging');
     } else if (currentTheme === 'crypt') {
       document.querySelector('.vampire-count')?.classList.add('hidden');
       document.querySelector('.crypt-werewolf')?.classList.add('hidden');
       document.querySelector('.crypt-dracula-kill')?.classList.add('visible');
+      document.querySelector('.crypt-candlestick')?.classList.add('snuffed');
+      document.querySelector('.scene-crypt')?.classList.add('darkened');
     } else if (currentTheme === 'void') {
       buildCockpitShatter(); // regenerate fresh random cracks each lose
       document.getElementById('voidShatter')?.classList.add('visible');
@@ -2747,18 +2650,9 @@
     }
   }, 100);
 
-  // Oxygen dashboard (void theme death indicator)
-  function updateOxygen() {
-    const fill = document.getElementById('oxygenBarFill');
-    const val = document.getElementById('oxygenValue');
-    if (!fill || !val) return;
-    const remaining = MAX_ERRORS - errors;
-    const pct = (remaining / MAX_ERRORS) * 100;
-    fill.style.width = `${pct}%`;
-    fill.classList.remove('warn', 'critical');
-    if (pct <= 30) fill.classList.add('critical');
-    else if (pct <= 60) fill.classList.add('warn');
-    val.textContent = `${Math.round(pct)}%`;
+  // The bridge's life-support monitors: oxygen falls, three poisons rise (void theme death indicator)
+  function updateAirMonitors() {
+    window.VoidArt?.showGasLevels(document.querySelector('.void-cockpit-overlay'), errors);
   }
 
   function resetSceneVisuals() {
@@ -2766,12 +2660,9 @@
     document.querySelector('.pirate-character')?.classList.remove('hidden');
     const messyContainer = document.getElementById('pirateMessyContainer');
     if (messyContainer) messyContainer.innerHTML = '';
-    // Lab
-    const labImg = document.querySelector('.lab-character img');
-    if (labImg) labImg.src = './references/alchemist.png';
     // Temple
-    const templeImg = document.querySelector('.temple-worker img');
-    if (templeImg) templeImg.src = './references/worker.png';
+    const court = document.querySelector('.temple-worker');
+    if (court && court.classList.contains('dead') && window.TombArt) court.innerHTML = window.TombArt.templeCourt({ id: 'court-standing' });
     document.querySelector('.temple-worker')?.classList.remove('dead');
     document.querySelector('.temple-mummy')?.classList.remove('emerging');
     // Lab
@@ -2781,6 +2672,8 @@
     document.querySelector('.vampire-count')?.classList.remove('hidden');
     document.querySelector('.crypt-werewolf')?.classList.remove('hidden');
     document.querySelector('.crypt-dracula-kill')?.classList.remove('visible');
+    document.querySelector('.crypt-candlestick')?.classList.remove('snuffed');
+    document.querySelector('.scene-crypt')?.classList.remove('darkened');
     // Void: reset shattered glass
     document.getElementById('voidShatter')?.classList.remove('visible');
   }
@@ -2796,6 +2689,8 @@
   }
 
   function renderKeyboard() {
+    // The keys are rebuilt after every guess; the focus stays on the key's place, or the next one left.
+    const focusedLetter = document.activeElement?.dataset?.letter;
     keyboardEl.innerHTML = '';
     const rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
     for (const row of rows) {
@@ -2804,6 +2699,8 @@
       for (const ch of row) {
         const key = document.createElement('button');
         key.className = 'key';
+        key.type = 'button';
+        key.dataset.letter = ch;
         key.textContent = ch;
         if (guessed.has(ch)) {
           key.disabled = true;
@@ -2814,9 +2711,33 @@
       }
       keyboardEl.appendChild(rowEl);
     }
+    if (focusedLetter) {
+      const keys = [...keyboardEl.querySelectorAll('.key')];
+      const from = keys.findIndex((key) => key.dataset.letter === focusedLetter);
+      const next = [...keys.slice(from), ...keys.slice(0, from).reverse()].find((key) => !key.disabled);
+      next?.focus({ preventScroll: true });
+    }
   }
 
-  function renderHUD() { hudErrors.textContent = `${errors} / ${MAX_ERRORS}`; }
+  function renderHUD() {
+    hudErrors.textContent = `${errors} / ${MAX_ERRORS}`;
+    // The doktor gives a little more to the gas with every miss (src/art/alchemist.mjs).
+    document.querySelector('.lab-character')?.setAttribute('data-slump', String(errors));
+    // The captain and the people of the tomb fear the water and the sand a little more with
+    // every miss (src/art/rig.mjs); the sixth keeps the fifth's fright until the room's end.
+    setPanic(String(Math.min(errors, MAX_ERRORS - 1)));
+  }
+
+  function setPanic(stage) {
+    for (const selector of ['.pirate-character', '.temple-worker']) {
+      document.querySelector(selector)?.setAttribute('data-panic', stage);
+    }
+  }
+
+  // The hold and the tomb show their relief before the open door's overlay dims the room.
+  function winOverlayDelay() {
+    return currentTheme === 'pirate' || currentTheme === 'temple' ? 1500 : 700;
+  }
 
   function guess(letter) {
     if (gameOver || guessed.has(letter)) return;
@@ -2824,7 +2745,14 @@
     if (target.includes(letter)) onCorrect();
     else onWrong();
     renderWord(); renderKeyboard(); renderHUD();
+    announceGuess(letter);
     checkEnd();
+    announce('gallows:guess', {
+      theme: currentTheme,
+      hit: target.includes(letter),
+      found: [...guessed].filter(ch => target.includes(ch)).length,
+      solved: gameOver && target.includes(letter),
+    });
   }
 
   function onCorrect() {
@@ -2852,8 +2780,8 @@
       if (fog) fog.style.opacity = Math.pow(errors / MAX_ERRORS, 0.7) * 0.62;
     }
 
-    // Void: oxygen dashboard depletes green → amber → red
-    if (currentTheme === 'void') updateOxygen();
+    // Void: the air monitors go from nominal to caution to danger
+    if (currentTheme === 'void') updateAirMonitors();
 
     // Cinematic sand rain per wrong guess (temple only)
     if (currentTheme === 'temple') spawnSandRain();
@@ -2874,43 +2802,249 @@
 
   function checkEnd() {
     const won = [...target].every(ch => guessed.has(ch));
-    if (won) { gameOver = true; setTimeout(showWin, 700); return; }
+    if (won) { gameOver = true; setPanic('relief'); setTimeout(showWin, winOverlayDelay()); return; }
     if (errors >= MAX_ERRORS) { gameOver = true; setTimeout(showLose, 500); }
   }
 
+  function announceEnd(outcome) {
+    document.dispatchEvent(new CustomEvent('gallows:end', {
+      detail: { outcome, theme: currentTheme, word: target, errors },
+    }));
+  }
+
   function showWin() {
+    announceEnd('win');
     const t = THEMES[currentTheme];
     overlayTitle.textContent = 'The door opens.';
     overlayTitle.className = 'overlay-title win';
     overlaySub.textContent = `Cipher solved: ${target}`;
     overlayBoss.innerHTML = `<em>${t.bossTaunt}</em><br><br>
       <span class="weakness">Boss weakness: ${t.bossWeakness.length} letters, starts with ${t.bossWeakness[0]}.</span>`;
-    overlayBtn.textContent = 'Next Cipher';
+    setPrimaryLabel('Next cipher');
+    pauseBtn.hidden = true;
     overlay.classList.add('visible', 'win-mode');
+    overlayBtn.focus();
+    say(`${overlayTitle.textContent} ${overlaySub.textContent}.`);
   }
 
   function showLose() {
+    announceEnd('loss');
     enterLoseState();
     overlayTitle.textContent = THEMES[currentTheme].onLose;
     overlayTitle.className = 'overlay-title lose';
     overlaySub.textContent = `The word was: ${target}`;
     overlayBoss.innerHTML = `<em>${clue}</em>`;
-    overlayBtn.textContent = 'Try Again';
+    setPrimaryLabel('Play again');
+    pauseBtn.hidden = true;
     overlay.classList.add('visible');
+    overlayBtn.focus();
+    say(`${overlayTitle.textContent} ${overlaySub.textContent}.`);
+  }
+
+  // ─── Screens: the start card (the game menu), play, the pause card ───
+  // 'title' is the game menu: Escape there leads back to the Hall (the bridge listens while the
+  // page says so). 'paused' covers the pause card and the questions asked from it or from play.
+  let screen = 'title';
+  let panelView = 'title';
+  let onCancel = null;
+
+  const isHosted = () => document.documentElement.dataset.hosted === 'true';
+  const say = (text) => { srStatus.textContent = text; };
+  const announce = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail }));
+
+  function setPrimaryLabel(label) {
+    overlayBtn.replaceChildren(`${label} `, Object.assign(document.createElement('kbd'), { textContent: 'R' }));
+  }
+
+  function wordSoFar() {
+    return [...target].map(ch => (guessed.has(ch) ? ch : 'blank')).join(' ');
+  }
+
+  function announceGuess(letter) {
+    const hit = target.includes(letter);
+    say(`${hit ? 'Found' : 'Not in the word:'} ${letter}. ${wordSoFar()}. ${errors} of ${MAX_ERRORS} misses.`);
+  }
+
+  /** Everything but the room itself is out of reach while a card is open (all of it, or only the cipher on the start card). */
+  function setBackgroundInert(on, onlyTheCipher = false) {
+    const behind = onlyTheCipher
+      ? [storyEl, wordEl, keyboardEl]
+      : [...document.body.children].filter(node => node !== stageEl && node !== srStatus && node.tagName !== 'SCRIPT');
+    for (const node of behind) node.inert = on;
+  }
+
+  function setScreen(next) {
+    screen = next;
+    pauseBtn.hidden = next !== 'play' || gameOver;
+    announce('gallows:screen', { title: next === 'title' });
+  }
+
+  function enterPlay() {
+    panel.hidden = true;
+    setBackgroundInert(false);
+    if (screen !== 'play' && screen !== 'title') announce('gallows:hold', { held: false });
+    if (panel.contains(document.activeElement) || overlay.contains(document.activeElement)) document.activeElement.blur();
+    setScreen('play');
+  }
+
+  /** @param {{ kicker?: string, title: string, text: string, buttons: Array<{ label: string, key?: string, primary?: boolean, hall?: boolean, run: () => void }> }} card */
+  function showPanel(card) {
+    panelKicker.textContent = card.kicker ?? '';
+    panelTitle.textContent = card.title;
+    panelText.textContent = card.text;
+    panelActions.replaceChildren(...card.buttons.map(({ label, key, primary, hall, run }) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `overlay-btn${primary ? ' primary' : ''}${hall ? ' hall-only' : ''}`;
+      button.append(label);
+      if (key) button.append(' ', Object.assign(document.createElement('kbd'), { textContent: key }));
+      button.addEventListener('click', run);
+      if (primary) button.dataset.autofocus = '';
+      return button;
+    }));
+    panel.hidden = false;
+    panelActions.querySelector('[data-autofocus]')?.focus();
+  }
+
+  function showTitle() {
+    panelView = 'title';
+    setBackgroundInert(false);
+    setBackgroundInert(true, true);
+    setScreen('title');
+    showPanel({
+      kicker: eyebrowEl.textContent,
+      title: 'Escape the Gallows',
+      text: 'Guess the cipher before the trap closes. Six misses and it does.',
+      buttons: [
+        { label: 'Begin', key: 'Enter', primary: true, run: () => newGame() },
+        { label: 'Back to the Hall', key: 'H', hall: true, run: () => announce('gallows:leave') },
+      ],
+    });
+  }
+
+  function openGameMenu() {
+    newGame();
+    showTitle();
+  }
+
+  function pauseGame() {
+    if (screen !== 'play' || gameOver) return;
+    holdRound();
+    showPausedCard();
+  }
+
+  function holdRound() {
+    setBackgroundInert(true);
+    setScreen('paused');
+    announce('gallows:hold', { held: true });
+  }
+
+  function showPausedCard() {
+    panelView = 'pause';
+    onCancel = null;
+    showPanel({
+      kicker: eyebrowEl.textContent,
+      title: 'Paused',
+      text: 'The room waits for you.',
+      buttons: [
+        { label: 'Resume', key: 'Esc', primary: true, run: resumeGame },
+        { label: 'Restart the room', run: () => askFirst('Start this room again?', 'This cipher’s guesses are cleared.', 'Start again', () => newGame(), showPausedCard) },
+        { label: 'Game menu', run: () => askFirst('Leave this round?', 'This cipher’s guesses are cleared.', 'Game menu', openGameMenu, showPausedCard) },
+      ],
+    });
+  }
+
+  function resumeGame() {
+    if (screen !== 'paused') return;
+    enterPlay();
+  }
+
+  /** A question before progress is lost; the safe answer has the focus, and Escape is no. */
+  function askFirst(title, text, yes, doIt, back) {
+    panelView = 'confirm';
+    onCancel = back;
+    showPanel({
+      title,
+      text,
+      buttons: [
+        { label: 'Keep playing', primary: true, run: back },
+        { label: yes, run: doIt },
+      ],
+    });
+  }
+
+  function chooseRoom(name) {
+    if (screen === 'title') {
+      setTheme(name);
+      showTitle();
+    } else if (screen === 'play' && !gameOver && guessed.size > 0) {
+      holdRound();
+      askFirst('Switch rooms?', 'This cipher’s guesses are cleared.', 'Switch room', () => setTheme(name), resumeGame);
+    } else {
+      setTheme(name);
+    }
   }
 
   document.addEventListener('keydown', (e) => {
-    if (overlay.classList.contains('visible') && e.key === 'Enter') { newGame(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    // Enter or Space on a focused button is that button's own click; the page must not act on it too.
+    const onButton = e.target instanceof HTMLButtonElement;
+    const key = e.key.toLowerCase();
+    if (screen === 'paused') {
+      if (key === 'escape' || (key === 'p' && panelView === 'pause')) {
+        e.preventDefault();
+        if (panelView === 'confirm') onCancel(); else resumeGame();
+      }
+      return;
+    }
+    if (screen === 'title') {
+      if (key === 'enter' && !onButton) { e.preventDefault(); newGame(); }
+      else if (key === 'h' && isHosted()) announce('gallows:leave');
+      return;
+    }
+    if (overlay.classList.contains('visible')) {
+      if ((key === 'enter' && !onButton) || key === 'r') { e.preventDefault(); newGame(); }
+      else if (key === 'h' && isHosted()) announce('gallows:leave');
+      else if (key === 'escape') { e.preventDefault(); openGameMenu(); }
+      return;
+    }
+    // Only Escape: P is a letter of the cipher here.
+    if (key === 'escape') { e.preventDefault(); pauseGame(); return; }
     const ch = e.key.toUpperCase();
     if (ALPHABET.includes(ch)) guess(ch);
   });
   overlayBtn.addEventListener('click', newGame);
+  overlayMenu.addEventListener('click', openGameMenu);
+  overlayHall.addEventListener('click', () => announce('gallows:leave'));
+  pauseBtn.addEventListener('click', pauseGame);
   document.querySelectorAll('.theme-btn').forEach(btn => {
-    btn.addEventListener('click', () => setTheme(btn.dataset.setTheme));
+    btn.addEventListener('click', () => chooseRoom(btn.dataset.setTheme));
   });
 
+  // Redraw the rising water once the code-drawn art is in (src/main.mjs).
+  document.addEventListener('gallows:art-ready', () => {
+    buildTrap(THEMES[currentTheme].trapType);
+    updateAirMonitors();
+  });
+
+  // For the tests: the cipher, the room and the misses, and the game's own moves.
+  window.__gallows = {
+    get theme() { return currentTheme; },
+    get target() { return target; },
+    get errors() { return errors; },
+    get over() { return gameOver; },
+    guess: (letter) => guess(letter.toUpperCase()),
+    setTheme: (name) => setTheme(name),
+    newGame: () => newGame(),
+    get screen() { return screen; },
+  };
+
   setTheme('pirate');
+  showTitle();
 </script>
 
+<!-- The Hall's bridge, then the art drawn in code and the Hall adapter -->
+<script src="../../bridge/bridge.js"></script>
+<script type="module" src="./src/main.mjs"></script>
 </body>
 </html>

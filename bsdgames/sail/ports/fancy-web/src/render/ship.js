@@ -1,19 +1,28 @@
-// ShipVisual: one procedurally built ship, kept in sync with an engine ship.
+// ShipVisual: one ship, kept in sync with an engine ship.
 //
 // Everything visible is driven by engine state: position/heading from the
-// grid, masts from rig1..rig4 (a mast topples when its counter reaches 0),
-// sails from FS (battle vs. full), hull wear from hull points, list from
-// hull/sinking state, flag from struck/captured, fire from explode == 1.
+// grid, masts from rig1..rig3 and the bowsprit from rig4 (a mast topples when
+// its counter reaches 0, its topgallant goes first and its sails are holed as
+// the counter falls), sails
+// from FS (battle vs. full), shot holes, smoke, list and settling from hull
+// points, dismounted guns from each side's gun count, flag from
+// struck/captured, fire from explode == 1.
 
 import * as THREE from 'three';
-import { buildHull, setPorts, MAX_HITS } from './hull.js';
-import { buildRig, trimSails } from './rig.js';
+import { buildHull, setPorts } from './hull.js';
+import { buildCrew } from './crew.js';
+import { buildRig, poseSpars, setSails, tearSails, trimSails } from './rig.js';
+import { MAX_HITS, SPANKER } from './ship-materials.js';
+import { toShip } from './ship-models.js';
+import { mulberry } from './random.js';
 import { flagMaterial } from './flags.js';
 import { CELL, dirYaw } from './world.js';
 
 const DR = [0, 1, 1, 0, -1, -1, -1, 0, 1];
 const DC = [0, 0, -1, -1, -1, 0, 1, 1, 1];
 const ease = (t) => t * t * (3 - 2 * t);
+/** How long a ship takes to go under once she founders. */
+export const PLUNGE_SECONDS = 8;
 
 // Bow position of an engine pose, in world metres.
 export function bowWorld(row, col) {
@@ -27,7 +36,9 @@ export function poseToWorld(row, col, dir) {
 }
 
 export class ShipVisual {
-  constructor(ship, st) {
+  /** opts: { crewShare: how much of a full crew to put on deck (0 for none), reduced: motion,
+   *  detail: 'high' or 'low', how near the finest model is drawn } */
+  constructor(ship, st, opts = {}) {
     this.index = ship.index;
     this.name = ship.name;
     this.nation = ship.nationality;
@@ -35,31 +46,34 @@ export class ShipVisual {
     this.root = new THREE.Group(); // grid position + heading
     this.body = new THREE.Group(); // heave, pitch, roll, list
     this.root.add(this.body);
-    this.hull = buildHull(ship.max, ship.nationality);
+    this.hull = buildHull(ship.max, ship.nationality, ship.name, { detail: opts.detail });
     this.body.add(this.hull.group);
     this.rig = buildRig(this.hull);
-    for (const m of this.rig.masts) this.body.add(m.pivot);
-    this.body.add(this.rig.bow, this.rig.head, this.rig.stays, ...this.rig.jibs);
+    if (opts.crewShare > 0) {
+      this.crew = buildCrew(this.hull, { share: opts.crewShare, seed: ship.index + 1, reduced: opts.reduced, cls: ship.max.class });
+      this.hull.group.add(this.crew.mesh);
+    }
+    this.lastTime = 0;
+    this.body.add(this.rig.group);
     this.dim = this.hull.dim;
     this.L = this.dim.L;
     this.B = this.dim.B;
+    this.addClickBoxes();
 
-    // ensign on a staff over the taffrail; pennant at the main truck
+    // The ensign flies from the peak of the spanker's gaff. With the mizzen gone it is shown on a
+    // short staff at the taffrail instead.
     const f = this.hull.form;
-    this.flagStaff = new THREE.Group();
-    this.flagStaff.position.set(0, f.top(0), f.zOf(0) + 0.6);
-    const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 7, 6), new THREE.MeshStandardMaterial({ color: '#3a2a1a' }));
-    staff.position.y = 3.5;
-    this.flagStaff.add(staff);
-    this.body.add(this.flagStaff);
-    this.flagSize = Math.max(4, this.L * 0.11);
+    this.flagSize = Math.max(3.2, this.L * 0.085);
+    this.peak = toShip(this.hull.plan.gaff).multiplyScalar(this.dim.scale);
+    this.halyard = { foot: new THREE.Vector3(0, f.top(0), f.zOf(0)), head: this.peak.clone() };
+    this.staff = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, this.flagSize * 1.6, 6), new THREE.MeshStandardMaterial({ color: '#3a2a1a' }));
+    this.staff.position.copy(this.halyard.foot).y += this.flagSize * 0.8;
+    this.staff.visible = false;
     this.flag = this.makeFlag(ship.nationality, this.flagSize);
-    this.flagStaff.add(this.flag);
-    this.flagHeight = 6.7; // top of staff
-    this.flag.position.y = this.flagHeight;
-    const main = this.rig.masts[Math.min(1, this.rig.masts.length - 1)];
+    this.body.add(this.staff, this.flag);
+    const main = this.rig.masts[1];
     this.pennant = this.makeFlag(ship.nationality, 1.0, 12);
-    this.pennant.position.y = main.H * 1.03;
+    this.pennant.position.y = main.H * 1.02;
     main.body.add(this.pennant);
 
     // visual state (targets set by sync(), animated in update())
@@ -75,14 +89,19 @@ export class ShipVisual {
       speed: 0,
       full: ship.FS ? 1 : 0, fullTarget: ship.FS ? 1 : 0,
       soot: 0, burn: 0, burnTarget: 0,
-      flagY: this.flagHeight, flagTarget: this.flagHeight, flagNation: ship.nationality,
+      flagY: 1, flagTarget: 1, // the ensign's height: 0 at the rail, 1 hoisted
+      flagNation: ship.nationality,
       hidden: false,
       exploded: false,
     };
     this.path = null; // { poses: [...], t, dur }
     this.hits = [];
+    this.damageHits = 0; // holes added to match the hull damage, beyond those seen being made
+    this.damageRnd = mulberry(this.index * 7919 + 13);
+    this.hullFrac = 1;
     this.rigState = [ship.specs.rig1, ship.specs.rig2, ship.specs.rig3, ship.specs.rig4];
     this.lowerClosed = false;
+    this.gunsKept = { L: 1, R: 1 };
     setPorts(this.hull, new Set());
     this.placeRoot();
     this.sync(ship, st, true);
@@ -105,15 +124,26 @@ export class ShipVisual {
     const old = this.flag;
     this.flag = this.makeFlag(nation, this.flagSize);
     this.flag.position.copy(old.position);
-    this.flagStaff.remove(old);
-    this.flagStaff.add(this.flag);
+    this.body.remove(old);
+    this.body.add(this.flag);
   }
 
   // Engine state -> visual targets. `instant` skips animation (load/scrub).
   sync(ship, st, instant = false) {
     const v = this.v;
     const hullFrac = ship.specs.hull / Math.max(1, ship.max.hull);
+    this.hullFrac = hullFrac;
     v.soot = Math.max(v.soot, (1 - hullFrac) * 0.8);
+    this.showHullDamage(hullFrac);
+    this.showGunDamage(ship);
+    if (this.crew) {
+      const crew = ship.specs.crew1 + ship.specs.crew2 + ship.specs.crew3;
+      // once she is abandoned only a few hands are left aboard, lowering the last boat
+      const aboard = this.abandoned ? 0.12 : 1;
+      this.crew.setStrength((aboard * crew) / Math.max(1, ship.max.crew1 + ship.max.crew2 + ship.max.crew3));
+      // a ship that has struck stands still: nobody runs to the guns any more
+      this.crew.setCalm(!!ship.struck || this.abandoned);
+    }
     v.fullTarget = ship.FS && !ship.struck ? 1 : 0;
     if (instant) v.full = v.fullTarget;
     // list: battered hulls take water; a foundering hulk lists hard
@@ -124,27 +154,38 @@ export class ShipVisual {
     // colours: struck -> hauled down; captured -> captor's ensign hoisted
     const captor = ship.captured >= 0 ? st.ships[ship.captured].nationality : ship.nationality;
     if (ship.struck && ship.captured < 0) {
-      v.flagTarget = 0.4;
+      v.flagTarget = 0;
     } else {
       if (captor !== v.flagNation) {
         if (instant) this.setFlagNation(captor);
         else {
           v.pendingNation = captor;
-          v.flagTarget = 0.4; // lower the old flag first, then hoist the new
+          v.flagTarget = 0; // lower the old flag first, then hoist the new
         }
-      } else v.flagTarget = this.flagHeight;
+      } else v.flagTarget = 1;
     }
     if (instant) v.flagY = v.flagTarget;
     // masts
     const rig = [ship.specs.rig1, ship.specs.rig2, ship.specs.rig3, ship.specs.rig4];
+    const max = [ship.max.rig1, ship.max.rig2, ship.max.rig3, ship.max.rig4];
+    const torn = rig.map((r, i) => (r > 0 && max[i] > 0 ? Math.max(0, 1 - r / max[i]) * 0.8 : 0));
+    // ships of the line have no fourth counter: their jibs suffer with the foremast
+    const ownHeadRig = max[3] > 0;
+    tearSails(this.rig, torn, ownHeadRig ? torn[3] : torn[0]);
     this.rig.masts.forEach((m, i) => {
       const r = rig[i];
-      const max = [ship.max.rig1, ship.max.rig2, ship.max.rig3, ship.max.rig4][i];
-      const tear = max > 0 ? Math.max(0, 1 - r / max) : 0;
-      m.mat.userData.u.uTear.value = r > 0 ? tear * 0.8 : 0;
       if (r <= 0 && !m.fallen) this.fell(m, instant);
       if (r > 0 && m.fallen) this.jury(m);
+      // the topgallant mast is shot away once the rigging is down to a third, and the topsail
+      // yard below it hangs sprung from its slings
+      m.aloft = max[i] <= 0 || r > max[i] * 0.34 || m.jury;
+      const topsailYard = m.yards.find((y) => y.level === 1);
+      topsailYard.sprung = max[i] > 0 && r <= max[i] * 0.6 && r > 0 ? (i % 2 ? 0.16 : -0.16) : 0;
+      if (i === 1) this.pennant.visible = m.aloft;
     });
+    const bowsprit = this.rig.bowsprit;
+    if (ownHeadRig && rig[3] <= 0 && !bowsprit.fallen) this.loseBowsprit(instant);
+    if (ownHeadRig && rig[3] > 0 && bowsprit.fallen) this.rerigBowsprit();
     this.rigState = rig;
     // heading/position (only when not animating a path)
     if (!this.path) {
@@ -158,14 +199,53 @@ export class ShipVisual {
     this.ship = ship;
   }
 
+  // Shot holes in proportion to the damage: a hull at half its strength shows a dozen.
+  // Holes seen being made during the cinematic count too, so a replayed turn adds no more.
+  showHullDamage(hullFrac) {
+    const want = Math.round((1 - hullFrac) * 22);
+    const rnd = this.damageRnd;
+    const f = this.hull.form;
+    while (this.hits.length < Math.min(MAX_HITS, want) && this.damageHits < MAX_HITS) {
+      this.damageHits += 1;
+      const u = 0.12 + rnd() * 0.78;
+      const y = 0.9 + rnd() * (f.top(u) - 1.8);
+      const b = f.bottom(u);
+      const p = f.section(u, (y - b) / (f.top(u) - b));
+      const side = rnd() < 0.5 ? 1 : -1;
+      this.addHit(new THREE.Vector3(side * p.x, y, f.zOf(u)), 1.3 + rnd() * 0.8);
+    }
+  }
+
+  // Guns knocked off their carriages leave empty ports with their lids shot away.
+  showGunDamage(ship) {
+    const kept = (side) => {
+      const max = ship.max[`gun${side}`] + ship.max[`car${side}`];
+      return max > 0 ? (ship.specs[`gun${side}`] + ship.specs[`car${side}`]) / max : 1;
+    };
+    const next = { L: kept('L'), R: kept('R') };
+    if (next.L === this.gunsKept.L && next.R === this.gunsKept.R) return;
+    this.gunsKept = next;
+    this.applyPorts();
+  }
+
+  applyPorts() {
+    setPorts(this.hull, this.lowerClosed && this.dim.decks > 1 ? new Set([0]) : new Set(), this.gunsKept);
+  }
+
+  /** A world point at one of the shot holes, for the smoke curling out of it. */
+  smokePoint() {
+    if (!this.hits.length || this.v.hidden) return null;
+    const h = this.hits[Math.floor(Math.random() * this.hits.length)];
+    this.body.updateMatrixWorld(true);
+    return new THREE.Vector3(h.x * 1.05, h.y + 0.4, h.z).applyMatrix4(this.body.matrixWorld);
+  }
+
   // A mast goes by the board. dir: +1 falls to starboard, -1 to port.
   fell(m, instant = false, dir = 0) {
     m.fallen = true;
     m.fall = instant ? 1 : 0;
     m.fallDir = dir || (Math.random() < 0.5 ? 1 : -1);
     m.fallAxis = Math.random() < 0.35 ? 'x' : 'z';
-    if (this.rig.masts.indexOf(m) === 0) this.rig.jibs.forEach((j) => { j.visible = false; });
-    this.rig.stays.visible = false; // the stays part with the mast
     if (!m.stump) {
       const h = 2.5 + Math.random() * 4;
       const g = new THREE.CylinderGeometry(m.r0 * 0.8, m.r0, h, 8);
@@ -181,6 +261,23 @@ export class ShipVisual {
     }
     m.stump.visible = true;
     if (instant) m.body.visible = false;
+  }
+
+  // The bowsprit is shot through at the stem: it drops into the sea with the jib-boom and jibs.
+  loseBowsprit(instant) {
+    const b = this.rig.bowsprit;
+    b.fallen = true;
+    b.fall = instant ? 1 : 0;
+    b.stub = instant;
+  }
+
+  // Repairs: a spare spar run out in its place, at two-thirds of the length.
+  rerigBowsprit() {
+    const b = this.rig.bowsprit;
+    Object.assign(b, { fallen: false, fall: 0, stub: false, jury: true });
+    b.body.rotation.set(0, 0, 0);
+    b.body.position.set(0, 0, 0);
+    b.body.scale.setScalar(0.66);
   }
 
   // Repairs brought a toppled mast back above 0: a short jury mast.
@@ -235,7 +332,7 @@ export class ShipVisual {
     const m = this.body.matrixWorld;
     const out1 = new THREE.Vector3(side === 'R' ? 1 : -1, 0, 0).transformDirection(m);
     for (const mz of this.hull.muzzles) {
-      if (mz.side !== side) continue;
+      if (mz.side !== side || mz.lost) continue;
       if (this.lowerClosed && mz.deck === 0 && this.dim.decks > 1) continue;
       out.push({ pos: mz.pos.clone().applyMatrix4(m), dir: out1.clone(), deck: mz.deck, u: mz.u });
     }
@@ -274,6 +371,8 @@ export class ShipVisual {
   update(dt, time, world, windVec, windSpeed, stormGlow) {
     const v = this.v;
     if (v.hidden) return;
+    this.lastTime = time;
+    this.crew?.tick(time);
     // --- movement along the path ----------------------------------------------
     let moving = 0;
     if (this.path) {
@@ -306,15 +405,7 @@ export class ShipVisual {
 
     // --- sails: battle <-> full ---------------------------------------------------
     v.full += (v.fullTarget - v.full) * Math.min(1, dt * 0.9);
-    for (const m of this.rig.masts) {
-      for (const s of m.sails) {
-        const want = s.when === 'battle' ? 1 : v.full;
-        const shown = Math.max(0.02, want);
-        s.mesh.scale.y = shown;
-        s.mesh.visible = shown > 0.03 && !(this.ship && this.ship.struck && s.when === 'full');
-        if (s.bundle) s.bundle.visible = shown < 0.6;
-      }
-    }
+    setSails(this.rig, v.full, !!this.ship?.struck);
 
     // --- wind on the rig -----------------------------------------------------------
     const fwd = new THREE.Vector2(-Math.sin(v.yaw), -Math.cos(v.yaw));
@@ -331,18 +422,16 @@ export class ShipVisual {
     // flags stream downwind: turn the flag's +x (its fly) onto the wind's
     // travel direction expressed in ship-local axes
     const windLocal = Math.atan2(windVec.dot(fwd), windVec.dot(stb));
-    this.flagStaff.rotation.y = windLocal;
+    this.flag.rotation.y = windLocal;
     this.pennant.rotation.y = windLocal;
 
     // --- colours up/down --------------------------------------------------------------
-    v.flagY += Math.sign(v.flagTarget - v.flagY) * Math.min(Math.abs(v.flagTarget - v.flagY), dt * 2.2);
+    v.flagY += Math.sign(v.flagTarget - v.flagY) * Math.min(Math.abs(v.flagTarget - v.flagY), dt * 0.35);
     if (v.pendingNation !== undefined && Math.abs(v.flagY - v.flagTarget) < 0.01) {
       this.setFlagNation(v.pendingNation);
       v.pendingNation = undefined;
-      v.flagTarget = this.flagHeight;
+      v.flagTarget = 1;
     }
-    this.flag.position.y = v.flagY;
-    this.flag.visible = v.flagY > 0.5 || v.pendingNation !== undefined;
 
     // --- masts going by the board -------------------------------------------------------
     for (const m of this.rig.masts) {
@@ -359,6 +448,21 @@ export class ShipVisual {
         if (m.drift > 9) m.body.visible = false; // cut away
       }
     }
+
+    const sprit = this.rig.bowsprit;
+    if (sprit.fallen && !sprit.stub) {
+      sprit.fall = Math.min(1, sprit.fall + dt * 0.5);
+      const k = sprit.fall * sprit.fall;
+      sprit.body.rotation.x = -k * 1.2;
+      sprit.body.position.y = -k * 3;
+      if (sprit.fall >= 1) {
+        sprit.stub = true;
+        sprit.body.rotation.x = 0;
+        sprit.body.position.y = 0;
+      }
+    }
+    poseSpars(this.rig);
+    this.placeEnsign();
 
     // --- buoyancy ---------------------------------------------------------------------------
     const cx = this.root.position.x;
@@ -385,13 +489,22 @@ export class ShipVisual {
     v.list += (v.listTarget - v.list) * Math.min(1, dt * 0.25);
     // a foundering hulk settles
     if (this.ship && this.ship.sink === 1) v.sink = Math.min(1, v.sink + dt * 0.03);
-    let sinkY = -v.sink * 2.2;
+    // a battered hull takes water and settles a little lower
+    let sinkY = -v.sink * 2.2 - (1 - this.hullFrac) * 0.9;
     let plungePitch = 0;
+    let plungeRoll = 0;
     if (v.plunge >= 0) {
-      v.plunge += dt / 9;
+      v.plunge += dt / PLUNGE_SECONDS;
       const p = Math.min(1, v.plunge);
       sinkY -= p * p * (this.dim.F + this.dim.D + 25);
       plungePitch = p * 0.45 * (this.index % 2 ? 1 : -1);
+      // she rolls onto her low side as she goes, and her masts go over that way, one by one
+      const low = this.index % 2 ? 1 : -1;
+      plungeRoll = p * 0.55 * low;
+      this.rig.masts.forEach((m, i) => {
+        if (!m.fallen && p > 0.12 + i * 0.1) this.fell(m, false, low);
+      });
+      if (this.crew && p > 0.05) this.crew.setStrength(0);
       if (v.plunge >= 1) {
         v.hidden = true;
         this.root.visible = false;
@@ -399,7 +512,7 @@ export class ShipVisual {
     }
     this.body.position.y = v.heave + sinkY;
     // +x rotation lifts the bow (-z); +z rotation lifts the starboard side
-    this.body.rotation.set(v.pitch + plungePitch, 0, -v.roll + v.heel + v.list * (this.index % 2 ? 1 : -1), 'YXZ');
+    this.body.rotation.set(v.pitch + plungePitch, 0, -v.roll + v.heel + v.list * (this.index % 2 ? 1 : -1) + plungeRoll, 'YXZ');
 
     // --- hull wear and fire ----------------------------------------------------------------
     v.burn += (v.burnTarget - v.burn) * Math.min(1, dt * 0.5);
@@ -407,14 +520,55 @@ export class ShipVisual {
     hu.uSoot.value = v.soot + v.burn * 0.4;
     hu.uBurn.value = v.burn;
     hu.uTime.value = time;
-    for (const m of this.rig.masts) m.mat.userData.u.uSoot.value = v.soot * 0.5 + v.burn * 0.5;
+    this.rig.sailMat.userData.u.uSoot.value = v.soot * 0.5 + v.burn * 0.5;
+  }
+
+  // The ensign goes up and down between the rail and the gaff's peak, wherever the gaff is now.
+  placeEnsign() {
+    const v = this.v;
+    const mizzenGone = this.rig.masts[2].fallen;
+    this.staff.visible = mizzenGone;
+    const { foot, head } = this.halyard;
+    if (mizzenGone) head.copy(foot).y += this.flagSize * 1.55;
+    else head.copy(this.peak).applyMatrix4(this.rig.spars.uSpars.value[SPANKER]);
+    this.flag.position.lerpVectors(foot, head, v.flagY);
+    this.flag.visible = v.flagY > 0.04 || v.pendingNation !== undefined;
+  }
+
+  // Two unseen boxes, hull and rig, that a click on the ship finds: the drawn model has far too
+  // many triangles to test each one.
+  addClickBoxes() {
+    const { L, B, F, D } = this.dim;
+    const height = this.rig.masts[1].H;
+    const box = (w, h, l, y) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, l));
+      mesh.position.y = y;
+      mesh.visible = false;
+      this.body.add(mesh);
+    };
+    box(B, F + D, L, (F - D) / 2);
+    box(B, height, L * 0.8, F + height / 2);
   }
 
   setLowerPortsClosed(closed) {
     if (this.lowerClosed === closed) return;
     this.lowerClosed = closed;
     // two- and three-deckers shut the lowest tier in heavy seas
-    setPorts(this.hull, closed && this.dim.decks > 1 ? new Set([0]) : new Set());
+    this.applyPorts();
+  }
+
+  setReducedMotion(on) {
+    this.crew?.setReduced(on);
+  }
+
+  /** A broadside fired from this side: its gun crews recoil from the guns. */
+  crewFired(side) {
+    this.crew?.fired(side, this.lastTime);
+  }
+
+  /** Seconds until she is gone, while she is going down; 0 otherwise. */
+  plungeLeft() {
+    return this.v.plunge < 0 || this.v.hidden ? 0 : Math.max(0, (1 - this.v.plunge) * PLUNGE_SECONDS);
   }
 
   startPlunge() { if (this.v.plunge < 0) this.v.plunge = 0; }

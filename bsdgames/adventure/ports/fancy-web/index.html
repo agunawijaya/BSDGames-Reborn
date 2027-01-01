@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colossal Cave Adventure — Fancy-Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=MedievalSharp&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Specific overrides for production client */
+    .exit-chips {
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      background: rgba(18, 24, 32, 0.95);
+      border-top: 1px solid var(--border-color);
+      overflow-x: auto;
+      align-items: center;
+    }
+    .exit-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+    .exit-chip {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-cyan);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .exit-chip:hover {
+      background: var(--accent-cyan);
+      color: #000;
+    }
+    .chip-primary {
+      background: rgba(56, 189, 248, 0.18) !important;
+      border-color: var(--accent-cyan) !important;
+      color: var(--accent-cyan) !important;
+      font-weight: 600 !important;
+    }
+    .chip-primary:hover {
+      background: var(--accent-cyan) !important;
+      color: #000 !important;
+    }
+    .audio-btn {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .audio-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <!-- TITLE SCREEN OVERLAY -->
+  <div id="title-screen" class="title-screen">
+    <div class="title-content">
+      <div class="title-badge">⚔️ BSDGames Reborn · 350-Point Canonical Spec</div>
+      <h1 class="title-heading">Colossal Cave<br>Adventure</h1>
+      <p class="title-subtitle">
+        A spiritual successor port of the world's very first work of <em>Interactive Fiction</em> (1976) by Will Crowther &amp; Don Woods. Venture deep into mysterious subterranean labyrinths, solve ancient puzzles, and recover 15 legendary treasures.
+      </p>
+
+      <div class="title-menu">
+        <button id="btn-resume-game" class="title-btn primary" style="display: none;">
+          <span>🧭</span> Resume Current Expedition (<span id="resume-info">Room 1</span>)
+        </button>
+        <button id="btn-start-game" class="title-btn primary">
+          <span>🗡️</span> Begin New Expedition
+        </button>
+        <button id="btn-continue-game" class="title-btn secondary" style="display: none;">
+          <span>📜</span> Continue Saved Expedition (<span id="continue-info">Turn 0</span>)
+        </button>
+        <a href="gallery.html" class="title-btn secondary">
+          <span>🖼️</span> Scenic Gallery &amp; Objects
+        </a>
+        <button id="btn-how-to-play" class="title-btn secondary">
+          <span>📖</span> How to Play &amp; Guide
+        </button>
+      </div>
+
+      <div class="title-footer">
+        <p>Will Crowther (1975) · Don Woods (1976) · Jim Gillogly (1977 BSD C) · BSDGames Reborn</p>
+        <p style="margin-top: 6px; color: #64748b;">Press <kbd style="background:#1e293b; padding:2px 6px; border-radius:4px; border:1px solid #334155; color:#94a3b8; font-family:monospace;">ENTER</kbd> or <kbd style="background:#1e293b; padding:2px 6px; border-radius:4px; border:1px solid #334155; color:#94a3b8; font-family:monospace;">SPACE</kbd> to begin immediately.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY MODAL -->
+  <div id="how-to-modal" class="instruction-modal" style="display: none;">
+    <div class="instruction-dialog">
+      <div class="instruction-header">
+        <h2>📖 Colossal Cave Expedition Guide</h2>
+        <button id="btn-close-how" class="instruction-close-btn">✕</button>
+      </div>
+      <div class="instruction-body">
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h3>🧭 Navigation &amp; Movement</h3>
+            <p>Use compass directions or click the directional chips below:</p>
+            <ul>
+              <li><code>NORTH</code>, <code>SOUTH</code>, <code>EAST</code>, <code>WEST</code></li>
+              <li><code>UP</code>, <code>DOWN</code>, <code>IN</code>, <code>OUT</code></li>
+              <li>Shortcuts: <code>N</code>, <code>S</code>, <code>E</code>, <code>W</code>, <code>U</code>, <code>D</code></li>
+            </ul>
+          </div>
+          <div class="guide-card">
+            <h3>🎒 Point &amp; Click Interaction</h3>
+            <p>Select objects on screen or enter verb-noun commands:</p>
+            <ul>
+              <li>Click objects directly in the scenery to <strong>TAKE</strong> them!</li>
+              <li>Type: <code>TAKE KEYS</code>, <code>TAKE LAMP</code>, <code>DROP NUGGET</code></li>
+              <li>Click items in your satchel bar on the right to drop them.</li>
+              <li>Inventory limit: maximum <strong>7 items</strong> carried at once!</li>
+            </ul>
+          </div>
+          <div class="guide-card">
+            <h3>🕯️ Brass Lantern &amp; Perils of Darkness</h3>
+            <p>Never wander into darkness without your lantern lit:</p>
+            <ul>
+              <li>Type <code>LIGHT LAMP</code> or <code>LAMP ON</code></li>
+              <li>Lantern battery lasts for <strong>330 turns</strong>!</li>
+              <li>Moving in pitch darkness will cause you to plunge into a pit and perish.</li>
+            </ul>
+          </div>
+          <div class="guide-card">
+            <h3>✨ Magic Words &amp; Legendary Treasures</h3>
+            <p>Recover all 15 treasures and deposit them in the Wellhouse:</p>
+            <ul>
+              <li>Teleportation incantations: <code>XYZZY</code> and <code>PLUGH</code></li>
+              <li>Wand of power: <code>WAVE ROD</code> to manifest the crystal bridge</li>
+              <li>Subterranean threshold: <code>UNLOCK GRATE</code></li>
+              <li>Maximum score: <strong>350 Points Grandmaster</strong>!</li>
+            </ul>
+          </div>
+          <div class="guide-card">
+            <h3>🪓 Dwarf Ambush &amp; Elvish Rebirth</h3>
+            <p>Hostile dwarves stalk the depths below room 15:</p>
+            <ul>
+              <li>Dwarves throw battle axes (fatal strike ~33%, near miss ~33%, or clean miss ~34%).</li>
+              <li>Pick up the dropped axe and retaliate: <code>THROW AXE</code>!</li>
+              <li>You possess <strong>3 lives</strong>. If struck down, an ancient Elvish rite awakens you in the Wellhouse (-10 pts penalty).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="instruction-footer">
+        <button id="btn-how-start" class="title-btn primary" style="width: auto; padding: 10px 24px;">Ready! Begin Adventure</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELVISH DEATH & RESURRECTION MODAL -->
+  <div id="death-resurrection-modal" class="elvish-modal" style="display: none;">
+    <div class="elvish-dialog">
+      <div class="elvish-runes-border">ᛖᛚᚠ · ᛁᚾᚲᚨᚾᛏᚨᛏᛁᛟᚾ · ᛟᚠ · ᚱᛖᛒᛁᚱᚦ · ᚹᛖᛚᛚᚺᛟᚢᛋᛖ</div>
+      
+      <div class="elvish-header">
+        <div class="elvish-emblem">⚡ ᚱ ⚡</div>
+        <h2 id="death-modal-title" class="elvish-title">Elvish Incantation of Rebirth</h2>
+        <span class="elvish-subtitle">Ancient Secret Rite of the Wellhouse Wizard</span>
+      </div>
+
+      <div class="elvish-body">
+        <div id="death-cause-card" class="elvish-cause-card">
+          <div class="cause-icon" id="death-cause-icon">⚔️</div>
+          <div class="cause-details">
+            <span class="cause-label">FATAL INCIDENT</span>
+            <p id="death-cause-text" class="cause-description">You have been struck down deep within the shadowy caverns.</p>
+          </div>
+        </div>
+
+        <div class="elvish-lore-scroll">
+          <p class="elvish-script-quote">
+            "Anar kaluva tielyanna! As the cold shroud of mortality falls upon you, ancient Elvish runes flare across the weeping stone walls. The benevolent wizard whispers the primordial words of restoration, guiding your wandering spirit through the subterranean void back to the sanctified waters of the Wellhouse."
+          </p>
+        </div>
+
+        <div class="elvish-stats-grid">
+          <div class="elvish-stat-box">
+            <span class="stat-icon">💔</span>
+            <div class="stat-info">
+              <span class="stat-label">EXPEDITION LOSS</span>
+              <span id="death-lives-count" class="stat-val">1 / 3 Deaths</span>
+            </div>
+          </div>
+          <div class="elvish-stat-box">
+            <span class="stat-icon">❤️</span>
+            <div class="stat-info">
+              <span class="stat-label">LIVES REMAINING</span>
+              <span id="death-lives-remaining" class="stat-val highlight-green">2 Lives Left</span>
+            </div>
+          </div>
+          <div class="elvish-stat-box">
+            <span class="stat-icon">⚡</span>
+            <div class="stat-info">
+              <span class="stat-label">EXPEDITION PENALTY</span>
+              <span class="stat-val highlight-gold">-10 Pts</span>
+            </div>
+          </div>
+          <div class="elvish-stat-box">
+            <span class="stat-icon">📍</span>
+            <div class="stat-info">
+              <span class="stat-label">SANCTUARY POINT</span>
+              <span class="stat-val highlight-cyan">Room 3: Wellhouse</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="elvish-footer">
+        <button id="btn-elvish-awaken" class="elvish-action-btn awaken">
+          ⚡ AWAKEN IN THE WELLHOUSE
+        </button>
+        <button id="btn-elvish-restart" class="elvish-action-btn restart" style="display: none;">
+          💀 THE VEIL HAS CLOSED — BEGIN NEW EXPEDITION
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- Top Header & Telemetry -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="icon">🪔</span>
+        <div>
+          <h1>Colossal Cave Adventure</h1>
+          <span class="subtitle">Fancy-Web Spiritual Successor — Crowther &amp; Woods (1976/1977)</span>
+        </div>
+      </div>
+
+      <div class="header-telemetry">
+        <select id="quick-teleport" class="audio-btn" style="background:#1e293b; color:#38bdf8; font-weight:600; cursor:pointer;" title="Teleport to scene...">
+          <option value="">⚡ Teleport Scene...</option>
+          <optgroup label="🌲 Surface World">
+            <option value="1">Room 1: End of Road (Start)</option>
+            <option value="3">Room 3: Inside Wellhouse</option>
+            <option value="4">Room 4: Valley Along Stream</option>
+            <option value="7">Room 7: Slit in Streambed</option>
+            <option value="8">Room 8: Outside Grate</option>
+          </optgroup>
+          <optgroup label="🕯️ Subterranean Caverns">
+            <option value="9">Room 9: Below Steel Grate</option>
+            <option value="10">Room 10: Cobble Crawl</option>
+            <option value="11">Room 11: Debris Room (Elvish XYZZY)</option>
+            <option value="12">Room 12: Awkward Sloping Canyon</option>
+            <option value="13">Room 13: Bird Chamber</option>
+            <option value="17">Room 17: East Bank of Fissure (Crystal Bridge)</option>
+            <option value="27">Room 27: West Side of Fissure (Several Diamonds)</option>
+            <option value="18">Room 18: Nugget Room (Gold Nugget)</option>
+            <option value="19">Room 19: Hall of the Mountain King (Fierce Snake)</option>
+            <option value="33">Room 33: Y2 Cavern (Nexus Portal)</option>
+          </optgroup>
+          <optgroup label="🌀 The Maze (All Alike)">
+            <option value="42">Room 42: Maze (Variant 1: Dripping Fissure)</option>
+            <option value="43">Room 43: Maze (Variant 2: Bioluminescent Moss)</option>
+            <option value="44">Room 44: Maze (Variant 3: Calcite Vein)</option>
+            <option value="45">Room 45: Maze (Variant 4: Column Pillar)</option>
+            <option value="51">Room 51: Maze (Variant 5: Low Arch)</option>
+            <option value="55">Room 55: Maze (Variant 6: Drafty Bend)</option>
+            <option value="56">Room 56: Pirate's Dead End (Treasure Chest)</option>
+          </optgroup>
+          <optgroup label="🐉 Deep Encounters &amp; Endgame">
+            <option value="57">Room 57: Brink of Pit (Pot of Coins)</option>
+            <option value="100">Room 100: Plover Room (Emerald Gem)</option>
+            <option value="108">Room 108: Dark Room (Platinum Pyramid)</option>
+            <option value="110">Room 110: Soft Room (Ming Vase)</option>
+            <option value="113">Room 113: Shell Room (Giant Clam &amp; Pearl)</option>
+            <option value="114">Room 114: Steep Incline (Pirate's Chest)</option>
+            <option value="115">Room 115: Dragon's Den (Sleeping Dragon &amp; Rug)</option>
+            <option value="122">Room 122: Troll Bridge (Fierce Troll)</option>
+            <option value="130">Room 130: Secret Canyon (Chained Cave Bear)</option>
+            <option value="140">Room 140: The Repository (Dynamite Vault)</option>
+          </optgroup>
+        </select>
+        <button id="btn-return-title" class="audio-btn" title="Return to Main Title Screen">🏠 Menu</button>
+        <a href="gallery.html" class="audio-btn" style="text-decoration:none; display:flex; align-items:center; gap:4px;" title="View Scenic Gallery &amp; Objects">🖼️ Gallery</a>
+        <button id="btn-audio" class="audio-btn" title="Toggle Subterranean Ambience">🔊 Audio: On</button>
+        <div class="badge score-badge">Score: <strong id="val-score">32</strong> / 350</div>
+        <div class="badge turns-badge">Turn: <strong id="val-turns">0</strong></div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Column: Scenic Viewport & Narrative Stream -->
+      <section class="viewport-column">
+        <!-- Visual Viewport -->
+        <div class="viewport-wrapper" id="viewport-container">
+          <canvas id="scenic-canvas"></canvas>
+
+          <!-- On-screen Overlays -->
+          <div id="viewport-overlay">
+            <div class="scene-title-tag">
+              <span id="scene-loc-name">End of Road</span>
+              <span id="scene-light-tag" class="lit-tag">💡 LIT</span>
+            </div>
+            <div id="viewport-controls-hint">✨ <em>Click items on screen or action chips below to interact</em></div>
+          </div>
+        </div>
+
+        <!-- Obvious Exits Bar -->
+        <div class="exit-chips" id="exit-chips">
+          <span class="exit-label">Obvious Exits:</span>
+          <div id="exit-buttons-container" style="display: flex; gap: 6px;"></div>
+        </div>
+
+        <!-- Narrative Terminal -->
+        <div class="narrative-container">
+          <div class="narrative-log" id="narrative-log" aria-live="polite"></div>
+
+          <!-- Contextual Dynamic Action Chips -->
+          <div class="action-chips" id="action-chips"></div>
+
+          <!-- Command Input Form -->
+          <form class="command-bar" id="command-form" autocomplete="off">
+            <span class="prompt-symbol">&gt;</span>
+            <input type="text" id="command-input" placeholder="Type a command (e.g. 'take keys', 'enter building', 'wave rod', 'xyzzy')..." autofocus>
+            <button type="submit" class="submit-btn">Enter</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Column: Satchel & Auto-Mapper -->
+      <aside class="sidebar-column">
+        <!-- Satchel / Inventory -->
+        <div class="panel inventory-panel">
+          <div class="panel-header">
+            <h3>🎒 Explorer's Satchel (<span id="inv-count">0</span>/7)</h3>
+          </div>
+          <div class="inventory-grid" id="inventory-grid"></div>
+          <div class="lantern-meter">
+            <div class="meter-label">
+              <span>🪔 Lantern Battery (330 turns)</span>
+              <span id="oil-pct">100%</span>
+            </div>
+            <div class="meter-bar-bg">
+              <div class="meter-bar-fill" id="oil-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Auto-Mapper -->
+        <div class="panel map-panel">
+          <div class="panel-header">
+            <h3>🗺️ Auto-Mapper (Visited Path)</h3>
+          </div>
+          <div class="map-container" id="map-container"></div>
+        </div>
+
+        <!-- Treasure Vault -->
+        <div class="panel vault-panel">
+          <div class="panel-header">
+            <h3>🏆 Treasure Vault (0/15)</h3>
+          </div>
+          <div class="guide-content">
+            <p>Safely deposit the 15 fabled treasures inside the Wellhouse Building to achieve the rank of <strong>Grandmaster (350 points)</strong>.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Application Modules -->
+  <script type="module">
+    import { AdventureEngine } from './src/engine/adventure.js';
+    import { CaveAudioEngine } from './src/ui/audio.js';
+    import { AutoMapper } from './src/ui/map.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const engine = new AdventureEngine();
+      const audio = new CaveAudioEngine();
+
+      const canvas = document.getElementById('scenic-canvas');
+      const ctx = canvas.getContext('2d');
+      const mapContainer = document.getElementById('map-container');
+      const mapper = new AutoMapper(mapContainer, engine);
+
+      // Audio init on first interaction
+      let audioInitialized = false;
+      const initAudioOnce = () => {
+        if (!audioInitialized) {
+          audio.init();
+          audioInitialized = true;
+        }
+      };
+      window.addEventListener('click', initAudioOnce, { once: true });
+      window.addEventListener('keydown', initAudioOnce, { once: true });
+
+      const audioBtn = document.getElementById('btn-audio');
+      audioBtn.addEventListener('click', () => {
+        initAudioOnce();
+        const muted = audio.toggleMute();
+        audioBtn.textContent = muted ? '🔇 Audio: Muted' : '🔊 Audio: On';
+      });
+
+      // --- Multi-Scene High-Res Image Cache ---
+      // --- Multi-Scene High-Res Image Cache ---
+      const sceneImages = {
+        scene_1: new Image(),
+        scene_3: new Image(),
+        scene_4: new Image(),
+        scene_7: new Image(),
+        scene_8: new Image(),
+        scene_8_unlocked: new Image(),
+        scene_8_opened: new Image(),
+        scene_9: new Image(),
+        scene_10: new Image(),
+        scene_11: new Image(),
+        scene_12: new Image(),
+        scene_13: new Image(),
+        scene_14: new Image(),
+        scene_15: new Image(),
+        scene_15_dwarf_aiming: new Image(),
+        scene_15_dwarf_throwing: new Image(),
+        scene_15_dwarf: new Image(),
+        scene_15_axe: new Image(),
+        scene_17: new Image(),
+        scene_17_nobridge: new Image(),
+        scene_18: new Image(),
+        scene_18_nogold: new Image(),
+        scene_19: new Image(),
+        scene_19_dead: new Image(),
+        scene_27: new Image(),
+        scene_33: new Image(),
+        scene_33_dwarf_hostile: new Image(),
+        scene_33_dwarf_slain: new Image(),
+        scene_41: new Image(),
+        scene_57: new Image(),
+        scene_57_no_coins: new Image(),
+        scene_100: new Image(),
+        scene_100_no_emerald: new Image(),
+        scene_108: new Image(),
+        scene_108_no_pyramid: new Image(),
+        scene_110: new Image(),
+        scene_110_no_vase: new Image(),
+        scene_113: new Image(),
+        scene_113_no_clam: new Image(),
+        scene_114: new Image(),
+        scene_114_no_chest: new Image(),
+        scene_115: new Image(),
+        scene_115_no_rug: new Image(),
+        scene_122: new Image(),
+        scene_122_cleared: new Image(),
+        scene_130: new Image(),
+        scene_130_no_chain: new Image(),
+        scene_140: new Image(),
+        maze_1: new Image(),
+        maze_2: new Image(),
+        maze_3: new Image(),
+        maze_4: new Image(),
+        maze_5: new Image(),
+        maze_6: new Image(),
+        maze_deadend: new Image(),
+        forest_dense: new Image(),
+        forest_fog: new Image(),
+        forest_cliff: new Image(),
+        cave_collapse: new Image(),
+        cave_bedrock: new Image(),
+        cave_chasm: new Image(),
+        scene_3_empty: new Image()
+      };
+      sceneImages.scene_1.src = 'assets/scene_1.jpg';
+      sceneImages.scene_3.src = 'assets/scene_3.jpeg';
+      sceneImages.scene_3_empty.src = 'assets/scene_3.jpeg';
+      sceneImages.scene_4.src = 'assets/scene_4.jpg';
+      sceneImages.scene_7.src = 'assets/scene_7.jpg';
+      sceneImages.scene_8.src = 'assets/scene_8.jpg';
+      sceneImages.scene_8_unlocked.src = 'assets/scene_8_unlocked.jpg';
+      sceneImages.scene_8_opened.src = 'assets/scene_8_opened.jpg';
+      sceneImages.scene_9.src = 'assets/scene_9.jpg';
+      sceneImages.scene_10.src = 'assets/scene_10.jpg';
+      sceneImages.scene_11.src = 'assets/scene_11.jpg';
+      sceneImages.scene_12.src = 'assets/scene_12.jpg';
+      sceneImages.scene_13.src = 'assets/scene_13_nobird.jpg';
+      sceneImages.scene_14.src = 'assets/scene_14.jpg';
+      sceneImages.scene_15.src = 'assets/scene_15.jpg';
+      sceneImages.scene_15_dwarf_aiming.src = 'assets/scene_15_dwarf_aiming.jpg';
+      sceneImages.scene_15_dwarf_throwing.src = 'assets/scene_15_dwarf_throwing.jpg';
+      sceneImages.scene_15_dwarf.src = 'assets/scene_15_dwarf.jpg';
+      sceneImages.scene_15_axe.src = 'assets/scene_15_axe.jpg';
+      window.dwarfEncounterState = null;
+      sceneImages.scene_17.src = 'assets/scene_17.jpg';
+      sceneImages.scene_17_nobridge.src = 'assets/scene_17_nobridge.jpg';
+      sceneImages.scene_18.src = 'assets/scene_18.jpg';
+      sceneImages.scene_18_nogold.src = 'assets/scene_18_nogold.jpg';
+      sceneImages.scene_19.src = 'assets/scene_19.jpg';
+      sceneImages.scene_19_dead.src = 'assets/scene_19_snake_isdead.jpg';
+      sceneImages.scene_27.src = 'assets/scene_27.jpg';
+      sceneImages.scene_33.src = 'assets/scene_33.jpg';
+      sceneImages.scene_33_dwarf_hostile.src = 'assets/scene_33_dwarf_hostile.jpg';
+      sceneImages.scene_33_dwarf_slain.src = 'assets/scene_33_dwarf_slain.jpg';
+      sceneImages.scene_41.src = 'assets/scene_41.jpg';
+      sceneImages.scene_57.src = 'assets/scene_57.jpg';
+      sceneImages.scene_57_no_coins.src = 'assets/scene_57_no_coins.jpg';
+      sceneImages.scene_100.src = 'assets/scene_100.jpg';
+      sceneImages.scene_100_no_emerald.src = 'assets/scene_100_no_emerald.jpg';
+      sceneImages.scene_108.src = 'assets/scene_108.jpg';
+      sceneImages.scene_108_no_pyramid.src = 'assets/scene_108_no_pyramid.jpg';
+      sceneImages.scene_110.src = 'assets/scene_110.jpg';
+      sceneImages.scene_110_no_vase.src = 'assets/scene_110_no_vase.jpg';
+      sceneImages.scene_113.src = 'assets/scene_113.jpg';
+      sceneImages.scene_113_no_clam.src = 'assets/scene_113_no_clam.jpg';
+      sceneImages.scene_114.src = 'assets/scene_114.jpg';
+      sceneImages.scene_114_no_chest.src = 'assets/scene_114_no_chest.jpg';
+      sceneImages.scene_115.src = 'assets/scene_115.jpg';
+      sceneImages.scene_115_no_rug.src = 'assets/scene_115_no_rug.jpg';
+      sceneImages.scene_122.src = 'assets/scene_122.jpg';
+      sceneImages.scene_122_cleared.src = 'assets/scene_122_cleared.jpg';
+      sceneImages.scene_130.src = 'assets/scene_130.jpg';
+      sceneImages.scene_130_no_chain.src = 'assets/scene_130_no_chain.jpg';
+      sceneImages.scene_140.src = 'assets/scene_140.jpg';
+      sceneImages.maze_1.src = 'assets/maze_1.jpg';
+      sceneImages.maze_2.src = 'assets/maze_2.jpg';
+      sceneImages.maze_3.src = 'assets/maze_3.jpg';
+      sceneImages.maze_4.src = 'assets/maze_4.jpg';
+      sceneImages.maze_5.src = 'assets/maze_5.jpg';
+      sceneImages.maze_6.src = 'assets/maze_6.jpg';
+      sceneImages.maze_deadend.src = 'assets/maze_deadend.jpg';
+      sceneImages.forest_dense.src = 'assets/forest_dense.jpg';
+      sceneImages.forest_fog.src = 'assets/forest_fog.jpg';
+      sceneImages.forest_cliff.src = 'assets/forest_cliff.jpg';
+      sceneImages.cave_collapse.src = 'assets/cave_collapse.jpg';
+      sceneImages.cave_bedrock.src = 'assets/cave_bedrock.jpg';
+      sceneImages.cave_chasm.src = 'assets/cave_chasm.jpg';
+
+      // --- Item Sprite Overlays ---
+      const itemNames = [
+        'diamonds', 'keys', 'lamp', 'bottle', 'food', 'cage', 'rod', 'bird', 'nugget',
+        'silver', 'emerald', 'chest', 'vase', 'rug', 'coins', 'eggs',
+        'pyramid', 'pearl', 'spices', 'chain', 'pillow', 'axe'
+      ];
+      const itemSprites = {};
+      for (const name of itemNames) {
+        const img = new Image();
+        img.src = `assets/items/${name}.png`;
+        itemSprites[name] = img;
+      }
+      // Author's high-resolution transparent PNG objects
+      itemSprites.axe.src = 'assets/objects/axe.png';
+      itemSprites.rod.src = 'assets/objects/black_rod_with_rusty_star.png';
+      itemSprites.bottle.src = 'assets/objects/bottle.png';
+      itemSprites.cage.src = 'assets/objects/cage.png';
+      itemSprites.emerald.src = 'assets/objects/emerald.png';
+      itemSprites.food.src = 'assets/objects/food_with_bowl.png';
+      itemSprites.nugget.src = 'assets/objects/gold.png';
+      itemSprites.keys.src = 'assets/objects/keys.png';
+      itemSprites.lamp.src = 'assets/objects/lantern.png';
+      itemSprites.pillow.src = 'assets/objects/pillow.png';
+
+      const itemSpriteKeyMap = {
+        keys: 'keys',
+        lamp: 'lamp',
+        bottle: 'bottle',
+        food: 'food',
+        cage: 'cage',
+        rod: 'rod',
+        bird: 'bird',
+        pillow: 'pillow',
+        axe: 'axe',
+        diamonds: 'diamonds',
+        gold_nugget: 'nugget',
+        silver_bars: 'silver',
+        diamond_coins: 'coins',
+        jeweled_eggs: 'eggs',
+        ming_vase: 'vase',
+        emerald_gem: 'emerald',
+        platinum_pyramid: 'pyramid',
+        glittering_pearl: 'pearl',
+        persian_rug: 'rug',
+        golden_spices: 'spices',
+        golden_chain: 'chain',
+        chest: 'chest'
+      };
+
+      // Precision Room Patches (organically embedded item crops for exact perspective & shadows)
+      const roomPatches = {
+        13: {
+          bird: {
+            src: 'assets/patches/r13_bird.png',
+            img: new Image(),
+            x: 654,
+            y: 440,
+            w: 74,
+            h: 94,
+            label: "Little Green Bird (Catch with Cage)"
+          }
+        }
+      };
+
+      for (const rData of Object.values(roomPatches)) {
+        for (const p of Object.values(rData)) {
+          p.img.src = p.src;
+        }
+      }
+
+      const roomItemAnchors = {
+        3: {
+          lamp: { x: 0.435, y: 0.625, size: 115, align: 'bottom', label: "Brass Lantern (Click to Take)" },
+          bottle: { x: 0.485, y: 0.605, size: 92, align: 'bottom', label: "Small Bottle of Water (Click to Take)" },
+          food: { x: 0.535, y: 0.615, size: 68, align: 'bottom', label: "Tasty Food Rations (Click to Take)" },
+          keys: { x: 0.585, y: 0.610, size: 50, align: 'bottom', label: "Set of Brass Keys (Click to Take)" }
+        },
+        10: {
+          cage: { x: 0.42, y: 0.68, size: 95, align: 'bottom', label: "Wicker Cage (Click to Take)" }
+        },
+        11: {
+          rod: { x: 0.38, y: 0.65, size: 140, align: 'center', label: "Black Rod with Rusty Star (Click to Take)" }
+        },
+        13: {
+          pillow: { x: 0.22, y: 0.72, size: 85, align: 'center', label: "Small Velvet Pillow (Click to Take)" }
+        },
+        27: {
+          diamonds: { x: 0.50, y: 0.72, size: 75, align: 'center', label: "Several Sparkling Diamonds (Click to Take)" }
+        },
+        44: {
+          silver_bars: { x: 0.48, y: 0.72, size: 85, align: 'center', label: "Bars of Silver (Click to Take)" }
+        },
+        56: {
+          chest: { x: 0.50, y: 0.70, size: 95, align: 'center', label: "Pirate's Treasure Chest (Click to Take)" }
+        },
+        100: {
+          emerald_gem: { x: 0.50, y: 0.68, size: 75, align: 'center', label: "Egg-Sized Emerald (Click to Take)" }
+        },
+        101: {
+          jeweled_eggs: { x: 0.50, y: 0.70, size: 85, align: 'center', label: "Nest of Golden Eggs (Click to Take)" }
+        },
+        125: {
+          golden_spices: { x: 0.50, y: 0.70, size: 80, align: 'center', label: "Rare Spices (Click to Take)" }
+        }
+      };
+
+      // Mouse & Hotspot Detection
+      let hoveredItem = null;
+      let mousePos = { x: 0, y: 0 };
+      const renderedHotspots = [];
+
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mousePos.x = e.clientX - rect.left;
+        mousePos.y = e.clientY - rect.top;
+
+        hoveredItem = null;
+        for (const spot of renderedHotspots) {
+          const dx = mousePos.x - spot.cx;
+          const dy = mousePos.y - spot.cy;
+          if (Math.hypot(dx, dy) < spot.radius) {
+            hoveredItem = spot;
+            break;
+          }
+        }
+        canvas.style.cursor = hoveredItem ? 'pointer' : 'default';
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        hoveredItem = null;
+        canvas.style.cursor = 'default';
+      });
+
+      canvas.addEventListener('click', () => {
+        if (hoveredItem) {
+          if (hoveredItem.customAction) {
+            hoveredItem.customAction();
+            return;
+          }
+          const itemKey = hoveredItem.itemKey;
+          const obj = engine.objects[itemKey];
+          if (obj) {
+            engine.execute(`take ${obj.shortName}`);
+            audio.playLampClick();
+          }
+        }
+      });
+
+      function getActiveSceneImage() {
+        const loc = engine.currentLoc;
+        const room = engine.locations[loc];
+
+        // Specific Unique Landmark Scenes
+        if (loc === 1) return sceneImages.scene_1;
+        if (loc === 2) return sceneImages.forest_cliff;
+        if (loc === 3) return sceneImages.scene_3_empty;
+        if (loc === 4) return sceneImages.scene_4;
+        if (loc === 5) return sceneImages.forest_dense;
+        if (loc === 6) return sceneImages.forest_fog;
+        if (loc === 7) return sceneImages.scene_7;
+        if (loc === 8) {
+          const grate = engine.objects.grate;
+          if (grate && grate.open) return sceneImages.scene_8_opened;
+          if (grate && !grate.locked) return sceneImages.scene_8_unlocked;
+          return sceneImages.scene_8;
+        }
+        if (loc === 9) return sceneImages.scene_9;
+        if (loc === 10) return sceneImages.scene_10;
+        if (loc === 11) return sceneImages.scene_11;
+        if (loc === 12) return sceneImages.scene_12;
+        if (loc === 13) return sceneImages.scene_13;
+        if (loc === 14) return sceneImages.scene_14;
+        if (loc === 15) {
+          if (window.dwarfEncounterState === 'aiming') return sceneImages.scene_15_dwarf_aiming;
+          if (window.dwarfEncounterState === 'throwing') return sceneImages.scene_15_dwarf_throwing;
+          if (window.dwarfEncounterState === 'fleeing') return sceneImages.scene_15_dwarf;
+          const axeHere = engine.objects.axe && engine.objects.axe.initialLoc === 15 && !engine.inventory.includes('axe');
+          return axeHere ? sceneImages.scene_15_axe : sceneImages.scene_15;
+        }
+        if (loc === 17) {
+          const bridged = engine.objects.fissure && engine.objects.fissure.bridged;
+          return bridged ? sceneImages.scene_17 : sceneImages.scene_17_nobridge;
+        }
+        if (loc === 18) {
+          const goldHere = engine.objects.gold_nugget && engine.objects.gold_nugget.initialLoc === 18 && !engine.inventory.includes('gold_nugget');
+          return goldHere ? sceneImages.scene_18 : sceneImages.scene_18_nogold;
+        }
+        if (loc === 19) {
+          const snakeAlive = engine.objects.snake && engine.objects.snake.alive;
+          return snakeAlive ? sceneImages.scene_19 : sceneImages.scene_19_dead;
+        }
+        if (loc === 27) return sceneImages.scene_27;
+        if (loc === 33) {
+          const dwarf3 = engine.dwarfManager && engine.dwarfManager.dwarves.find(d => d.id === 3);
+          if (dwarf3 && dwarf3.loc === 33 && dwarf3.alive) return sceneImages.scene_33_dwarf_hostile;
+          if (dwarf3 && dwarf3.loc === 33 && !dwarf3.alive) return sceneImages.scene_33_dwarf_slain;
+          return sceneImages.scene_33;
+        }
+        if (loc === 41) return sceneImages.scene_41;
+        if (loc === 57) {
+          const coinsHere = engine.objects.diamond_coins && engine.objects.diamond_coins.initialLoc === 57 && !engine.inventory.includes('diamond_coins');
+          return coinsHere ? sceneImages.scene_57 : sceneImages.scene_57_no_coins;
+        }
+        if (loc === 58) return sceneImages.cave_chasm;
+        if (loc === 100) {
+          const emeraldHere = engine.objects.emerald_gem && engine.objects.emerald_gem.initialLoc === 100 && !engine.inventory.includes('emerald_gem');
+          return emeraldHere ? sceneImages.scene_100 : sceneImages.scene_100_no_emerald;
+        }
+        if (loc === 108) {
+          const pyramidHere = engine.objects.platinum_pyramid && engine.objects.platinum_pyramid.initialLoc === 108 && !engine.inventory.includes('platinum_pyramid');
+          return pyramidHere ? sceneImages.scene_108 : sceneImages.scene_108_no_pyramid;
+        }
+        if (loc === 110) {
+          const vaseHere = engine.objects.ming_vase && engine.objects.ming_vase.initialLoc === 110 && !engine.inventory.includes('ming_vase');
+          return vaseHere ? sceneImages.scene_110 : sceneImages.scene_110_no_vase;
+        }
+        if (loc === 91 || loc === 113) {
+          const clamOrPearlHere = (!engine.inventory.includes('glittering_pearl') && engine.objects.glittering_pearl && engine.objects.glittering_pearl.initialLoc === 113) ||
+                                  (!engine.inventory.includes('giant_clam') && engine.objects.giant_clam && engine.objects.giant_clam.initialLoc === 113);
+          return clamOrPearlHere ? sceneImages.scene_113 : sceneImages.scene_113_no_clam;
+        }
+        if (loc === 114) {
+          const chestHere = engine.objects.pirate_chest && engine.objects.pirate_chest.initialLoc === 114 && !engine.inventory.includes('pirate_chest');
+          return chestHere ? sceneImages.scene_114 : sceneImages.scene_114_no_chest;
+        }
+        if (loc === 115) {
+          const rugHere = engine.objects.persian_rug && engine.objects.persian_rug.initialLoc === 115 && !engine.inventory.includes('persian_rug');
+          return rugHere ? sceneImages.scene_115 : sceneImages.scene_115_no_rug;
+        }
+        if (loc === 122) {
+          const trollBlocking = engine.objects.troll && engine.objects.troll.blocking;
+          return trollBlocking ? sceneImages.scene_122 : sceneImages.scene_122_cleared;
+        }
+        if (loc === 130) {
+          const chainHere = engine.objects.golden_chain && engine.objects.golden_chain.initialLoc === 130 && !engine.inventory.includes('golden_chain');
+          return chainHere ? sceneImages.scene_130 : sceneImages.scene_130_no_chain;
+        }
+        if (loc === 140) return sceneImages.scene_140;
+
+        // Maze of Twisty Little Passages, All Alike
+        if (room && room.biome === 'maze_alike') {
+          // Dead Ends
+          if ([46, 47, 48, 54, 56, 58].includes(loc)) {
+            return sceneImages.maze_deadend;
+          }
+          // Pool of 6 subtle variants mapped to rooms
+          const mazeMap = {
+            42: sceneImages.maze_1,
+            43: sceneImages.maze_2,
+            44: sceneImages.maze_3,
+            45: sceneImages.maze_4,
+            49: sceneImages.maze_2,
+            50: sceneImages.maze_4,
+            51: sceneImages.maze_5,
+            52: sceneImages.maze_3,
+            53: sceneImages.maze_5,
+            55: sceneImages.maze_6
+          };
+          return mazeMap[loc] || sceneImages.maze_1;
+        }
+
+        // General Cave Dead-Ends (rooms named Dead End or with only 1 exit)
+        if (room && (room.name.toLowerCase().includes('dead end') || (room.exits && Object.keys(room.exits).length <= 1))) {
+          const caveDeadEnds = [sceneImages.cave_collapse, sceneImages.cave_bedrock, sceneImages.cave_chasm];
+          return caveDeadEnds[loc % caveDeadEnds.length];
+        }
+
+        // Surface Forest Fallbacks (when wandering anywhere in the woods)
+        if (room && room.biome === 'surface') {
+          const forestVariants = [sceneImages.forest_dense, sceneImages.forest_fog, sceneImages.forest_cliff];
+          return forestVariants[loc % forestVariants.length];
+        }
+
+        // General Subterranean exploration fallback
+        if (room && (room.biome === 'upper_cave' || loc < 15)) {
+          return (loc % 2 === 0) ? sceneImages.scene_12 : sceneImages.scene_10;
+        }
+        if (room && (room.biome === 'cathedral' || room.biome === 'deep_caverns' || loc >= 15)) {
+          return (loc % 2 === 0) ? sceneImages.scene_41 : sceneImages.scene_15;
+        }
+        return sceneImages.forest_dense;
+      }
+
+      // Resize canvas
+      function resize() {
+        const wrapper = document.getElementById('viewport-container');
+        const rect = wrapper.getBoundingClientRect();
+        canvas.width = rect.width * window.devicePixelRatio;
+        canvas.height = rect.height * window.devicePixelRatio;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // --- Scenic Canvas Rendering Loop ---
+      let time = 0;
+      function renderScene() {
+        time += 0.025;
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Draw Active Scene Background
+        let bgScale = 1, bgSx = 0, bgSy = 0, sw = w, sh = h;
+        const activeImg = getActiveSceneImage();
+        if (activeImg.complete && activeImg.naturalWidth > 0) {
+          bgScale = Math.max(w / activeImg.width, h / activeImg.height);
+          sw = activeImg.width * bgScale;
+          sh = activeImg.height * bgScale;
+          bgSx = (w - sw) * 0.5;
+          bgSy = (h - sh) * 0.5;
+          ctx.drawImage(activeImg, bgSx, bgSy, sw, sh);
+        } else {
+          ctx.fillStyle = '#060a12';
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // 2. Darkness Filter
+        if (engine.isDark()) {
+          ctx.fillStyle = 'rgba(2, 4, 8, 0.95)';
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.fillStyle = '#f43f5e';
+          ctx.font = 'bold 15px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('🌑 PITCH BLACK! Light your lantern to see.', w * 0.5, h * 0.5);
+        } else {
+          // Dynamic Lantern Flame & Ambient Glow
+          const isLit = engine.objects.lamp.lit;
+          if (isLit) {
+            const flicker = Math.sin(time * 7) * 6 + Math.cos(time * 11) * 3;
+            const lx = w * 0.28;
+            const ly = h * 0.68;
+
+            const rad = ctx.createRadialGradient(lx, ly, 15, lx, ly, 260 + flicker);
+            rad.addColorStop(0, 'rgba(251, 191, 36, 0.3)');
+            rad.addColorStop(0.6, 'rgba(245, 158, 11, 0.08)');
+            rad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+            ctx.fillStyle = rad;
+            ctx.fillRect(0, 0, w, h);
+          }
+
+          // Floating Spores
+          ctx.fillStyle = 'rgba(165, 243, 252, 0.5)';
+          for (let i = 0; i < 15; i++) {
+            const px = (i * 67 + time * 12) % w;
+            const py = (i * 83 + Math.sin(time + i) * 20 + h * 0.3) % (h * 0.85);
+            ctx.fillRect(px, py, 2, 2);
+          }
+
+          // 3. Dynamic Item Sprite Overlays & Pickup Hotspots
+          renderedHotspots.length = 0;
+          const currentLoc = engine.currentLoc;
+          let droppedIndex = 0;
+          const patchesForRoom = roomPatches[currentLoc] || null;
+
+          for (const [key, obj] of Object.entries(engine.objects)) {
+            // Skip stationary scenery objects (e.g. grate, handled in scenery hotspots)
+            if (obj.isFixed) continue;
+            // In Room 15, the axe is photorealistically embedded in scene_15_axe and handled via precision hotspot
+            if (currentLoc === 15 && key === 'axe') continue;
+
+            // Check if object is physically present in this room and not in inventory
+            if (obj.initialLoc === currentLoc && !engine.inventory.includes(key)) {
+              const patch = (patchesForRoom && patchesForRoom[key]) || null;
+
+              if (patch) {
+                // High-precision cropped patch embedded directly in scene perspective
+                const px = bgSx + patch.x * bgScale;
+                const py = bgSy + patch.y * bgScale;
+                const pw = patch.w * bgScale;
+                const ph = patch.h * bgScale;
+                const cx = px + pw * 0.5;
+                const cy = py + ph * 0.5;
+                const radius = Math.max(pw, ph) * 0.7;
+
+                // Record hotspot for mouse interaction
+                renderedHotspots.push({
+                  itemKey: key,
+                  cx: cx,
+                  cy: cy,
+                  radius: radius,
+                  label: patch.label || obj.name,
+                  name: obj.name
+                });
+
+                // Glow halo if hovered
+                const isHovered = (hoveredItem && hoveredItem.itemKey === key);
+                if (isHovered || obj.isTreasure) {
+                  const haloRad = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.2);
+                  if (isHovered) {
+                    haloRad.addColorStop(0, 'rgba(56, 189, 248, 0.6)');
+                    haloRad.addColorStop(0.7, 'rgba(56, 189, 248, 0.2)');
+                    haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                  } else {
+                    haloRad.addColorStop(0, 'rgba(251, 191, 36, 0.4)');
+                    haloRad.addColorStop(0.7, 'rgba(245, 158, 11, 0.1)');
+                    haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                  }
+                  ctx.fillStyle = haloRad;
+                  ctx.beginPath();
+                  ctx.arc(cx, cy, radius * 1.2, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+
+                // Draw precision patch
+                if (patch.img.complete && patch.img.naturalWidth > 0) {
+                  ctx.drawImage(patch.img, px, py, pw, ph);
+                }
+
+                // Floating Tooltip on Hover
+                if (isHovered) {
+                  ctx.save();
+                  ctx.font = 'bold 13px system-ui, sans-serif';
+                  const text = `✨ ${patch.label || obj.name}`;
+                  const textW = ctx.measureText(text).width;
+                  const tipX = Math.max(12, Math.min(w - textW - 24, cx - textW * 0.5));
+                  const tipY = py - 14;
+
+                  ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                  ctx.strokeStyle = '#38bdf8';
+                  ctx.lineWidth = 1.5;
+                  ctx.beginPath();
+                  if (ctx.roundRect) {
+                    ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                  } else {
+                    ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                  }
+                  ctx.fill();
+                  ctx.stroke();
+
+                  ctx.fillStyle = '#ffffff';
+                  ctx.textAlign = 'left';
+                  ctx.textBaseline = 'middle';
+                  ctx.fillText(text, tipX, tipY - 5);
+                  ctx.restore();
+                }
+              } else {
+                // Standard sprite fallback
+                const spriteFile = itemSpriteKeyMap[key] || key;
+                const spriteImg = itemSprites[spriteFile];
+                if (!spriteImg || !spriteImg.complete || spriteImg.naturalWidth === 0) continue;
+
+                const anchor = (roomItemAnchors[currentLoc] && roomItemAnchors[currentLoc][key]) || null;
+                let ix, iy, isize, ilabel;
+
+                let alignBottom = false;
+                if (anchor) {
+                  ix = bgSx + sw * anchor.x;
+                  iy = bgSy + sh * anchor.y;
+                  isize = anchor.size * (sh / 768);
+                  ilabel = anchor.label;
+                  alignBottom = (anchor.align === 'bottom');
+                } else if (currentLoc === 3) {
+                  // In wellhouse, deposit items on floor near table
+                  const col = droppedIndex % 4;
+                  const row = Math.floor(droppedIndex / 4);
+                  ix = bgSx + sw * (0.42 + col * 0.055);
+                  iy = bgSy + sh * (0.78 + row * 0.05);
+                  isize = 65 * (sh / 768);
+                  ilabel = `${obj.name} (Deposited on stone floor)`;
+                  alignBottom = true;
+                  droppedIndex++;
+                } else {
+                  ix = w * (0.32 + (droppedIndex % 5) * 0.12);
+                  iy = h * (0.78 + Math.floor(droppedIndex / 5) * 0.08);
+                  isize = 70;
+                  ilabel = `${obj.name} (Click to Take)`;
+                  droppedIndex++;
+                }
+
+                // Calculate display size and preserve aspect ratio if non-square
+                let drawW = isize;
+                let drawH = isize;
+                if (spriteImg.naturalWidth && spriteImg.naturalHeight) {
+                  const aspect = spriteImg.naturalWidth / spriteImg.naturalHeight;
+                  if (aspect >= 1.0) {
+                    drawW = isize;
+                    drawH = isize / aspect;
+                  } else {
+                    drawH = isize;
+                    drawW = isize * aspect;
+                  }
+                }
+
+                // Static resting position (align bottom if specified, otherwise center)
+                const drawY = alignBottom ? (iy - drawH * 0.5) : iy;
+
+                const hitRadius = Math.max(drawW, drawH) * 0.55;
+
+                // Record hotspot for mouse interaction
+                renderedHotspots.push({
+                  itemKey: key,
+                  cx: ix,
+                  cy: drawY,
+                  radius: hitRadius,
+                  label: ilabel || obj.name,
+                  name: obj.name
+                });
+
+                // Glow halo if hovered or treasure
+                const isHovered = (hoveredItem && hoveredItem.itemKey === key);
+                if (isHovered || obj.isTreasure) {
+                  const haloRad = ctx.createRadialGradient(ix, drawY, hitRadius * 0.1, ix, drawY, hitRadius * 1.2);
+                  if (isHovered) {
+                    haloRad.addColorStop(0, 'rgba(56, 189, 248, 0.6)');
+                    haloRad.addColorStop(0.7, 'rgba(56, 189, 248, 0.2)');
+                    haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                  } else {
+                    haloRad.addColorStop(0, 'rgba(251, 191, 36, 0.4)');
+                    haloRad.addColorStop(0.7, 'rgba(245, 158, 11, 0.1)');
+                    haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                  }
+                  ctx.fillStyle = haloRad;
+                  ctx.beginPath();
+                  ctx.arc(ix, drawY, hitRadius * 1.2, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+
+                // Draw Sprite
+                ctx.drawImage(spriteImg, ix - drawW * 0.5, drawY - drawH * 0.5, drawW, drawH);
+
+                // Floating Tooltip on Hover
+                if (isHovered) {
+                  ctx.save();
+                  ctx.font = 'bold 13px system-ui, sans-serif';
+                  const text = `✨ ${ilabel || obj.name}`;
+                  const textW = ctx.measureText(text).width;
+                  const tipX = Math.max(12, Math.min(w - textW - 24, ix - textW * 0.5));
+                  const tipY = drawY - drawH * 0.5 - 14;
+
+                  ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                  ctx.strokeStyle = '#38bdf8';
+                  ctx.lineWidth = 1.5;
+                  ctx.beginPath();
+                  if (ctx.roundRect) {
+                    ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                  } else {
+                    ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                  }
+                  ctx.fill();
+                  ctx.stroke();
+
+                  ctx.fillStyle = '#ffffff';
+                  ctx.textAlign = 'left';
+                  ctx.textBaseline = 'middle';
+                  ctx.fillText(text, tipX, tipY - 5);
+                  ctx.restore();
+                }
+              }
+            }
+          }
+
+          // 4. Interactive Scenery & Precision Hotspots
+          // Room 8: Outside Steel Grate (3 States: Locked -> Unlocked -> Open)
+          if (currentLoc === 8) {
+            const grate = engine.objects.grate;
+            const isGrateOpen = grate && grate.open;
+            const isGrateUnlocked = grate && !grate.locked;
+
+            const gx = bgSx + 715 * bgScale;
+            const gy = bgSy + 435 * bgScale;
+            const grad = 95 * bgScale;
+            const isHovered = (hoveredItem && hoveredItem.itemKey === 'grate_hotspot');
+
+            let grateLabel = 'Locked Steel Grate (Click to Unlock with Keys)';
+            if (isGrateOpen) {
+              grateLabel = 'Open Steel Grate (Click to Descend)';
+            } else if (isGrateUnlocked) {
+              grateLabel = 'Unlocked Steel Grate (Click to Open)';
+            }
+
+            renderedHotspots.push({
+              itemKey: 'grate_hotspot',
+              cx: gx,
+              cy: gy,
+              radius: grad,
+              label: grateLabel,
+              name: 'Steel Grate',
+              customAction: () => {
+                if (isGrateOpen) {
+                  engine.execute('down');
+                } else if (isGrateUnlocked) {
+                  engine.execute('open grate');
+                  audio.playLampClick();
+                } else {
+                  engine.execute('unlock grate');
+                  audio.playLampClick();
+                }
+              }
+            });
+
+            if (isHovered) {
+              const haloRad = ctx.createRadialGradient(gx, gy, grad * 0.2, gx, gy, grad * 1.15);
+              if (isGrateOpen) {
+                haloRad.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
+                haloRad.addColorStop(0.7, 'rgba(56, 189, 248, 0.15)');
+              } else if (isGrateUnlocked) {
+                haloRad.addColorStop(0, 'rgba(16, 185, 129, 0.45)');
+                haloRad.addColorStop(0.7, 'rgba(16, 185, 129, 0.15)');
+              } else {
+                haloRad.addColorStop(0, 'rgba(251, 191, 36, 0.4)');
+                haloRad.addColorStop(0.7, 'rgba(245, 158, 11, 0.1)');
+              }
+              haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = haloRad;
+              ctx.beginPath();
+              ctx.arc(gx, gy, grad * 1.15, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.save();
+              ctx.font = 'bold 13px system-ui, sans-serif';
+              let text = '🔒 Locked Steel Grate (Click to Unlock with Keys)';
+              let strokeColor = '#f59e0b';
+              if (isGrateOpen) {
+                text = '⬇️ Open Steel Grate (Click to Descend)';
+                strokeColor = '#38bdf8';
+              } else if (isGrateUnlocked) {
+                text = '🚪 Unlocked Steel Grate (Click to Open)';
+                strokeColor = '#10b981';
+              }
+              const textW = ctx.measureText(text).width;
+              const tipX = Math.max(12, Math.min(w - textW - 24, gx - textW * 0.5));
+              const tipY = gy - grad - 14;
+
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+              ctx.strokeStyle = strokeColor;
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              if (ctx.roundRect) {
+                ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+              } else {
+                ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+              }
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.fillStyle = '#ffffff';
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(text, tipX, tipY - 5);
+              ctx.restore();
+            }
+          }
+
+          // Room 15: Hall of Mists (Dwarvish Throwing Axe on Stone Ledge)
+          if (currentLoc === 15) {
+            const axeHere = engine.objects.axe && engine.objects.axe.initialLoc === 15 && !engine.inventory.includes('axe');
+            if (axeHere && !window.dwarfEncounterState) {
+              const ax = bgSx + 422 * bgScale;
+              const ay = bgSy + 680 * bgScale;
+              const arad = 85 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'axe_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'axe_hotspot',
+                cx: ax,
+                cy: ay,
+                radius: arad,
+                label: '🪓 Dwarvish Throwing Axe (Click to Take)',
+                name: 'Dwarvish Throwing Axe',
+                customAction: () => {
+                  engine.execute('take axe');
+                  audio.playAxeClatter();
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(ax, ay, arad * 0.2, ax, ay, arad * 1.15);
+                haloRad.addColorStop(0, 'rgba(56, 189, 248, 0.55)');
+                haloRad.addColorStop(0.7, 'rgba(56, 189, 248, 0.15)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(ax, ay, arad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = '🪓 Dwarvish Throwing Axe (Click to Take)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, ax - textW * 0.5));
+                const tipY = ay - arad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+          }
+
+          // Room 18: Nugget Room (Large Gold Nugget)
+          if (currentLoc === 18) {
+            const goldHere = engine.objects.gold_nugget && engine.objects.gold_nugget.initialLoc === 18 && !engine.inventory.includes('gold_nugget');
+            if (goldHere) {
+              const nx = bgSx + 788 * bgScale;
+              const ny = bgSy + 500 * bgScale;
+              const nrad = 110 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'nugget_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'nugget_hotspot',
+                cx: nx,
+                cy: ny,
+                radius: nrad,
+                label: '✨ Large Gold Nugget (Click to Take)',
+                name: 'Large Gold Nugget',
+                customAction: () => {
+                  engine.execute('take nugget');
+                  audio.playLampClick();
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(nx, ny, nrad * 0.2, nx, ny, nrad * 1.15);
+                haloRad.addColorStop(0, 'rgba(251, 191, 36, 0.55)');
+                haloRad.addColorStop(0.7, 'rgba(245, 158, 11, 0.2)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(nx, ny, nrad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = '✨ Large Gold Nugget (Click to Take)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, nx - textW * 0.5));
+                const tipY = ny - nrad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+          }
+
+          // Room 115: Dragon Lair & Persian Silk Rug
+          if (currentLoc === 115) {
+            const dragonAlive = engine.objects.dragon && engine.objects.dragon.alive;
+            const rugPresent = engine.objects.persian_rug && engine.objects.persian_rug.initialLoc === 115 && !engine.inventory.includes('persian_rug');
+
+            // 1. Dragon Hotspot
+            if (dragonAlive) {
+              const dx = bgSx + 688 * bgScale;
+              const dy = bgSy + 420 * bgScale;
+              const drad = 135 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'dragon_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'dragon_hotspot',
+                cx: dx,
+                cy: dy,
+                radius: drad,
+                label: '🐉 Fierce Green Dragon (Click to Attack bare-handed)',
+                name: 'Fierce Dragon',
+                customAction: () => {
+                  engine.execute('attack dragon');
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(dx, dy, drad * 0.2, dx, dy, drad * 1.15);
+                haloRad.addColorStop(0, 'rgba(239, 68, 68, 0.45)');
+                haloRad.addColorStop(0.7, 'rgba(239, 68, 68, 0.15)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(dx, dy, drad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = '⚔️ Fierce Green Dragon (Click to Attack)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, dx - textW * 0.5));
+                const tipY = dy - drad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) {
+                  ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                } else {
+                  ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                }
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+
+            // 2. Persian Rug Hotspot
+            if (rugPresent) {
+              const rx = bgSx + 688 * bgScale;
+              const ry = bgSy + 590 * bgScale;
+              const rrad = 110 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'rug_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'rug_hotspot',
+                cx: rx,
+                cy: ry,
+                radius: rrad,
+                label: dragonAlive ? '🧶 Persian Silk Rug (Dragon is sleeping on top!)' : '🧶 Persian Silk Rug (Click to Take)',
+                name: 'Persian Rug',
+                customAction: () => {
+                  engine.execute('take rug');
+                  audio.playLampClick();
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(rx, ry, rrad * 0.2, rx, ry, rrad * 1.15);
+                haloRad.addColorStop(0, 'rgba(251, 191, 36, 0.45)');
+                haloRad.addColorStop(0.7, 'rgba(245, 158, 11, 0.15)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(rx, ry, rrad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = dragonAlive ? '⚠️ Persian Silk Rug (Guarded by Dragon)' : '✨ Persian Silk Rug (Click to Take)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, rx - textW * 0.5));
+                const tipY = ry - rrad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) {
+                  ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                } else {
+                  ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                }
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+          }
+
+          // Room 19: Hall of the Mountain King (Fierce Green Snake)
+          if (currentLoc === 19 && engine.objects.snake && engine.objects.snake.alive) {
+            const sx = bgSx + 688 * bgScale;
+            const sy = bgSy + 480 * bgScale;
+            const srad = 120 * bgScale;
+            const isHovered = (hoveredItem && hoveredItem.itemKey === 'snake_hotspot');
+
+            renderedHotspots.push({
+              itemKey: 'snake_hotspot',
+              cx: sx,
+              cy: sy,
+              radius: srad,
+              label: '🐍 Fierce Green Snake (Release bird to drive it away)',
+              name: 'Green Snake',
+              customAction: () => {
+                if (engine.inventory.includes('bird')) {
+                  engine.execute('drop bird');
+                } else {
+                  engine.emit('message', { type: 'danger', text: 'The fierce green snake hisses furiously! You need a natural predator to drive it away.' });
+                }
+              }
+            });
+
+            if (isHovered) {
+              const haloRad = ctx.createRadialGradient(sx, sy, srad * 0.2, sx, sy, srad * 1.15);
+              haloRad.addColorStop(0, 'rgba(239, 68, 68, 0.45)');
+              haloRad.addColorStop(0.7, 'rgba(239, 68, 68, 0.15)');
+              haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = haloRad;
+              ctx.beginPath();
+              ctx.arc(sx, sy, srad * 1.15, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.save();
+              ctx.font = 'bold 13px system-ui, sans-serif';
+              const text = '🐍 Fierce Green Snake (Bars the Northern Path)';
+              const textW = ctx.measureText(text).width;
+              const tipX = Math.max(12, Math.min(w - textW - 24, sx - textW * 0.5));
+              const tipY = sy - srad - 14;
+
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+              ctx.strokeStyle = '#ef4444';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+              else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.fillStyle = '#ffffff';
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(text, tipX, tipY - 5);
+              ctx.restore();
+            }
+          }
+
+          // Room 57: Brink of Pit (Pot of Coins)
+          if (currentLoc === 57) {
+            const coinsHere = engine.objects.diamond_coins && engine.objects.diamond_coins.initialLoc === 57 && !engine.inventory.includes('diamond_coins');
+            if (coinsHere) {
+              const cx = bgSx + 840 * bgScale;
+              const cy = bgSy + 630 * bgScale;
+              const crad = 95 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'coins_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'coins_hotspot',
+                cx: cx,
+                cy: cy,
+                radius: crad,
+                label: '💰 Pot of Coins (Click to Take)',
+                name: 'Pot of Coins',
+                customAction: () => {
+                  engine.execute('take coins');
+                  audio.playLampClick();
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(cx, cy, crad * 0.2, cx, cy, crad * 1.15);
+                haloRad.addColorStop(0, 'rgba(251, 191, 36, 0.5)');
+                haloRad.addColorStop(0.7, 'rgba(245, 158, 11, 0.15)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(cx, cy, crad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = '✨ Pot of Coins (Click to Take)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, cx - textW * 0.5));
+                const tipY = cy - crad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+          }
+
+          // Room 100: Plover Room (Flawless Emerald)
+          if (currentLoc === 100) {
+            const emeraldHere = engine.objects.emerald_gem && engine.objects.emerald_gem.initialLoc === 100 && !engine.inventory.includes('emerald_gem');
+            if (emeraldHere) {
+              const ex = bgSx + 692 * bgScale;
+              const ey = bgSy + 365 * bgScale;
+              const erad = 75 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'emerald_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'emerald_hotspot',
+                cx: ex,
+                cy: ey,
+                radius: erad,
+                label: '💎 Flawless Emerald (Click to Take)',
+                name: 'Flawless Emerald',
+                customAction: () => {
+                  engine.execute('take emerald');
+                  audio.playLampClick();
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(ex, ey, erad * 0.2, ex, ey, erad * 1.15);
+                haloRad.addColorStop(0, 'rgba(16, 185, 129, 0.5)');
+                haloRad.addColorStop(0.7, 'rgba(16, 185, 129, 0.15)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(ex, ey, erad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = '✨ Flawless Emerald (Click to Take)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, ex - textW * 0.5));
+                const tipY = ey - erad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+          }
+
+          // Room 108: Dark Room (Platinum Pyramid)
+          if (currentLoc === 108) {
+            const pyramidHere = engine.objects.platinum_pyramid && engine.objects.platinum_pyramid.initialLoc === 108 && !engine.inventory.includes('platinum_pyramid');
+            if (pyramidHere) {
+              const px = bgSx + 688 * bgScale;
+              const py = bgSy + 375 * bgScale;
+              const prad = 95 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'pyramid_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'pyramid_hotspot',
+                cx: px,
+                cy: py,
+                radius: prad,
+                label: '🔺 Platinum Pyramid (Click to Take)',
+                name: 'Platinum Pyramid',
+                customAction: () => {
+                  engine.execute('take pyramid');
+                  audio.playLampClick();
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(px, py, prad * 0.2, px, py, prad * 1.15);
+                haloRad.addColorStop(0, 'rgba(224, 231, 255, 0.6)');
+                haloRad.addColorStop(0.7, 'rgba(199, 210, 254, 0.2)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(px, py, prad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = '✨ Platinum Pyramid (Click to Take)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, px - textW * 0.5));
+                const tipY = py - prad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = '#c7d2fe';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+          }
+
+          // Room 110: Soft Room (Ming Vase)
+          if (currentLoc === 110) {
+            const vaseHere = engine.objects.ming_vase && engine.objects.ming_vase.initialLoc === 110 && !engine.inventory.includes('ming_vase');
+            if (vaseHere) {
+              const vx = bgSx + 688 * bgScale;
+              const vy = bgSy + 470 * bgScale;
+              const vrad = 105 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'vase_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'vase_hotspot',
+                cx: vx,
+                cy: vy,
+                radius: vrad,
+                label: '🏺 Delicate Ming Vase (Click to Take carefully)',
+                name: 'Ming Vase',
+                customAction: () => {
+                  engine.execute('take vase');
+                  audio.playLampClick();
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(vx, vy, vrad * 0.2, vx, vy, vrad * 1.15);
+                haloRad.addColorStop(0, 'rgba(96, 165, 250, 0.55)');
+                haloRad.addColorStop(0.7, 'rgba(59, 130, 246, 0.15)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(vx, vy, vrad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = '🏺 Delicate Ming Vase (Click to Take)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, vx - textW * 0.5));
+                const tipY = vy - vrad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = '#60a5fa';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+          }
+
+          // Room 113: Shell Room (Giant Clam & Pearl)
+          if (currentLoc === 113 || currentLoc === 91) {
+            const pearlHere = engine.objects.glittering_pearl && engine.objects.glittering_pearl.initialLoc === 113 && !engine.inventory.includes('glittering_pearl');
+            if (pearlHere) {
+              const cx = bgSx + 740 * bgScale;
+              const cy = bgSy + 440 * bgScale;
+              const crad = 130 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'clam_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'clam_hotspot',
+                cx: cx,
+                cy: cy,
+                radius: crad,
+                label: '⚪ Glistening Pearl in Giant Clam (Click to Take)',
+                name: 'Glistening Pearl',
+                customAction: () => {
+                  engine.execute('take pearl');
+                  audio.playLampClick();
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(cx, cy, crad * 0.2, cx, cy, crad * 1.15);
+                haloRad.addColorStop(0, 'rgba(244, 114, 182, 0.5)');
+                haloRad.addColorStop(0.7, 'rgba(216, 180, 254, 0.18)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(cx, cy, crad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = '✨ Glistening Pearl (Click to Take)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, cx - textW * 0.5));
+                const tipY = cy - crad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = '#f472b6';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+          }
+
+          // Room 114: Pirate's Secret Cave (Treasure Chest)
+          if (currentLoc === 114) {
+            const chestHere = engine.objects.pirate_chest && engine.objects.pirate_chest.initialLoc === 114 && !engine.inventory.includes('pirate_chest');
+            if (chestHere) {
+              const px = bgSx + 520 * bgScale;
+              const py = bgSy + 600 * bgScale;
+              const prad = 120 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'chest_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'chest_hotspot',
+                cx: px,
+                cy: py,
+                radius: prad,
+                label: '📦 Pirate\'s Treasure Chest (Click to Take)',
+                name: 'Treasure Chest',
+                customAction: () => {
+                  engine.execute('take chest');
+                  audio.playLampClick();
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(px, py, prad * 0.2, px, py, prad * 1.15);
+                haloRad.addColorStop(0, 'rgba(251, 191, 36, 0.45)');
+                haloRad.addColorStop(0.7, 'rgba(245, 158, 11, 0.15)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(px, py, prad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = '✨ Pirate\'s Treasure Chest (Click to Take)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, px - textW * 0.5));
+                const tipY = py - prad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+          }
+
+          // Room 122: Troll Bridge
+          if (currentLoc === 122 && engine.objects.troll && engine.objects.troll.blocking) {
+            const tx = bgSx + 688 * bgScale;
+            const ty = bgSy + 400 * bgScale;
+            const trad = 130 * bgScale;
+            const isHovered = (hoveredItem && hoveredItem.itemKey === 'troll_hotspot');
+
+            renderedHotspots.push({
+              itemKey: 'troll_hotspot',
+              cx: tx,
+              cy: ty,
+              radius: trad,
+              label: '👹 Menacing Bridge Troll (Demands toll or beast)',
+              name: 'Bridge Troll',
+              customAction: () => {
+                engine.emit('message', { type: 'danger', text: 'The troll growls: None shall pass unless you pay a handsome treasure or bring a beast to challenge me!' });
+              }
+            });
+
+            if (isHovered) {
+              const haloRad = ctx.createRadialGradient(tx, ty, trad * 0.2, tx, ty, trad * 1.15);
+              haloRad.addColorStop(0, 'rgba(239, 68, 68, 0.45)');
+              haloRad.addColorStop(0.7, 'rgba(239, 68, 68, 0.15)');
+              haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = haloRad;
+              ctx.beginPath();
+              ctx.arc(tx, ty, trad * 1.15, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.save();
+              ctx.font = 'bold 13px system-ui, sans-serif';
+              const text = '👹 Menacing Bridge Troll (Demands Toll)';
+              const textW = ctx.measureText(text).width;
+              const tipX = Math.max(12, Math.min(w - textW - 24, tx - textW * 0.5));
+              const tipY = ty - trad - 14;
+
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+              ctx.strokeStyle = '#ef4444';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+              else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.fillStyle = '#ffffff';
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(text, tipX, tipY - 5);
+              ctx.restore();
+            }
+          }
+
+          // Room 130: Barren Room (Cave Bear & Golden Chain)
+          if (currentLoc === 130) {
+            const bear = engine.objects.bear;
+            const chainHere = engine.objects.golden_chain && engine.objects.golden_chain.initialLoc === 130 && !engine.inventory.includes('golden_chain');
+
+            if (bear) {
+              const bx = bgSx + 730 * bgScale;
+              const by = bgSy + 500 * bgScale;
+              const brad = 130 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'bear_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'bear_hotspot',
+                cx: bx,
+                cy: by,
+                radius: brad,
+                label: bear.pacified ? '🐻 Tame Cave Bear (Click to Lead)' : '🐻 Ferocious Cave Bear (Feed food to pacify)',
+                name: 'Cave Bear',
+                customAction: () => {
+                  if (!bear.pacified && engine.inventory.includes('food')) {
+                    engine.execute('feed bear');
+                  } else {
+                    engine.execute('take bear');
+                  }
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(bx, by, brad * 0.2, bx, by, brad * 1.15);
+                haloRad.addColorStop(0, bear.pacified ? 'rgba(56, 189, 248, 0.45)' : 'rgba(239, 68, 68, 0.45)');
+                haloRad.addColorStop(0.7, bear.pacified ? 'rgba(56, 189, 248, 0.15)' : 'rgba(239, 68, 68, 0.15)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(bx, by, brad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = bear.pacified ? '🐻 Tame Cave Bear (Docile Ally)' : '⚠️ Ferocious Cave Bear (Feed Food!)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, bx - textW * 0.5));
+                const tipY = by - brad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = bear.pacified ? '#38bdf8' : '#ef4444';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+
+            if (chainHere) {
+              const chx = bgSx + 360 * bgScale;
+              const chy = bgSy + 540 * bgScale;
+              const chrad = 85 * bgScale;
+              const isHovered = (hoveredItem && hoveredItem.itemKey === 'chain_hotspot');
+
+              renderedHotspots.push({
+                itemKey: 'chain_hotspot',
+                cx: chx,
+                cy: chy,
+                radius: chrad,
+                label: bear.pacified ? '⛓️ Golden Chain (Click to Unlock with Keys)' : '⛓️ Golden Chain (Bear is guarding it!)',
+                name: 'Golden Chain',
+                customAction: () => {
+                  if (bear.pacified) {
+                    engine.execute('unlock chain');
+                    engine.execute('take chain');
+                    audio.playLampClick();
+                  } else {
+                    engine.execute('take chain');
+                  }
+                }
+              });
+
+              if (isHovered) {
+                const haloRad = ctx.createRadialGradient(chx, chy, chrad * 0.2, chx, chy, chrad * 1.15);
+                haloRad.addColorStop(0, 'rgba(251, 191, 36, 0.45)');
+                haloRad.addColorStop(0.7, 'rgba(245, 158, 11, 0.15)');
+                haloRad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = haloRad;
+                ctx.beginPath();
+                ctx.arc(chx, chy, chrad * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.font = 'bold 13px system-ui, sans-serif';
+                const text = bear.pacified ? '✨ Golden Chain (Click to Unlock & Take)' : '⚠️ Golden Chain (Guarded by Bear)';
+                const textW = ctx.measureText(text).width;
+                const tipX = Math.max(12, Math.min(w - textW - 24, chx - textW * 0.5));
+                const tipY = chy - chrad - 14;
+
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(tipX - 10, tipY - 18, textW + 20, 26, 6);
+                else ctx.rect(tipX - 10, tipY - 18, textW + 20, 26);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, tipX, tipY - 5);
+                ctx.restore();
+              }
+            }
+          }
+        }
+
+        requestAnimationFrame(renderScene);
+      }
+      requestAnimationFrame(renderScene);
+
+      // --- Narrative Stream ---
+      const log = document.getElementById('narrative-log');
+      function appendLog(className, text) {
+        const div = document.createElement('div');
+        div.className = `narrative-entry ${className}`;
+        div.textContent = text;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      // --- UI Synchronizer ---
+      function syncUI() {
+        const loc = engine.locations[engine.currentLoc];
+        document.getElementById('scene-loc-name').textContent = loc ? loc.name : 'Colossal Cave';
+
+        const lightTag = document.getElementById('scene-light-tag');
+        if (engine.isDark()) {
+          lightTag.className = 'dark-tag';
+          lightTag.textContent = '🌑 DARK';
+        } else {
+          lightTag.className = 'lit-tag';
+          lightTag.textContent = '💡 LIT';
+        }
+
+        document.getElementById('val-score').textContent = engine.calculateScore();
+        document.getElementById('val-turns').textContent = engine.turns;
+
+        // Inventory Grid
+        const invGrid = document.getElementById('inventory-grid');
+        invGrid.innerHTML = '';
+        document.getElementById('inv-count').textContent = engine.inventory.length;
+
+        for (let i = 0; i < 7; i++) {
+          const slot = document.createElement('div');
+          slot.className = 'inv-slot';
+          if (i < engine.inventory.length) {
+            const itemId = engine.inventory[i];
+            const obj = engine.objects[itemId];
+            const objectPaths = {
+              axe: 'assets/objects/axe.png',
+              rod: 'assets/objects/black_rod_with_rusty_star.png',
+              bottle: 'assets/objects/bottle.png',
+              cage: 'assets/objects/cage.png',
+              emerald_gem: 'assets/objects/emerald.png',
+              food: 'assets/objects/food_with_bowl.png',
+              gold_nugget: 'assets/objects/gold.png',
+              keys: 'assets/objects/keys.png',
+              lamp: 'assets/objects/lantern.png',
+              pillow: 'assets/objects/pillow.png'
+            };
+            const iconSrc = objectPaths[itemId] || `assets/items/${spriteFile}.png`;
+            slot.innerHTML = `<img src="${iconSrc}" alt="${obj.name}" style="width:24px;height:24px;object-fit:contain;vertical-align:middle;margin-right:6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5));"><span class="slot-title">${obj.name}</span>`;
+            slot.title = `Click to drop ${obj.name}`;
+            slot.addEventListener('click', () => {
+              engine.execute(`drop ${obj.shortName}`);
+            });
+          } else {
+            slot.style.opacity = '0.3';
+          }
+          invGrid.appendChild(slot);
+        }
+
+        // Oil Meter
+        const pct = Math.round((engine.batteryLimit / 330) * 100);
+        document.getElementById('oil-pct').textContent = `${pct}%`;
+        const fill = document.getElementById('oil-fill');
+        fill.style.width = `${pct}%`;
+        fill.style.background = pct < 20 ? 'var(--accent-red)' : 'linear-gradient(90deg, var(--accent-gold), #fbbf24)';
+
+        // 1. Obvious Exits (Deduplicated, prioritized, and annotated with destination tooltips)
+        const exitContainer = document.getElementById('exit-buttons-container');
+        exitContainer.innerHTML = '';
+        if (loc && loc.exits) {
+          const dirPriority = ['in', 'out', 'north', 'south', 'east', 'west', 'up', 'down', 'cross'];
+          // Group exit verbs by destination room ID
+          const targetToDirs = new Map();
+          for (const [dir, target] of Object.entries(loc.exits)) {
+            if (typeof target === 'number') {
+              if (!targetToDirs.has(target)) targetToDirs.set(target, []);
+              targetToDirs.get(target).push(dir);
+            }
+          }
+
+          // For each distinct destination room, pick the most natural primary direction
+          const chosenExits = [];
+          for (const [targetId, dirs] of targetToDirs.entries()) {
+            let bestDir = null;
+            for (const p of dirPriority) {
+              if (dirs.includes(p)) {
+                bestDir = p;
+                break;
+              }
+            }
+            if (!bestDir) {
+              bestDir = dirs.find(d => !['xyzzy', 'plugh', 'plover'].includes(d));
+            }
+            if (bestDir) {
+              chosenExits.push({ dir: bestDir, targetId });
+            }
+          }
+
+          // Sort exits in natural compass order
+          chosenExits.sort((a, b) => {
+            const ia = dirPriority.indexOf(a.dir);
+            const ib = dirPriority.indexOf(b.dir);
+            return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+          });
+
+          for (const item of chosenExits) {
+            const targetRoom = engine.locations[item.targetId];
+            const btn = document.createElement('button');
+            btn.className = 'exit-chip';
+            btn.textContent = item.dir.toUpperCase();
+            btn.title = `Go ${item.dir.toUpperCase()} to ${targetRoom ? targetRoom.name : 'Room ' + item.targetId}`;
+            btn.addEventListener('click', () => {
+              engine.execute(item.dir);
+            });
+            exitContainer.appendChild(btn);
+          }
+        }
+
+        // 2. Contextual Dynamic Action Chips
+        const chipsContainer = document.getElementById('action-chips');
+        chipsContainer.innerHTML = '';
+
+        function addActionChip(cmd, label, title, isPrimary = false, soundFn = null) {
+          const btn = document.createElement('button');
+          btn.className = isPrimary ? 'chip chip-primary' : 'chip';
+          btn.dataset.cmd = cmd;
+          btn.innerHTML = label;
+          if (title) btn.title = title;
+          btn.addEventListener('click', () => {
+            engine.execute(cmd);
+            if (soundFn) soundFn();
+          });
+          chipsContainer.appendChild(btn);
+        }
+
+        // Core Utility Chips
+        addActionChip('look', '🔍 Look', 'Examine room surroundings');
+
+        if (engine.history && engine.history.length > 0) {
+          addActionChip('undo', '↩️ Undo', 'Undo previous turn');
+        }
+
+        // Contextual: All takeable portable items physically in this room
+        const itemIcons = {
+          keys: '🗝️',
+          lamp: '🪔',
+          bottle: '🍾',
+          food: '🍞',
+          cage: '🧺',
+          rod: '🪄',
+          bird: '🐦',
+          pillow: '🛋️',
+          diamonds: '💎',
+          gold_nugget: '🪙',
+          silver_bars: '🥈',
+          diamond_coins: '💰',
+          jeweled_eggs: '🪺',
+          ming_vase: '🏺',
+          emerald_gem: '❇️',
+          platinum_pyramid: '🔺',
+          glittering_pearl: '⚪',
+          persian_rug: '🧶',
+          golden_spices: '🫙',
+          golden_chain: '⛓️',
+          chest: '🏴‍☠️',
+          axe: '🪓'
+        };
+
+        for (const [key, obj] of Object.entries(engine.objects)) {
+          if (obj.initialLoc === engine.currentLoc && !engine.inventory.includes(key) && !obj.isFixed) {
+            const icon = itemIcons[key] || '📦';
+            addActionChip(`take ${obj.shortName}`, `${icon} Take ${obj.name}`, `Pick up ${obj.name}`, false, () => audio.playLampClick());
+          }
+        }
+
+        // Contextual: Equipment, Puzzles & Environment
+        const isCarryingKeys = engine.inventory.includes('keys');
+        const isCarryingLamp = engine.inventory.includes('lamp');
+        const isCarryingRod = engine.inventory.includes('rod');
+        const isCarryingFood = engine.inventory.includes('food');
+        const isCarryingBird = engine.inventory.includes('bird');
+
+        // Steel Grate Interaction (Rooms 8 & 9 — 3 Physical States)
+        if (engine.currentLoc === 8 || engine.currentLoc === 9) {
+          const grate = engine.objects.grate;
+          if (grate.locked) {
+            if (isCarryingKeys) {
+              addActionChip('unlock grate', '🔓 Unlock Grate', 'Unlock the steel grate with brass keys', true, () => audio.playLampClick());
+            }
+          } else {
+            if (!grate.open) {
+              addActionChip('open grate', '🚪 Open Grate', 'Swing open the heavy steel grate', true, () => audio.playLampClick());
+              if (isCarryingKeys) {
+                addActionChip('lock grate', '🔒 Lock Grate', 'Lock the steel grate shut', false, () => audio.playLampClick());
+              }
+            } else {
+              addActionChip('close grate', '🚪 Close Grate', 'Swing shut the heavy steel grate', false, () => audio.playLampClick());
+              if (engine.currentLoc === 8) {
+                addActionChip('down', '⬇️ Descend Into Cave', 'Climb down through the open grate', true);
+              } else if (engine.currentLoc === 9) {
+                addActionChip('up', '⬆️ Climb Up to Surface', 'Climb up through the open grate', true);
+              }
+            }
+          }
+        }
+
+        // Lantern (only when carrying)
+        if (isCarryingLamp) {
+          if (!engine.objects.lamp.lit) {
+            addActionChip('light', '💡 Light Lamp', 'Turn on brass lantern for illumination', true, () => audio.playLampClick());
+          } else {
+            addActionChip('extinguish', '🌑 Extinguish Lamp', 'Turn off brass lantern to conserve oil', false, () => audio.playLampClick());
+          }
+        }
+
+        // Black Rod (only when carrying)
+        if (isCarryingRod) {
+          if (engine.currentLoc === 17 || engine.currentLoc === 27) {
+            if (!engine.objects.fissure.bridged) {
+              addActionChip('wave rod', '🪄 Wave Rod (Bridge Fissure)', 'Manifest shimmering crystal bridge across the chasm', true, () => audio.playMagicChime());
+            } else {
+              addActionChip('wave rod', '🪄 Wave Rod (Vanish Bridge)', 'Dispel the crystal bridge across the chasm', false, () => audio.playMagicChime());
+            }
+          } else {
+            addActionChip('wave rod', '🪄 Wave Rod', 'Wave the black rod with rusty star');
+          }
+        }
+
+        // Serpent in Hall of the Mountain King (Room 19)
+        if (engine.currentLoc === 19 && engine.objects.snake.alive) {
+          if (isCarryingBird) {
+            addActionChip('drop bird', '🐦 Release Bird (Attack Snake)', 'Release the cheerful green bird to drive off the serpent', true);
+          }
+        }
+
+        // Dragon in Dragon\'s Den (Room 115)
+        if (engine.currentLoc === 115 && engine.objects.dragon.alive) {
+          addActionChip('attack dragon', '⚔️ Attack Dragon (Bare Hands)', 'Vanquish the slumbering dragon with bare hands', true);
+        }
+
+        // Cave Bear in Barren Room (Room 130)
+        if (engine.currentLoc === 130) {
+          if (!engine.objects.bear.pacified && isCarryingFood) {
+            addActionChip('feed bear', '🍞 Feed Bear', 'Tame the ferocious cave bear with food rations', true);
+          }
+        }
+
+        // Magic Portal Incantations (ONLY when in their resonant rooms)
+        if (engine.currentLoc === 3 || engine.currentLoc === 11) {
+          addActionChip('xyzzy', '✨ XYZZY', 'Arcane word teleporting between Building and Debris Room', false, () => audio.playMagicChime());
+        }
+        if (engine.currentLoc === 3 || engine.currentLoc === 33) {
+          addActionChip('plugh', '🌀 PLUGH', 'Ancient word teleporting between Building and Y2 Cavern', false, () => audio.playMagicChime());
+        }
+        if (engine.currentLoc === 33 || engine.currentLoc === 100) {
+          addActionChip('plover', '💎 PLOVER', 'Teleport between Y2 Cavern and Plover Room', false, () => audio.playMagicChime());
+        }
+
+        mapper.render();
+      }
+
+      // Hook engine events
+      engine.on('room_desc', (data) => {
+        appendLog('room-desc', data.text);
+      });
+      engine.on('message', (msg) => {
+        const clsMap = {
+          system: 'system-msg',
+          danger: 'danger-msg',
+          death: 'danger-msg',
+          magic: 'magic-msg',
+          treasure: 'cmd-echo',
+          dwarf_warning: 'danger-msg'
+        };
+        appendLog(clsMap[msg.type] || 'system-msg', msg.text);
+
+        if (msg.type === 'magic') audio.playMagicChime();
+        if (msg.type === 'treasure') audio.playGoldClink();
+        if (msg.type === 'dwarf_warning') {
+          window.dwarfEncounterState = 'aiming';
+          setTimeout(() => {
+            window.dwarfEncounterState = 'throwing';
+            audio.playAxeWhoosh();
+            setTimeout(() => {
+              window.dwarfEncounterState = 'fleeing';
+              audio.playAxeClatter();
+              setTimeout(() => {
+                window.dwarfEncounterState = null;
+              }, 1600);
+            }, 800);
+          }, 800);
+        }
+      });
+      engine.on('cmd_echo', (cmd) => {
+        appendLog('cmd-echo', `> ${cmd}`);
+      });
+      engine.on('state_changed', syncUI);
+
+      // Death & Elvish Resurrection Modal Handling
+      const deathModal = document.getElementById('death-resurrection-modal');
+      const deathCauseIcon = document.getElementById('death-cause-icon');
+      const deathCauseText = document.getElementById('death-cause-text');
+      const deathLivesCount = document.getElementById('death-lives-count');
+      const deathLivesRemaining = document.getElementById('death-lives-remaining');
+      const btnElvishAwaken = document.getElementById('btn-elvish-awaken');
+      const btnElvishRestart = document.getElementById('btn-elvish-restart');
+
+      engine.on('death_resurrect', (data) => {
+        if (!deathModal) return;
+
+        if (data.cause === 'axe') {
+          deathCauseIcon.textContent = '🪓';
+          deathCauseText.textContent = "Slain by a Dwarf's hurled battle axe deep within the subterranean corridors!";
+        } else if (data.cause === 'pit') {
+          deathCauseIcon.textContent = '🕳️';
+          deathCauseText.textContent = "You stumbled in the pitch blackness and broke your neck plunging into a subterranean pit!";
+        } else {
+          deathCauseIcon.textContent = '💀';
+          deathCauseText.textContent = "You succumbed to the perilous hazards of Colossal Cave.";
+        }
+
+        deathLivesCount.textContent = `${data.numDeaths} / ${data.maxDeaths} Deaths`;
+
+        if (data.isGameOver) {
+          deathLivesRemaining.textContent = '0 Lives (Exhausted)';
+          deathLivesRemaining.className = 'stat-val highlight-red';
+          btnElvishAwaken.style.display = 'none';
+          btnElvishRestart.style.display = 'block';
+        } else {
+          deathLivesRemaining.textContent = `${data.livesRemaining} Lives Left`;
+          deathLivesRemaining.className = 'stat-val highlight-green';
+          btnElvishAwaken.style.display = 'block';
+          btnElvishRestart.style.display = 'none';
+        }
+
+        deathModal.style.display = 'flex';
+      });
+
+      if (btnElvishAwaken) {
+        btnElvishAwaken.addEventListener('click', () => {
+          deathModal.style.display = 'none';
+          audio.playMagicChime();
+          syncUI();
+          appendLog('magic-msg', '✨ An ancient Elvish incantation weaves you back to life. You awaken inside the Wellhouse beside the cold spring.');
+          input.focus();
+        });
+      }
+
+      if (btnElvishRestart) {
+        btnElvishRestart.addEventListener('click', () => {
+          deathModal.style.display = 'none';
+          engine.reset();
+          syncUI();
+          appendLog('system-msg', '✨ A new expedition begins at the End of the Road.');
+          input.focus();
+        });
+      }
+
+      // Command Form Submit
+      const form = document.getElementById('command-form');
+      const input = document.getElementById('command-input');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cmd = input.value;
+        input.value = '';
+        engine.execute(cmd);
+      });
+
+      // Initial boot
+      window.engine = engine;
+      window.syncUI = syncUI;
+      engine.describeRoom(true);
+      syncUI();
+
+      // Support direct teleportation
+      function teleportTo(roomNum) {
+        const target = parseInt(roomNum, 10);
+        if (!engine.locations[target]) return;
+
+        engine.currentLoc = target;
+        if (target >= 9) {
+          // Inside subterranean caverns: auto-equip lit lamp and key items
+          if (!engine.inventory.includes('lamp')) engine.inventory.push('lamp');
+          engine.objects.lamp.lit = true;
+          if (!engine.inventory.includes('keys')) engine.inventory.push('keys');
+          if (!engine.inventory.includes('rod')) engine.inventory.push('rod');
+          if (target === 17) engine.objects.fissure.bridged = true;
+        }
+        engine.describeRoom(true);
+        syncUI();
+      }
+      window.teleportTo = teleportTo;
+
+      const quickTeleport = document.getElementById('quick-teleport');
+      if (quickTeleport) {
+        quickTeleport.addEventListener('change', (e) => {
+          if (e.target.value) {
+            teleportTo(e.target.value);
+            quickTeleport.value = '';
+          }
+        });
+      }
+
+      // --- Title Screen & How to Play Handlers ---
+      // --- Title Screen & Menu Handlers ---
+      const titleScreen = document.getElementById('title-screen');
+      const btnResume = document.getElementById('btn-resume-game');
+      const btnStart = document.getElementById('btn-start-game');
+      const btnContinue = document.getElementById('btn-continue-game');
+      const btnHow = document.getElementById('btn-how-to-play');
+      const howModal = document.getElementById('how-to-modal');
+      const btnCloseHow = document.getElementById('btn-close-how');
+      const btnHowStart = document.getElementById('btn-how-start');
+      const btnReturnTitle = document.getElementById('btn-return-title');
+
+      function launchGameSession() {
+        titleScreen.classList.add('hidden');
+        try {
+          audio.init();
+          audio.startAmbient();
+        } catch (e) {}
+        const cmdInput = document.getElementById('command-input');
+        if (cmdInput) cmdInput.focus();
+      }
+
+      function resetGameToZero() {
+        engine.reset();
+        log.innerHTML = '';
+        mapper.render();
+        engine.describeRoom(true);
+        syncUI();
+      }
+
+      function updateTitleMenuState() {
+        const isGameActive = (engine.turns > 0 || engine.currentLoc !== 1 || engine.inventory.length > 0);
+        if (btnResume) {
+          if (isGameActive) {
+            btnResume.style.display = 'flex';
+            const loc = engine.locations[engine.currentLoc];
+            const rInfo = document.getElementById('resume-info');
+            if (rInfo) {
+              rInfo.textContent = `${loc ? loc.name : 'Expedition'} · Turn ${engine.turns}`;
+            }
+            if (btnStart) {
+              btnStart.className = 'title-btn secondary';
+              btnStart.innerHTML = '<span>🗡️</span> Begin New Expedition (Reset)';
+            }
+          } else {
+            btnResume.style.display = 'none';
+            if (btnStart) {
+              btnStart.className = 'title-btn primary';
+              btnStart.innerHTML = '<span>🗡️</span> Begin New Expedition';
+            }
+          }
+        }
+
+        try {
+          const saved = localStorage.getItem('cca_save');
+          if (saved && btnContinue) {
+            const data = JSON.parse(saved);
+            btnContinue.style.display = 'flex';
+            const loc = engine.locations[data.currentLoc];
+            const infoSpan = document.getElementById('continue-info');
+            if (infoSpan) {
+              infoSpan.textContent = `${loc ? loc.name : 'Cave'} · Turn ${data.turns || 0}`;
+            }
+          } else if (btnContinue) {
+            btnContinue.style.display = 'none';
+          }
+        } catch (e) {}
+      }
+
+      if (btnResume) {
+        btnResume.addEventListener('click', launchGameSession);
+      }
+
+      if (btnStart) {
+        btnStart.addEventListener('click', () => {
+          resetGameToZero();
+          launchGameSession();
+        });
+      }
+
+      if (btnContinue) {
+        btnContinue.addEventListener('click', () => {
+          try {
+            const saved = localStorage.getItem('cca_save');
+            if (saved) {
+              const data = JSON.parse(saved);
+              engine.restoreSnapshot(data);
+              log.innerHTML = '';
+              engine.describeRoom(true);
+              syncUI();
+              launchGameSession();
+            }
+          } catch (e) {}
+        });
+      }
+
+      if (btnHow) {
+        btnHow.addEventListener('click', () => {
+          howModal.style.display = 'flex';
+        });
+      }
+      if (btnCloseHow) {
+        btnCloseHow.addEventListener('click', () => {
+          howModal.style.display = 'none';
+        });
+      }
+      if (btnHowStart) {
+        btnHowStart.addEventListener('click', () => {
+          howModal.style.display = 'none';
+          launchGameSession();
+        });
+      }
+      if (btnReturnTitle) {
+        btnReturnTitle.addEventListener('click', () => {
+          updateTitleMenuState();
+          titleScreen.classList.remove('hidden');
+        });
+      }
+
+      // Check initial menu state
+      updateTitleMenuState();
+
+      // Keyboard shortcuts for Title Screen and In-Game Menu
+      window.addEventListener('keydown', (e) => {
+        if (!titleScreen.classList.contains('hidden')) {
+          if (howModal.style.display === 'flex') {
+            if (e.key === 'Escape') howModal.style.display = 'none';
+            return;
+          }
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const isGameActive = (engine.turns > 0 || engine.currentLoc !== 1 || engine.inventory.length > 0);
+            if (isGameActive) {
+              launchGameSession();
+            } else {
+              resetGameToZero();
+              launchGameSession();
+            }
+          }
+          if (e.key === 'Escape') {
+            const isGameActive = (engine.turns > 0 || engine.currentLoc !== 1 || engine.inventory.length > 0);
+            if (isGameActive) launchGameSession();
+          }
+          return;
+        }
+
+        // In-game: Pressing Escape opens the Title Menu
+        if (e.key === 'Escape' && howModal.style.display !== 'flex') {
+          updateTitleMenuState();
+          titleScreen.classList.remove('hidden');
+        }
+      });
+
+      // Support scripted execution via ?cmd= or ?teleport=
+      const urlParams = new URLSearchParams(window.location.search);
+      const teleportParam = urlParams.get('teleport');
+      if (teleportParam) {
+        teleportTo(teleportParam);
+      }
+
+      const scriptCmds = urlParams.get('cmd');
+      if (scriptCmds) {
+        const cmds = scriptCmds.split(';');
+        for (const c of cmds) {
+          if (c.trim()) engine.execute(c.trim());
+        }
+      }
+
+      // Auto-bypass title screen if URL has ?teleport= or ?cmd= or ?skip_title=true
+      if (teleportParam || scriptCmds || urlParams.get('skip_title')) {
+        titleScreen.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
