@@ -582,6 +582,8 @@ export function buildManifest() {
       notPlanned,
       bundle,
       docs: { readme: readme ? `bsdgames/${name}/README.md` : null, about: docFile('about.md'), howToPlay: docFile('how-to-play.md') },
+      // the source museum's exhibit for this program, if it has one
+      museum: existsSync(join(REPO, 'source-museum', name, 'index.html')) ? `source-museum/${name}/index.html` : null,
       captures,
       ports,
       defaultPort,

@@ -9,6 +9,7 @@
   "scripts": {
     "manifest": "node scripts/build-manifest.mjs",
     "build": "node scripts/build.mjs",
+    "check:museum": "node scripts/check-museum-links.cjs",
     "serve": "node scripts/serve.mjs",
     "dev": "node scripts/serve.mjs --dev",
     "test": "node --test \"tests/*.test.mjs\"",

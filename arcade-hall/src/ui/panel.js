@@ -86,6 +86,15 @@ function render(g, port) {
         ${g.docs.readme ? html`<a class="btn small" href="${href({ name: 'read', path: g.docs.readme })}">Game README</a>` : ''}
       </div>
     </section>`;
+  // Only programs with a source museum exhibit get this; the others simply have no section.
+  const museum = g.museum ? html`
+    <section>
+      <h3>How the code works</h3>
+      <p class="note">The original C, the same idea in plain pseudocode, and blocks you can run and change.</p>
+      <div class="actions">
+        <a class="btn small" href="${g.museum}">Open the code lab</a>
+      </div>
+    </section>` : '';
   const links = html`
     <nav class="links" aria-label="Sources">
       <a href="${g.upstream}" target="_blank" rel="noopener">Original C source ↗</a>
@@ -97,7 +106,7 @@ function render(g, port) {
   else if (g.state === 'not-planned') body = notPlanned(g);
   else body = comingSoon(g);
 
-  return html`${head}<div class="panel-body">${body}${credits}${read}${links}</div>`;
+  return html`${head}<div class="panel-body">${body}${credits}${read}${museum}${links}</div>`;
 }
 
 function playable(g, port) {

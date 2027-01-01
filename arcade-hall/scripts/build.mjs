@@ -83,6 +83,19 @@ for (const f of readdirSync(join(REPO, 'docs', 'decisions'))) if (f.endsWith('.m
 for (const f of readdirSync(join(HALL, 'docs'))) if (f.endsWith('.md')) nDocs += copyFile(join(HALL, 'docs', f), join(DIST, 'arcade-hall', 'docs', f)) ? 1 : 0;
 log(`docs: ${nDocs} files`);
 
+// 4b. The source museum, so each game's "How the code works" link opens inside the hall.
+// Its pages, projects, pictures and block editor; not its build tools or node_modules.
+rmSync(join(DIST, 'source-museum'), { recursive: true, force: true });
+const nMuseum = copyTree(join(REPO, 'source-museum'), join(DIST, 'source-museum'), {
+  skipDirs: new Set(['node_modules', 'tools']),
+  skipFiles: (name) => /^(package(-lock)?\.json|.*\.log|make-sb3\.mjs|font\.mjs|.*\.project\.json)$/.test(name),
+});
+if (!existsSync(join(REPO, 'source-museum', 'editor', 'vendor', 'scratch-gui', 'scratch-gui.js'))) {
+  console.warn('warning: the block editor is missing (source-museum/editor/vendor/). The museum pages work, but');
+  console.warn('         "Open in the block editor" will not. To get it: cd source-museum && npm install && npm run editor:fetch');
+}
+log(`museum: ${nMuseum} files, ${m.games.filter((g) => g.museum).length} exhibits linked from the hall`);
+
 // 5. Ports.
 const report = [];
 if (!HALL_ONLY) {

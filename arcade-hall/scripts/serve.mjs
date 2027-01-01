@@ -61,6 +61,7 @@ function resolveDev(urlPath) {
   if (/^(src|data)\//.test(rel)) return under(HALL, rel);
   if (/^arcade-hall\/docs\//.test(rel)) return under(REPO, rel);
   if (/^docs\//.test(rel)) return under(REPO, rel);
+  if (/^source-museum\//.test(rel)) return under(REPO, rel.endsWith('/') ? rel + 'index.html' : rel);
   const port = rel.match(/^(bsdgames\/[a-z]+\/ports\/[a-z0-9-]+\/)(.*)$/);
   if (port) {
     if (builtPorts.has(port[1])) {
