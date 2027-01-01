@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>monop · one question, three kinds of answer · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 27 · <code>monop</code> (BSD, 1980)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>One question, three kinds of answer</h1>
+        <p>
+          <code>monop</code> is the property-trading board game for up to nine players at one terminal. Land on someone
+          else's square and you pay rent. How much? That depends on what <i>kind</i> of square it is, and
+          <code>rent()</code> is a <code>switch</code> with one case per kind: streets, railroads and utilities.
+        </p>
+        <p>
+          Each case uses a different piece of arithmetic: a table lookup, a bit shift and a dice roll. Next to it,
+          <code>buy_h()</code> keeps the houses on a colour group even.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=monop">▶ Open in the block editor</a>
+          <a class="btn" href="monop.sb3" download>Download monop.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Streets: a table.</b> Each street has six rents: bare, 1 to 4 houses, and a hotel (stored as 5 houses).
+            Owning the whole colour group doubles the bare rent. With houses, the rent is simply <code>rent[houses]</code>.</li>
+          <li><b>Railroads: a shift.</b> One railroad charges 25. Each extra one doubles it: 25, 50, 100, 200. The C writes that as
+            <code>25 &lt;&lt; (num_rr − 1)</code>: shifting a binary number one place left doubles it.</li>
+          <li><b>Utilities: the dice.</b> The rent is the roll times 4, or times 10 if the owner has both.</li>
+          <li><b>Houses: keep it even.</b> Before building, <code>buy_h()</code> works out the new counts and refuses if any two
+            streets in the group would differ by more than one house.</li>
+        </ol>
+        <p class="why">
+          This is the classic reason for a <code>switch</code>: the same question ("what do I owe?") with a different recipe for
+          each kind of thing. The rent table is data, not code, so changing a price never touches the program. And
+          <code>&lt;&lt;</code> for doubling was a habit from machines where a shift was much faster than a multiplication.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>monop/rent.c</code>: <code>rent()</code>, and from <code>monop/houses.c</code>: the spread test.</p>
+          <pre><code>switch (sqp-&gt;type) {
+  case PRPTY:
+    pp = sqp-&gt;desc;
+    if (pp-&gt;monop)
+        if (pp-&gt;houses == 0)
+            rnt = <mark>pp-&gt;rent[0] * 2</mark>;
+        else if (pp-&gt;houses &lt; 5)
+            rnt = <mark>pp-&gt;rent[pp-&gt;houses]</mark>;
+        else    /* a hotel */
+            rnt = pp-&gt;rent[pp-&gt;houses];
+    else
+        rnt = pp-&gt;rent[0];
+    break;
+  case RR:
+    rnt = 25;
+    <mark>rnt &lt;&lt;= (plp-&gt;num_rr - 1);</mark>
+    if (spec)
+        rnt &lt;&lt;= 1;
+    break;
+  case UTIL:
+    rnt = roll(2, 6);
+    if (plp-&gt;num_util == 2 || spec)
+        rnt *= 10;
+    else
+        rnt *= 4;
+    break;
+}
+
+/* houses.c, buy_h(): temp[i] is the count
+   each street would have after buying */
+if (mp-&gt;num_in == 3 &amp;&amp;
+    (<mark>abs(temp[0] - temp[1]) &gt; 1 ||
+     abs(temp[0] - temp[2]) &gt; 1 ||
+     abs(temp[1] - temp[2]) &gt; 1</mark>)) {
+    printf("That makes the spread too wide.");
+    goto blew_it;
+}</code></pre>
+          <p class="note">
+            <code>spec</code> is set when a card sends you there and you pay double. A mortgaged square charges nothing at all.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>rent for this square:
+    if it is a street:
+        if the owner has the whole group:
+            if no houses: rent = table[0] × 2
+            else: rent = table[houses]
+        else: rent = table[0]
+    if it is a railroad:
+        rent = 25, doubled once for each
+               other railroad the owner has
+    if it is a utility:
+        rent = dice × 10 if both are owned,
+               dice × 4 otherwise
+
+build a house on street s:
+    new = the house counts, with s + 1
+    if any two of new differ by more than 1:
+        refuse: the spread is too wide</code></pre>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Banker's railroad and utility cases.</p>
+          <pre class="blocks">set [rr rent v] to (25)
+repeat ((rr) - (1))
+  set [rr rent v] to ((rr rent) * (2))
+end
+if &lt;(util) = (2)&gt; then
+  set [util rent v] to (((die1) + (die2)) * (10))
+else
+  set [util rent v] to (((die1) + (die2)) * (4))
+end</pre>
+          <p class="note">
+            Scratch has no shift, so the doubling becomes a loop. <i>25 &lt;&lt; 3</i> and "25 doubled three times" are the same 200.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: click a street to buy a house on it, <kbd>m</kbd> switches between owning the whole orange group or one street,
+            <kbd>r</kbd> changes how many railroads you own, <kbd>u</kbd> one or both utilities, <kbd>space</kbd> rolls the dice, <kbd>n</kbd>
+            clears the houses.</li>
+          <li><b>Build unevenly.</b> Click Orange 1 twice. Why does the second click say the spread is too wide?</li>
+          <li><b>Find the jump.</b> Which house adds the most rent: the 1st, the 3rd or the hotel? Compare with the table on the card.</li>
+          <li><b>Change a rule.</b> Make railroads triple instead of double. Where do you change the blocks, and where would you change the C?</li>
+        </ul>
+        <p class="small">
+          The street rents are the orange group's from <code>prop.dat</code>; this exhibit uses no street names. Checked by playing it in
+          the Scratch engine (<code>npm run check</code>): over 300 random boards every rent matches a copy of <code>rent()</code>, and over 200
+          clicks every house is built or refused exactly as <code>buy_h()</code> would.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt by Ken Arnold, © 1980, 1993 The Regents of the University of California, BSD licence (see <code>ATTRIBUTION.md</code>).
+      <code>monop</code> is reminiscent of a well-known property game whose name is a trademark of its owner; this exhibit is not affiliated
+      with it. The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the
+      Scratch Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

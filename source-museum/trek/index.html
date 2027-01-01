@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>trek · the comment and the code disagree · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 29 · <code>trek</code> (BSD, 1980)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>The comment and the code disagree</h1>
+        <p>
+          In <code>trek</code> you command a starship in a quadrant of 10 × 10 sectors. Fire the phasers and every Klingon
+          in the quadrant may be hit: the nearer it is, and the closer to where you aimed, the harder. <code>phaser.c</code>
+          works this out with a formula, and explains the formula in a long, careful comment.
+        </p>
+        <p>
+          The comment and the code do not say the same thing. One pair of brackets is in a different place, and that
+          changes who gets hit.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=trek">▶ Open in the block editor</a>
+          <a class="btn" href="trek.sb3" download>Download trek.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Nearest first.</b> <code>compkldist()</code> measures the distance to each Klingon and <code>sortkl()</code> sorts
+            them. The bank of units is shared out in that order: whatever a near Klingon absorbs, a far one does not get.</li>
+          <li><b>A distance factor.</b> (spread + 3) × (rho + 3) × 10.596 ÷ (distance² + 150) × units. rho is a random number from 0
+            to 1, so two identical shots hit a little differently.</li>
+          <li><b>An angle factor.</b> delta is how far the Klingon is from your course. The code computes
+            <code>cos(delta × spread + 0.3)</code>. Below 0, it is a miss.</li>
+          <li><b>The hit</b> is the two factors multiplied, rounded, and taken out of the bank.</li>
+        </ol>
+        <p class="why">
+          The comment says <code>cos(delta × sigma) + GAMMA</code>: add 0.3 <i>after</i> the cosine. The code adds it
+          <i>inside</i>. The comment's version reaches 1.3 straight ahead, more than the 1 the same comment promises, and its
+          cone is even on both sides. The code's version never quite reaches 1, and its cone is lopsided: it reaches further
+          to one side of your course than the other.
+          And a surprise in both: with spread 0, delta × 0 is 0, so the aim makes no difference at all. Comments do not
+          run; only the code does. When they disagree, the code is what players get.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>trek/phaser.c</code>: the comment and the code below it, a few lines apart.</p>
+          <pre><code>/*
+** The formula for hit is as follows:
+**
+**  zap = OMEGA * [(sigma + ALPHA) * (rho + BETA)]
+**      / (dist ** 2 + EPSILON)]
+**      * <mark>[cos(delta * sigma) + GAMMA]</mark>
+**      * hit
+** ...
+*/
+distfactor = BETA + franf();
+distfactor *= ALPHA + b-&gt;spread;
+distfactor *= OMEGA;
+anglefactor = k-&gt;dist;
+distfactor /= anglefactor * anglefactor + EPSILON;
+distfactor *= b-&gt;units;
+dx = Ship.sectx - k-&gt;x;
+dy = k-&gt;y - Ship.secty;
+anglefactor = atan2(dy, dx) - b-&gt;angle;
+anglefactor = <mark>cos((anglefactor * b-&gt;spread) + GAMMA)</mark>;
+if (anglefactor &lt; 0.0)
+{
+    k++;
+    continue;
+}
+hit = anglefactor * distfactor + 0.5;
+k-&gt;power -= hit;
+b-&gt;units -= hit;</code></pre>
+          <p class="note">
+            ALPHA = BETA = 3, GAMMA = 0.3, EPSILON = 150, OMEGA = 10.596. The comment also has an extra <code>]</code>: another sign
+            it was never checked against the code.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>fire a bank of units along a course:
+    sort the Klingons, nearest first
+    for each Klingon, while units are left:
+        rho = a random number from 0 to 1
+        d = (spread + 3) × (rho + 3) × 10.596
+            ÷ (distance² + 150) × units
+        delta = bearing to the Klingon − course
+        a = cos(delta × spread + 0.3)      (code)
+        a = cos(delta × spread) + 0.3      (comment)
+        if a &lt; 0: a miss
+        else:
+            hit = round(a × d)
+            units = units − hit</code></pre>
+          <p class="note">
+            Angles are in radians in the C. A bearing of 0 is up the screen and 90 is to the right, as on the game's course dial.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Phasers' angle factor, with the switch <i>mode</i>.</p>
+          <pre class="blocks">set [angle factor v] to ((((bearing) - (course)) * (0.0174532925)) * (spread))
+if &lt;(mode) = (0)&gt; then
+  set [angle factor v] to ([cos v] of (((angle factor) + (0.3)) * (57.29577951)))
+else
+  set [angle factor v] to (([cos v] of ((angle factor) * (57.29577951))) + (0.3))
+end
+if &lt;(angle factor) &lt; (0)&gt; then
+  replace item (k) of [kzap v] with [miss]
+else
+  set [hit v] to ([floor v] of (((angle factor) * (dist factor)) + (0.5)))
+  replace item (k) of [kzap v] with (hit)
+  change [left v] by ((0) - (hit))
+end</pre>
+          <p class="note">
+            Scratch's cos works in degrees, so radians are multiplied by 57.29577951 (180 ÷ π) on the way in.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>←</kbd> / <kbd>→</kbd> turn the course, <kbd>↑</kbd> / <kbd>↓</kbd> change the units, <kbd>s</kbd> steps the spread from 0 to 1,
+            <kbd>space</kbd> draws a new rho, <kbd>c</kbd> switches between the code and the comment, <kbd>n</kbd> moves the Klingons.</li>
+          <li><b>Aim, or not.</b> Set the spread to 0 and turn the course all the way round. Do the hits change?</li>
+          <li><b>Code or comment.</b> With spread 1, press <kbd>c</kbd>. Which Klingons are missed by the code but hit by the comment?</li>
+          <li><b>Lopsided.</b> With spread 1, the thin lines show where the code's cone ends. Why is one side wider than the other?</li>
+        </ul>
+        <p class="small">
+          In the game there can be several banks and more Klingons, and a Klingon whose power falls to 0 is destroyed. Checked by playing it in
+          the Scratch engine (<code>npm run check</code>): over 400 random volleys, in both modes, the distances, the order and every hit match
+          a copy of <code>phaser.c</code>'s formula.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt by Eric Allman, © 1980, 1993 The Regents of the University of California, BSD licence (see <code>ATTRIBUTION.md</code>).
+      The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the Scratch
+      Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

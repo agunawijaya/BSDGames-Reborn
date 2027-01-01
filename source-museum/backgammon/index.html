@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>backgammon · a guard that is never true · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 25 · <code>backgammon</code> (BSD, 1980)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>A guard that is never true</h1>
+        <p>
+          When the computer in <code>backgammon</code> weighs a move, one question it asks is: <i>how likely is one of my
+          lone checkers to be hit?</i> A lone checker is a <b>blot</b>. The function <code>canhit()</code> answers by filling
+          in a 6 × 6 table, one cell for every roll of two dice, and adding it up.
+        </p>
+        <p>
+          Half of that function never runs. It is guarded by an <code>if</code> whose condition can never be true, so
+          shots that need both dice are never counted. A blot 8 points away looks perfectly safe to the computer.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=backgammon">▶ Open in the block editor</a>
+          <a class="btn" href="backgammon.sb3" download>Download backgammon.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Direct shots.</b> If the blot is 1 to 6 points away, any roll with that number on either die hits it. In the
+            table that is a whole row and a whole column: 11 of the 36 rolls. <code>odds(d, 0)</code> marks them.</li>
+          <li><b>Combination shots.</b> Further away, the dice have to add up: 8 is 2 + 6, 3 + 5 or 4 + 4. The checker stops
+            on the way, so the point it stops on must not be held by the other side. <code>odds(k, d − k)</code> marks those
+            two cells.</li>
+          <li><b>Add it up.</b> <code>count()</code> adds every cell. The computer uses the total as a danger score.</li>
+        </ol>
+        <p class="why">
+          The combination loop sits behind <code>(j == b &amp;&amp; menstuck == 1) &amp;&amp; (j != b &amp;&amp; menstuck == 0)</code>.
+          <code>j</code> cannot both equal <code>b</code> and not equal it, so the whole condition is always false. The
+          author almost certainly meant <code>||</code>. One character, and the computer is blind to every shot over 6.
+          Compilers today warn about conditions like this; in 1980 nothing did.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>backgammon/common_source/odds.c</code>: <code>odds()</code> and most of <code>canhit()</code>.</p>
+          <pre><code>void
+odds(r1, r2, val)
+    int r1, r2, val;
+{
+    /* ... r1 == 0 clears the table ... */
+    r1--;
+    if (r2-- == 0) {
+        for (i = 0; i &lt; 6; i++) {
+            table[i][r1] += val;
+            table[r1][i] += val;
+        }
+    } else {
+        table[r2][r1] += val;
+        table[r1][r2] += val;
+    }
+}
+
+/* in canhit(), for each point j holding
+   the other side's men: */
+diff = abs(j - i);
+if (<mark>(j == b &amp;&amp; menstuck == 1) &amp;&amp;
+    (j != b &amp;&amp; menstuck == 0)</mark>)
+    for (k = 1; k &lt; diff; k++)
+        if (k &lt; 7 &amp;&amp; diff - k &lt; 7 &amp;&amp;
+            (board[i + a * k] * a &gt;= 0 ||
+             board[i + a * (diff - k)] &gt;= 0))
+            odds(k, diff - k, addon);
+if ((j == b || menstuck &lt; 2) &amp;&amp; diff &lt; 7)
+    odds(diff, 0, addon);</code></pre>
+          <p class="note">
+            <code>b</code> is the bar and <code>menstuck</code> how many men are on it. Note also the missing
+            <code>* a</code> in the second test: a second slip, hidden behind the first.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>how likely is the blot to be hit,
+from a checker d points away?
+
+    clear the 6 × 6 table
+    if d ≤ 6:
+        add 1 to every roll with a d
+        on either die (a row and a column)
+    if combinations are counted:
+        for k = 1 to d − 1:
+            if k ≤ 6 and d − k ≤ 6
+            and the checker can stop on its way:
+                add 1 to roll (k, d − k)
+                add 1 to roll (d − k, k)
+    danger = the sum of the table</code></pre>
+          <p class="note">
+            As written, "combinations are counted" is never true. Neither version knows doubles move four times, so 2-2
+            never reaches 8.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Counter's combination loop, behind the switch <i>fixed</i>.</p>
+          <pre class="blocks">if &lt;(fixed) = (1)&gt; then
+  set [k v] to (0)
+  repeat ((d) - (1))
+    change [k v] by (1)
+    if &lt;&lt;&lt;(k) &lt; (7)&gt; and &lt;((d) - (k)) &lt; (7)&gt;&gt; and &lt;&lt;(item (k) of [blocked v]) = (0)&gt; or &lt;(item ((d) - (k)) of [blocked v]) = (0)&gt;&gt;&gt; then
+      replace item ((((k) - (1)) * (6)) + ((d) - (k))) of [table v] with ((item ((((k) - (1)) * (6)) + ((d) - (k))) of [table v]) + (1))
+      replace item (((((d) - (k)) - (1)) * (6)) + (k)) of [table v] with ((item (((((d) - (k)) - (1)) * (6)) + (k)) of [table v]) + (1))
+    end
+  end
+end</pre>
+          <p class="note">
+            Scratch has no two-dimensional lists, so the 6 × 6 table is one list of 36: row r, column c is item
+            (r − 1) × 6 + c.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>←</kbd> / <kbd>→</kbd> move the blot nearer or further, <kbd>f</kbd> switches between the C as written and
+            fixed, <kbd>n</kbd> clears the blocks. Click a point between the two checkers to block it with one of the blot's own men.</li>
+          <li><b>See the blind spot.</b> At distance 8 the C says 0 of 36. Press <kbd>f</kbd>: 5 rolls hit. Why does <i>count()</i> say
+            10, not 5? (Look at which values of k give the same pair.)</li>
+          <li><b>Block the middle.</b> Fixed, at distance 8, click point 4. Which roll stops hitting, and why not 2-6?</li>
+          <li><b>Teach it doubles.</b> Add the rolls where the same number four times (or three, or twice) reaches the blot.</li>
+        </ul>
+        <p class="small">
+          In the game, each cell gets a weight (<code>addon</code>: how far the blot has come, plus 5 when the hitter stands on a strong
+          point or the bar), and the computer adds this danger over all its blots. Here every mark is worth 1 and there is one hitter.
+          Checked by playing it in the Scratch engine (<code>npm run check</code>): for every distance from 1 to 12 with random blocks,
+          as written and fixed, the table and the totals match a copy of <code>canhit()</code>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt by Alan Char, © 1980, 1993 The Regents of the University of California, BSD licence (see <code>ATTRIBUTION.md</code>).
+      The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the Scratch
+      Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

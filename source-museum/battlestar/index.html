@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>battlestar · finding a word without reading them all · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 30 · <code>battlestar</code> (BSD, 1983)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Finding a word without reading them all</h1>
+        <p>
+          <code>battlestar</code> is a text adventure: you type commands like <i>take the knife</i> and the game has to
+          understand every word. It knows 171 of them. Checking each typed word against all 171 would be slow on a
+          1983 computer shared by a whole lab.
+        </p>
+        <p>
+          So <code>parse.c</code> keeps its words in a <b>hash table</b>: 256 buckets, and a little formula that says which
+          bucket a word belongs in. To find a word, it looks in one bucket only, and never compares more than 4 words.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=battlestar">▶ Open in the block editor</a>
+          <a class="btn" href="battlestar.sb3" download>Download battlestar.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Hash.</b> Start at 0. For each letter, add its character code (k is 107), multiply by 81, and keep only the
+            low 8 bits (<code>&amp; 255</code>, the same as the remainder after dividing by 256). The result, 0 to 255, is the
+            bucket.</li>
+          <li><b>Install.</b> At the start, every word is hashed and put at the <i>front</i> of its bucket's chain. Words that land
+            in the same bucket (a <b>collision</b>) simply queue up.</li>
+          <li><b>Look up.</b> Hash the typed word, go to that one bucket and walk its chain, comparing. Found, or not a word.</li>
+        </ol>
+        <p class="why">
+          171 words in 256 buckets: 127 buckets hold something, most hold one word, and the longest chain is 4. That is the whole
+          trick of a hash table: spend a little arithmetic to skip almost all of the comparisons. Multiplying by 81 each time
+          mixes every letter into the result, so "tops" and "stop" land in different buckets.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>battlestar/parse.c</code>.</p>
+          <pre><code>#define HASHSIZE    256
+#define HASHMUL     81
+#define HASHMASK    (HASHSIZE - 1)
+
+static int
+hash(s)
+    const char *s;
+{
+    int hashval = 0;
+
+    while (*s) {
+        <mark>hashval += *s++;
+        hashval *= HASHMUL;
+        hashval &amp;= HASHMASK;</mark>
+    }
+    return hashval;
+}
+
+static struct wlist *
+lookup(s)
+    const char *s;
+{
+    struct wlist *wp;
+
+    for (wp = <mark>hashtab[hash(s)]</mark>; wp != NULL; wp = wp-&gt;next)
+        if (*s == *wp-&gt;string &amp;&amp; strcmp(s, wp-&gt;string) == 0)
+            return wp;
+    return NULL;
+}
+
+static void
+install(wp)
+    struct wlist *wp;
+{
+    int hashval;
+
+    if (lookup(wp-&gt;string) == NULL) {
+        hashval = hash(wp-&gt;string);
+        <mark>wp-&gt;next = hashtab[hashval];
+        hashtab[hashval] = wp;</mark>
+    } else
+        printf("Multiply defined %s.\n", wp-&gt;string);
+}</code></pre>
+          <p class="note">
+            <code>*s == *wp-&gt;string</code> compares the first letters before calling <code>strcmp()</code>: a cheap test that
+            usually settles it.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>hash(word):
+    h = 0
+    for each letter in word:
+        h = (h + code of letter) × 81
+        h = h mod 256
+    return h
+
+install(word):
+    if word is not already in the table:
+        b = hash(word)
+        put word at the front of bucket b
+
+look up(word):
+    for each w in bucket hash(word), in order:
+        if w = word: found it
+    not a word</code></pre>
+          <p class="note">
+            "mod 256" and "&amp; 255" are the same thing for numbers that are not negative: both keep the last 8 bits.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Parser's <i>hash word</i> block.</p>
+          <pre class="blocks">define hash word
+set [h v] to (0)
+set [i v] to (0)
+repeat until &lt;&lt;(i) &gt; ((length of (word)) - (1))&gt; or &lt;(letter ((i) + (1)) of (word)) = [ ]&gt;&gt;
+  change [i v] by (1)
+  set [code v] to (item (item # of (letter (i) of (word)) in [chars v]) of [codes v])
+  set [h v] to ((((h) + (code)) * (81)) mod (256))
+end</pre>
+          <p class="note">
+            Scratch cannot give the code of a letter, so it looks the letter up in a list of characters beside a list of their codes.
+            That list search is exactly the slow, one-by-one kind of search that the hash table exists to avoid.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>←</kbd> / <kbd>→</kbd> walk through the vocabulary word by word, <kbd>space</kbd> lets you type any word. The grid shows
+            the 256 buckets: the brighter, the longer its chain; the yellow ring is the bucket of the current word.</li>
+          <li><b>The long chain.</b> "shoes" takes 4 comparisons. Which words share its bucket, and which of them is found fastest?</li>
+          <li><b>Type nonsense.</b> Try <i>xyzzy</i>. How many comparisons does it take to be sure it is not a word?</li>
+          <li><b>A worse hash.</b> Change the 81 to 1, so the hash just adds up the letter codes. How long is the longest chain now?</li>
+        </ul>
+        <p class="small">
+          The words and their kinds are read from <code>battlestar/words.c</code>, in their original order. Checked by playing it in the Scratch
+          engine (<code>npm run check</code>): the table holds the same 256 chains as the C builds, every one of the 171 words is found with the same
+          number of comparisons, and typed words are lower-cased as <code>getcom()</code> does.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt by David Riggle, © 1983, 1993 The Regents of the University of California, BSD licence (see <code>ATTRIBUTION.md</code>).
+      The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the Scratch
+      Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

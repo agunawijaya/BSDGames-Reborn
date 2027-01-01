@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>canfield · counting round the corner · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 28 · <code>canfield</code> (BSD, 1980)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Counting round the corner</h1>
+        <p>
+          Canfield is a solitaire that was once played for money in a casino. You build four foundations up by suit and
+          four tableau piles down in alternating colours, as in most patience games, with one twist: the foundations do
+          not start at the Ace. They start at a <b>base card</b> dealt at random, and keep counting past the King:
+          … Q, K, A, 2 …
+        </p>
+        <p>
+          So "one higher" and "one lower" need care at the ends. <code>canfield.c</code> handles them with four small
+          functions that the whole game leans on.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=canfield">▶ Open in the block editor</a>
+          <a class="btn" href="canfield.sb3" download>Download canfield.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Ranks are numbers.</b> Ace is 1, Jack 11, Queen 12, King 13.</li>
+          <li><b>Onto a foundation:</b> <code>rankhigher()</code> and <code>samesuit()</code>. Same suit, and one higher, except
+            that on a King only an Ace will do.</li>
+          <li><b>Onto a tableau pile:</b> <code>ranklower()</code> and <code>diffcolor()</code>. One lower, except that under an
+            Ace only a King will do, and the other colour.</li>
+          <li><b>An empty foundation</b> takes only a base card. The game moves those up by itself (<code>fndbase()</code>).</li>
+        </ol>
+        <p class="why">
+          Counting round a circle is a job for <i>modular arithmetic</i>: one higher is (rank mod 13) + 1, and a King needs no
+          special case at all. The C spells the corner out with an <code>if</code> instead. Both are correct; the
+          <code>if</code> is easier to read, the formula is harder to get wrong when there are many corners (hours on a clock,
+          days of the week).
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>canfield/canfield/canfield.c</code>.</p>
+          <pre><code>bool
+ranklower(cp1, cp2)
+    const struct cardtype *cp1, *cp2;
+{
+    <mark>if (cp2-&gt;rank == Ace)
+        if (cp1-&gt;rank == King)
+            return (TRUE);
+        else
+            return (FALSE);</mark>
+    else if (cp1-&gt;rank + 1 == cp2-&gt;rank)
+        return (TRUE);
+    else
+        return (FALSE);
+}
+
+bool
+diffcolor(cp1, cp2)
+    const struct cardtype *cp1, *cp2;
+{
+    if (cp1-&gt;color == cp2-&gt;color)
+        return (FALSE);
+    else
+        return (TRUE);
+}
+
+bool
+rankhigher(cp, let)
+    const struct cardtype *cp;
+    int let;
+{
+    <mark>if (found[let]-&gt;rank == King)
+        if (cp-&gt;rank == Ace)
+            return(TRUE);
+        else
+            return(FALSE);</mark>
+    else if (cp-&gt;rank - 1 == found[let]-&gt;rank)
+        return(TRUE);
+    else
+        return(FALSE);
+}</code></pre>
+          <p class="note">
+            <code>movetofound()</code> tries the four foundations in turn and takes the first where <code>rankhigher()</code>
+            and <code>samesuit()</code> both say yes.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>may my card go on this foundation?
+    if the foundation is empty:
+        only if my card is the base card
+    if its top card is a King:
+        only if my card is an Ace
+    else:
+        only if my rank = its rank + 1
+    and only if it is the same suit
+
+may my card go on this tableau pile?
+    if its top card is an Ace:
+        only if my card is a King
+    else:
+        only if my rank + 1 = its rank
+    and only if the colours differ</code></pre>
+          <p class="note">
+            Hearts and diamonds are red; spades and clubs are black.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Judge's tableau test for pile k.</p>
+          <pre class="blocks">if &lt;(item (k) of [tab rank v]) = (1)&gt; then
+  set [ok v] to &lt;(rank) = (13)&gt;
+else
+  set [ok v] to &lt;((rank) + (1)) = (item (k) of [tab rank v])&gt;
+end
+set [ok v] to &lt;(ok) and &lt;not &lt;&lt;&lt;(suit) = (2)&gt; or &lt;(suit) = (3)&gt;&gt; = &lt;&lt;(item (k) of [tab suit v]) = (2)&gt; or &lt;(item (k) of [tab suit v]) = (3)&gt;&gt;&gt;&gt;&gt;
+replace item (k) of [tab ok v] with (ok)</pre>
+          <p class="note">
+            Comparing two yes/no answers with "=" asks "are both red, or both black?", and "not" turns that into diffcolor().
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>←</kbd> / <kbd>→</kbd> change the rank of your card (round the corner too), <kbd>↑</kbd> / <kbd>↓</kbd> its suit,
+            <kbd>n</kbd> deals a new table. A green tick means your card may go there.</li>
+          <li><b>Round the corner.</b> The Ace of hearts may go on the King of hearts. Step to the King: which tableau piles take it now?</li>
+          <li><b>Find the base.</b> Empty a foundation with a few new deals. Which card alone can start it?</li>
+          <li><b>Use a formula.</b> Replace the King test with one higher = (rank mod 13) + 1. Does every tick stay the same?</li>
+        </ul>
+        <p class="small">
+          In the game each foundation takes the suit of the base card that starts it; here foundation 1 is spades, 2 hearts, 3 diamonds
+          and 4 clubs, and the stock, talon and betting are left out. Checked by playing it in the Scratch engine (<code>npm run check</code>):
+          every one of the 52 cards on 60 random tables gets the same verdicts as the C functions.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt by Steve Levine, © 1980, 1993 The Regents of the University of California, BSD licence (see <code>ATTRIBUTION.md</code>).
+      The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the Scratch
+      Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

@@ -320,7 +320,7 @@
         "about": "bsdgames/battlestar/docs/about.md",
         "howToPlay": "bsdgames/battlestar/docs/how-to-play.md"
       },
-      "museum": null,
+      "museum": "source-museum/battlestar/index.html",
       "captures": [
         {
           "txt": "bsdgames/battlestar/media/01-start.txt",
@@ -573,7 +573,7 @@
         "about": "bsdgames/backgammon/docs/about.md",
         "howToPlay": "bsdgames/backgammon/docs/how-to-play.md"
       },
-      "museum": null,
+      "museum": "source-museum/backgammon/index.html",
       "captures": [
         {
           "txt": "bsdgames/backgammon/media/01-board.txt",
@@ -936,7 +936,7 @@
         "about": "bsdgames/monop/docs/about.md",
         "howToPlay": "bsdgames/monop/docs/how-to-play.md"
       },
-      "museum": null,
+      "museum": "source-museum/monop/index.html",
       "captures": [
         {
           "txt": "bsdgames/monop/media/01-players-prompt.txt",
@@ -1221,7 +1221,7 @@
         "about": "bsdgames/canfield/docs/about.md",
         "howToPlay": "bsdgames/canfield/docs/how-to-play.md"
       },
-      "museum": null,
+      "museum": "source-museum/canfield/index.html",
       "captures": [
         {
           "txt": "bsdgames/canfield/media/01-instructions-prompt.txt",
@@ -1643,7 +1643,7 @@
         "about": "bsdgames/mille/docs/about.md",
         "howToPlay": "bsdgames/mille/docs/how-to-play.md"
       },
-      "museum": null,
+      "museum": "source-museum/mille/index.html",
       "captures": [
         {
           "txt": "bsdgames/mille/media/01-board.txt",
@@ -3178,7 +3178,7 @@
         "about": "bsdgames/trek/docs/about.md",
         "howToPlay": "bsdgames/trek/docs/how-to-play.md"
       },
-      "museum": null,
+      "museum": "source-museum/trek/index.html",
       "captures": [
         {
           "txt": "bsdgames/trek/media/01-startup.txt",

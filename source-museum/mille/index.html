@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>mille · counting cards to choose a discard · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 26 · <code>mille</code> (BSD, 1982)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Counting cards to choose a discard</h1>
+        <p>
+          <code>mille</code> is a car race played with cards. You play hazards on your opponent (Out of Gas, Flat Tire,
+          Accident) and keep the matching repairs (Gasoline, Spare Tire, Repairs) for when they hit you. When the computer
+          cannot play, it has to throw a card away. Which one?
+        </p>
+        <p>
+          It counts cards, like a careful human. A Spare Tire is precious while Flat Tires are still in the deck, and
+          worthless once they have all gone by. <code>calcmove()</code> gives every card in its hand a number and throws
+          away the lowest.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=mille">▶ Open in the block editor</a>
+          <a class="btn" href="mille.sb3" download>Download mille.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Keep count.</b> Every card that is played or thrown away goes through <code>account()</code>, which adds it
+            to <code>Numseen[]</code>. <code>Numcards[]</code> says how many of each exist: 2 of each hazard, 6 of each repair.</li>
+          <li><b>Surplus is worth nothing.</b> If all the hazards have gone by, or the computer holds more repairs than there
+            are hazards left, that repair scores 0.</li>
+          <li><b>Otherwise,</b> it scores 2 × 6, plus the repairs already gone (those make the rest rarer), minus the hazards
+            already gone. Then it is divided by the square of how many copies are in hand.</li>
+          <li><b>Lowest goes.</b> On a tie, the last card with the lowest value is thrown away.</li>
+        </ol>
+        <p class="why">
+          The copies are the clever, slightly odd part. <code>count[card]</code> goes <i>down</i> as the loop walks through
+          the hand, so with two Gasolines the first is divided by 4 and the second by 1. Two identical cards get different
+          values, and the computer always throws away the first copy, never the last. It is a cheap way of saying
+          "one of these is enough".
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>mille/comp.c</code>: <code>calcmove()</code>, the repair cards, and the discard at the end.</p>
+          <pre><code>case C_REPAIRS: case C_SPARE: case C_GAS:
+    safe = safety(card) - S_CONV;
+    oppos = opposite(card);
+    if (pp-&gt;safety[safe] != S_UNKNOWN)
+        *value = (pp-&gt;safety[safe] ==
+                  S_PLAYED ? -1 : 1);
+    else if (pp-&gt;battle != oppos
+        &amp;&amp; (<mark>Numseen[oppos] == Numcards[oppos] ||
+            Numseen[oppos] + count[card] &gt;
+            Numcards[oppos]</mark>)) {
+        *value = 0;
+        --count[card];
+    }
+    else {
+repair:
+        <mark>*value = Numcards[oppos] * 6;
+        *value += Numseen[card] -
+                  Numseen[oppos];
+        if (!cango)
+            *value /= (count[card]*count[card]);
+        count[card]--;</mark>
+    }
+    break;
+/* ... */
+if (*value &lt;= curmin) {
+    nummin = i;
+    curmin = *value;
+}
+/* ... */
+Movetype = M_DISCARD;
+Card_no = nummin;</code></pre>
+          <p class="note">
+            <code>oppos</code> is the hazard a repair cures. <code>cango</code> is the number of cards it could play: here 0.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>the computer cannot play, so it discards:
+
+    copies[r] = how many of repair r are in hand
+    for each card in the hand, left to right:
+        h = the hazard this repair cures
+        if all of h have gone by, or
+           copies[r] + h gone > 2:
+            worth = 0
+        else:
+            worth = 2 × 6 + (r gone) − (h gone)
+            worth = worth div (copies[r] × copies[r])
+        copies[r] = copies[r] − 1
+    throw away the last card with
+    the lowest worth</code></pre>
+          <p class="note">
+            "div" is whole-number division, as in C: 13 div 4 = 3.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Computer's valuation loop; <i>left</i> is the working copy of <i>count</i>.</p>
+          <pre class="blocks">repeat (5)
+  change [i v] by (1)
+  set [t v] to (item (i) of [hand v])
+  if &lt;&lt;(item (t) of [seen hazard v]) = (2)&gt; or &lt;((item (t) of [seen hazard v]) + (item (t) of [left v])) &gt; (2)&gt;&gt; then
+    replace item (i) of [value v] with (0)
+  else
+    replace item (i) of [value v] with ([floor v] of ((((12) + (item (t) of [seen repair v])) - (item (t) of [seen hazard v])) / ((item (t) of [left v]) * (item (t) of [left v]))))
+  end
+  replace item (t) of [left v] with ((item (t) of [left v]) - (1))
+  if &lt;not &lt;(item (i) of [value v]) &gt; (curmin)&gt;&gt; then
+    set [nummin v] to (i)
+    set [curmin v] to (item (i) of [value v])
+  end
+end</pre>
+          <p class="note">
+            "not &gt;" is Scratch's way of writing ≤, which is what makes the last of several equal cards the one to go.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> change how many Out of Gas, Flat Tire and Accident cards have gone by, <kbd>space</kbd>
+            makes the computer throw away the marked card and draw another, <kbd>d</kbd> deals a new hand.</li>
+          <li><b>Two of a kind.</b> Look at the two Gasolines: 3 and 13. Swap them in your head. Which one would be thrown away now?</li>
+          <li><b>Make it run out.</b> Press <kbd>3</kbd> until both Accidents have gone by. What happens to the Repairs card, and why is
+            that the right thing to throw away?</li>
+          <li><b>Change the rule.</b> Divide by copies instead of copies squared. Does the computer still prefer to keep one of each?</li>
+        </ul>
+        <p class="small">
+          In the game the hand has 7 cards of every kind, and hazards, miles and safeties each have their own rules in the same
+          <code>switch</code>. This exhibit keeps only the repair cards of a computer that cannot move, with no safeties played.
+          Checked by playing it in the Scratch engine (<code>npm run check</code>): over 400 random hands and card counts, every value and
+          the discarded card match a copy of <code>calcmove()</code>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt by Ken Arnold, © 1982, 1993 The Regents of the University of California, BSD licence (see <code>ATTRIBUTION.md</code>).
+      The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the Scratch
+      Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

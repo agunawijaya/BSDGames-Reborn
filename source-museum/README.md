@@ -35,6 +35,12 @@ idea from the 1980s Berkeley code and shows it three ways, side by side:
 | [`gomoku/`](./gomoku/) | every five in a row, counted (frames, a best move for each side, block only if needed) | done |
 | [`tetris/`](./tetris/) | 19 shapes and a wall that does the checking (a one-list board with walls; rotation by table) | done |
 | [`atc/`](./atc/) | atc (Collisions in three dimensions) | done |
+| [`backgammon/`](./backgammon/) | backgammon (A guard that is never true) | done |
+| [`mille/`](./mille/) | mille (Counting cards to choose a discard) | done |
+| [`monop/`](./monop/) | monop (One question, three kinds of answer) | done |
+| [`canfield/`](./canfield/) | canfield (Counting round the corner) | done |
+| [`trek/`](./trek/) | trek (The comment and the code disagree) | done |
+| [`battlestar/`](./battlestar/) | battlestar (Finding a word without reading them all) | done |
 
 ## Run it
 
