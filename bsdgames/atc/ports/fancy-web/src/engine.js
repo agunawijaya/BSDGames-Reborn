@@ -166,10 +166,16 @@ export function spawnPlane(game, eventSink = null) {
   for (let retry = 0; retry < 32; retry++) {
     const cand = origins[Math.floor(rng() * origins.length)];
     if (cand.type === dest.type && cand.idx === dest.idx) continue;
-    const tooClose = game.air.some(p =>
-      Math.abs(p.xpos - cand.x) <= 4 && Math.abs(p.ypos - cand.y) <= 4
-    );
-    if (tooClose) continue;
+    // Same as update.c's too_close(p1, &p, 4): only a plane entering through an exit is checked,
+    // and the check counts altitude too (it comes in at 7). Airport starts wait on the ground.
+    if (cand.type === FEATURE.EXIT) {
+      const tooClose = game.air.some(p =>
+        Math.abs(p.altitude - 7) <= 4 &&
+        Math.abs(p.xpos - cand.x) <= 4 &&
+        Math.abs(p.ypos - cand.y) <= 4
+      );
+      if (tooClose) continue;
+    }
     origin = cand;
     break;
   }
@@ -353,8 +359,9 @@ export function tick(game) {
     // direction change (unless delayed)
     if (!p.delayed) {
       if (p.newDir === MAXDIR) {
-        // circle: shift dir by +2 each tick (right circle)
-        p.dir = (p.dir + 2) % MAXDIR;
+        // circle: update.c computes MAXDIR - dir and clamps it to 2, so heading 7 turns only
+        // one step (to 0) and every other heading turns two
+        p.dir = (p.dir + Math.min(2, MAXDIR - p.dir)) % MAXDIR;
       } else {
         const delta = clampDirDelta(p.dir, p.newDir);
         p.dir = ((p.dir + delta) % MAXDIR + MAXDIR) % MAXDIR;
@@ -370,10 +377,11 @@ export function tick(game) {
     if (p.delayed && p.delayedBeaconNo >= 0) {
       const bc = pf.beacons[p.delayedBeaconNo];
       if (bc && p.xpos === bc.x && p.ypos === bc.y) {
+        const beaconNo = p.delayedBeaconNo;
         p.delayed = false;
         p.delayedBeaconNo = -1;
         if (p.status === STATUS.UNMARKED) p.status = STATUS.MARKED;
-        events.push({ type: 'beacon', plane: p.letter, beacon: p.delayedBeaconNo });
+        events.push({ type: 'beacon', plane: p.letter, beacon: beaconNo });
       }
     }
 
