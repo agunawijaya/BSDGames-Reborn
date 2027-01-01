@@ -41,7 +41,7 @@ idea from the 1980s Berkeley code and shows it three ways, side by side:
 ```bash
 cd source-museum
 npm install            # scratchblocks, React 16 for the editor, the Scratch VM for checks
-npm run editor:fetch   # the block editor runtime (about 80 MB) into editor/vendor/, git-ignored
+npm run editor:fetch   # only to refresh the block editor: it is already in the repo (editor/vendor/)
 npm run serve          # http://localhost:5310/
 ```
 

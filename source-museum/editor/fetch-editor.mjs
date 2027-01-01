@@ -1,4 +1,5 @@
-// Puts the block editor's runtime into editor/vendor/ (git-ignored; about 60 MB).
+// Refreshes the block editor's runtime in editor/vendor/ (about 80 MB). It is committed to the repo,
+// so this is only needed to re-fetch it.
 //
 //   npm run editor:fetch
 //
