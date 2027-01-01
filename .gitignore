@@ -30,3 +30,7 @@ node_modules/
 # per developer machine, not part of the public repo)
 build_*.sh
 compile_*.sh
+
+# Source museum: the block editor runtime is fetched by npm run editor:fetch (about 80 MB)
+source-museum/editor/vendor/
+source-museum/editor/static/

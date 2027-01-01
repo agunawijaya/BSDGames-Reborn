@@ -17,12 +17,12 @@
   ],
   "counts": {
     "total": 43,
-    "playable": 17,
-    "comingSoon": 9,
-    "notPlanned": 17,
+    "playable": 33,
+    "comingSoon": 2,
+    "notPlanned": 8,
     "bundleProposed": 0,
-    "ports": 20,
-    "releasedPorts": 20
+    "ports": 36,
+    "releasedPorts": 36
   },
   "categories": [
     {
@@ -545,13 +545,13 @@
         },
         "owner": "AntiGravity & Agun",
         "complexity": "M",
-        "notes": "30 checkers; doubling cube; teachgammon; odds engine"
+        "notes": "30 checkers; doubling cube; teachgammon; odds engine · reborn port copied from /usr/games Reborn 2027-01-01 (see Port Tracking)."
       },
       "complexity": "M",
       "owner": "AntiGravity & Agun",
-      "state": "coming-soon",
+      "state": "playable",
       "triage": {
-        "outcome": "PORT",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "A complete board game with an AI and a tutor mode; hot-seat play is natural in a browser.",
         "criteria": {
@@ -583,8 +583,48 @@
           "png": null
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Homeward",
+          "style": "reborn",
+          "path": "bsdgames/backgammon/ports/reborn/",
+          "entry": "bsdgames/backgammon/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/backgammon/ports/reborn/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "Canvas 2D",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · Canvas 2D · Vite build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/backgammon/ports/reborn/media/home-cafe.webp",
+            "bsdgames/backgammon/ports/reborn/media/home-study.webp",
+            "bsdgames/backgammon/ports/reborn/media/play-cafe.webp",
+            "bsdgames/backgammon/ports/reborn/media/play-study.webp",
+            "bsdgames/backgammon/ports/reborn/media/roll-cafe.webp",
+            "bsdgames/backgammon/ports/reborn/media/roll-study.webp"
+          ],
+          "hero": "bsdgames/backgammon/ports/reborn/media/home-cafe.webp",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/backgammon"
     },
     {
@@ -613,13 +653,13 @@
         },
         "owner": "Agun (Kimi)",
         "complexity": "S",
-        "notes": "Docs done; ready to implement (ADR-005 accepted)"
+        "notes": "Docs done; ready to implement (ADR-005 accepted) · reborn port copied from /usr/games Reborn 2027-01-01 (see Port Tracking)."
       },
       "complexity": "S",
       "owner": "Agun (Kimi)",
-      "state": "coming-soon",
+      "state": "playable",
       "triage": {
-        "outcome": "PORT",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Dots and Boxes with human/computer seats in any combination; a tidy two-player game.",
         "criteria": {
@@ -651,8 +691,85 @@
           "png": "bsdgames/dab/media/03-gameover.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Double Cross",
+          "style": "reborn",
+          "path": "bsdgames/dab/ports/reborn/",
+          "entry": "bsdgames/dab/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/dab/ports/reborn/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "Canvas 2D",
+            "SVG",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · Canvas 2D · SVG · Vite build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/dab/ports/reborn/media/double-cross-cascade-dark-1920.webp",
+            "bsdgames/dab/ports/reborn/media/double-cross-cascade-light-1920.webp",
+            "bsdgames/dab/ports/reborn/media/double-cross-chalk-1280.webp",
+            "bsdgames/dab/ports/reborn/media/double-cross-chalk-1920.webp",
+            "bsdgames/dab/ports/reborn/media/double-cross-neon-1280.webp",
+            "bsdgames/dab/ports/reborn/media/double-cross-neon-1920.webp",
+            "bsdgames/dab/ports/reborn/media/intro-chalk-1280.webp",
+            "bsdgames/dab/ports/reborn/media/intro-chalk-1920.webp",
+            "bsdgames/dab/ports/reborn/media/intro-neon-1280.webp",
+            "bsdgames/dab/ports/reborn/media/intro-neon-1920.webp",
+            "bsdgames/dab/ports/reborn/media/ladder-chalk-1280.webp",
+            "bsdgames/dab/ports/reborn/media/ladder-chalk-1920.webp",
+            "bsdgames/dab/ports/reborn/media/ladder-neon-1280.webp",
+            "bsdgames/dab/ports/reborn/media/ladder-neon-1920.webp",
+            "bsdgames/dab/ports/reborn/media/midgame-chain-lens-dark-1920.webp",
+            "bsdgames/dab/ports/reborn/media/midgame-chain-lens-light-1920.webp",
+            "bsdgames/dab/ports/reborn/media/play-chalk-1280.webp",
+            "bsdgames/dab/ports/reborn/media/play-chalk-1920.webp",
+            "bsdgames/dab/ports/reborn/media/play-neon-1280.webp",
+            "bsdgames/dab/ports/reborn/media/play-neon-1920.webp",
+            "bsdgames/dab/ports/reborn/media/puzzle-chalk-1280.webp",
+            "bsdgames/dab/ports/reborn/media/puzzle-chalk-1920.webp",
+            "bsdgames/dab/ports/reborn/media/puzzle-neon-1280.webp",
+            "bsdgames/dab/ports/reborn/media/puzzle-neon-1920.webp",
+            "bsdgames/dab/ports/reborn/media/puzzles-chalk-1280.webp",
+            "bsdgames/dab/ports/reborn/media/puzzles-chalk-1920.webp",
+            "bsdgames/dab/ports/reborn/media/puzzles-neon-1280.webp",
+            "bsdgames/dab/ports/reborn/media/puzzles-neon-1920.webp",
+            "bsdgames/dab/ports/reborn/media/results-chalk-1280.webp",
+            "bsdgames/dab/ports/reborn/media/results-chalk-1920.webp",
+            "bsdgames/dab/ports/reborn/media/results-neon-1280.webp",
+            "bsdgames/dab/ports/reborn/media/results-neon-1920.webp",
+            "bsdgames/dab/ports/reborn/media/title-chalk-1280.webp",
+            "bsdgames/dab/ports/reborn/media/title-chalk-1920.webp",
+            "bsdgames/dab/ports/reborn/media/title-neon-1280.webp",
+            "bsdgames/dab/ports/reborn/media/title-neon-1920.webp",
+            "bsdgames/dab/ports/reborn/media/tutorial-chalk-1280.webp",
+            "bsdgames/dab/ports/reborn/media/tutorial-chalk-1920.webp",
+            "bsdgames/dab/ports/reborn/media/tutorial-neon-1280.webp",
+            "bsdgames/dab/ports/reborn/media/tutorial-neon-1920.webp",
+            "bsdgames/dab/ports/reborn/media/tutorial-the-double-cross-dark-1920.webp",
+            "bsdgames/dab/ports/reborn/media/tutorial-the-double-cross-light-1920.webp"
+          ],
+          "hero": "bsdgames/dab/ports/reborn/media/double-cross-cascade-dark-1920.webp",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/dab"
     },
     {
@@ -788,13 +905,13 @@
         },
         "owner": "Agun (Claude)",
         "complexity": "M",
-        "notes": "Docs done; ready to implement (ADR-005 accepted). Hot-seat 2–9 players (trademark rename required)"
+        "notes": "Docs done; ready to implement (ADR-005 accepted). Hot-seat 2–9 players (trademark rename required) · reborn port copied from /usr/games Reborn 2027-01-01 (see Port Tracking)."
       },
       "complexity": "M",
       "owner": "Agun (Claude)",
-      "state": "coming-soon",
+      "state": "playable",
       "triage": {
-        "outcome": "PORT",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Hot-seat property trading for 2–9 players; needs a trademark-safe rename, not a Unix host.",
         "criteria": {
@@ -842,8 +959,92 @@
           "png": "bsdgames/monop/media/07-holdings.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Deeds & Dice",
+          "style": "reborn",
+          "path": "bsdgames/monop/ports/reborn/",
+          "entry": "bsdgames/monop/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/monop/ports/reborn/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "Three.js",
+            "Canvas 2D",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · Three.js · Canvas 2D · Vite build",
+          "webgl": true,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/monop/ports/reborn/media/01-menu.webp",
+            "bsdgames/monop/ports/reborn/media/02-table-with-coach-heat.webp",
+            "bsdgames/monop/ports/reborn/media/03-first-landmark.webp",
+            "bsdgames/monop/ports/reborn/media/04-trade-offer.webp",
+            "bsdgames/monop/ports/reborn/media/05-counter-offer.webp",
+            "bsdgames/monop/ports/reborn/media/06-buy-or-auction.webp",
+            "bsdgames/monop/ports/reborn/media/07-auction.webp",
+            "bsdgames/monop/ports/reborn/media/08-recap.webp",
+            "bsdgames/monop/ports/reborn/media/09-table-night.webp",
+            "bsdgames/monop/ports/reborn/media/10-first-landmark-night.webp",
+            "bsdgames/monop/ports/reborn/media/career-dark.webp",
+            "bsdgames/monop/ports/reborn/media/career-light.webp",
+            "bsdgames/monop/ports/reborn/media/colony-first-landmark-dark-1920.webp",
+            "bsdgames/monop/ports/reborn/media/colony-first-landmark-light-1920.webp",
+            "bsdgames/monop/ports/reborn/media/colony-mid-game-dark-1920.webp",
+            "bsdgames/monop/ports/reborn/media/colony-mid-game-light-1920.webp",
+            "bsdgames/monop/ports/reborn/media/daily-dark.webp",
+            "bsdgames/monop/ports/reborn/media/daily-light.webp",
+            "bsdgames/monop/ports/reborn/media/district-complete-dark.webp",
+            "bsdgames/monop/ports/reborn/media/district-complete-light.webp",
+            "bsdgames/monop/ports/reborn/media/final-reckoning-colony-dark.webp",
+            "bsdgames/monop/ports/reborn/media/hall-demo.webp",
+            "bsdgames/monop/ports/reborn/media/harbour-first-landmark-dark-1920.webp",
+            "bsdgames/monop/ports/reborn/media/harbour-first-landmark-light-1920.webp",
+            "bsdgames/monop/ports/reborn/media/harbour-mid-game-dark-1920.webp",
+            "bsdgames/monop/ports/reborn/media/harbour-mid-game-light-1920.webp",
+            "bsdgames/monop/ports/reborn/media/harbour-shower-dark.webp",
+            "bsdgames/monop/ports/reborn/media/harbour-shower-light.webp",
+            "bsdgames/monop/ports/reborn/media/harbour-trade-counter-dark-1920.webp",
+            "bsdgames/monop/ports/reborn/media/harbour-trade-counter-light-1920.webp",
+            "bsdgames/monop/ports/reborn/media/how-to-play-dark.webp",
+            "bsdgames/monop/ports/reborn/media/how-to-play-light.webp",
+            "bsdgames/monop/ports/reborn/media/map-view-1280.webp",
+            "bsdgames/monop/ports/reborn/media/map-view-dark.webp",
+            "bsdgames/monop/ports/reborn/media/map-view-light.webp",
+            "bsdgames/monop/ports/reborn/media/menu-dark.webp",
+            "bsdgames/monop/ports/reborn/media/menu-light.webp",
+            "bsdgames/monop/ports/reborn/media/new-game-dark.webp",
+            "bsdgames/monop/ports/reborn/media/new-game-light.webp",
+            "bsdgames/monop/ports/reborn/media/popup-first-landmark-dark-1920.webp",
+            "bsdgames/monop/ports/reborn/media/popup-first-landmark-light-1920.webp",
+            "bsdgames/monop/ports/reborn/media/popup-mid-game-dark-1920.webp",
+            "bsdgames/monop/ports/reborn/media/popup-mid-game-light-1920.webp",
+            "bsdgames/monop/ports/reborn/media/poster-dark.webp",
+            "bsdgames/monop/ports/reborn/media/poster-light.webp",
+            "bsdgames/monop/ports/reborn/media/scenarios-dark.webp",
+            "bsdgames/monop/ports/reborn/media/scenarios-light.webp",
+            "bsdgames/monop/ports/reborn/media/settings-dark.webp",
+            "bsdgames/monop/ports/reborn/media/settings-light.webp"
+          ],
+          "hero": "bsdgames/monop/ports/reborn/media/01-menu.webp",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/monop"
     },
     {
@@ -933,18 +1134,14 @@
           "webgl": true,
           "zeroRaster": true,
           "screenshots": [
-            "bsdgames/sail/ports/fancy-web/media/00-title.png",
-            "bsdgames/sail/ports/fancy-web/media/01-calm-sea.png",
-            "bsdgames/sail/ports/fancy-web/media/02-rough-sea.png",
-            "bsdgames/sail/ports/fancy-web/media/03-broadside.png",
-            "bsdgames/sail/ports/fancy-web/media/04-damaged-ship.png",
-            "bsdgames/sail/ports/fancy-web/media/05-tactical.png",
-            "bsdgames/sail/ports/fancy-web/media/06-storm.png",
-            "bsdgames/sail/ports/fancy-web/media/07-command.png",
-            "bsdgames/sail/ports/fancy-web/media/08-night.png",
-            "bsdgames/sail/ports/fancy-web/media/09-lake.png"
+            "bsdgames/sail/ports/fancy-web/media/damage-1280.webp",
+            "bsdgames/sail/ports/fancy-web/media/play-1280.webp",
+            "bsdgames/sail/ports/fancy-web/media/report-1280.webp",
+            "bsdgames/sail/ports/fancy-web/media/service-1280.webp",
+            "bsdgames/sail/ports/fancy-web/media/signature-1280.webp",
+            "bsdgames/sail/ports/fancy-web/media/title-1280.webp"
           ],
-          "hero": "bsdgames/sail/ports/fancy-web/media/01-calm-sea.png",
+          "hero": "bsdgames/sail/ports/fancy-web/media/damage-1280.webp",
           "license": "MIT",
           "status": {
             "emoji": "🟢",
@@ -1106,13 +1303,13 @@
         },
         "owner": "AntiGravity & Agun",
         "complexity": "M",
-        "notes": "Card game; curses pegboard; AI heuristics"
+        "notes": "Card game; curses pegboard; AI heuristics · reborn port copied from /usr/games Reborn 2027-01-01 (see Port Tracking)."
       },
       "complexity": "M",
       "owner": "AntiGravity & Agun",
-      "state": "coming-soon",
+      "state": "playable",
       "triage": {
-        "outcome": "PORT",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Cribbage against the 1980 computer opponent, with the pegboard as the visual centrepiece.",
         "criteria": {
@@ -1144,8 +1341,101 @@
           "png": null
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Fifteen-Two",
+          "style": "reborn",
+          "path": "bsdgames/cribbage/ports/reborn/",
+          "entry": "bsdgames/cribbage/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/cribbage/ports/reborn/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "Canvas 2D",
+            "SVG",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · Canvas 2D · SVG · Vite build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/cribbage/ports/reborn/media/claim-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/claim-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/claim-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/claim-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/count-fireside.webp",
+            "bsdgames/cribbage/ports/reborn/media/count-porch.webp",
+            "bsdgames/cribbage/ports/reborn/media/counting-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/counting-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/counting-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/counting-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/daily-discard-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/daily-discard-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/daily-discard-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/daily-discard-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/daily-verdict-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/daily-verdict-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/daily-verdict-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/daily-verdict-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/game-menu-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/game-menu-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/game-menu-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/game-menu-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/hand-records-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/hand-records-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/hand-records-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/hand-records-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/how-to-play-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/how-to-play-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/how-to-play-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/how-to-play-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/lay-away-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/lay-away-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/lay-away-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/lay-away-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/new-game-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/new-game-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/new-game-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/new-game-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/perfect-fireside.webp",
+            "bsdgames/cribbage/ports/reborn/media/perfect-porch.webp",
+            "bsdgames/cribbage/ports/reborn/media/play-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/play-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/play-fireside.webp",
+            "bsdgames/cribbage/ports/reborn/media/play-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/play-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/play-porch.webp",
+            "bsdgames/cribbage/ports/reborn/media/results-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/results-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/results-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/results-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/skunk-stamp-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/skunk-stamp-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/skunk-stamp-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/skunk-stamp-porch-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/trainer-fireside-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/trainer-fireside-1920.webp",
+            "bsdgames/cribbage/ports/reborn/media/trainer-porch-1280.webp",
+            "bsdgames/cribbage/ports/reborn/media/trainer-porch-1920.webp"
+          ],
+          "hero": "bsdgames/cribbage/ports/reborn/media/claim-fireside-1280.webp",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/cribbage"
     },
     {
@@ -1174,13 +1464,13 @@
         },
         "owner": "Agun (Kimi)",
         "complexity": "S",
-        "notes": "Docs done; ready to implement (ADR-005 accepted)"
+        "notes": "Docs done; ready to implement (ADR-005 accepted) · reborn port copied from /usr/games Reborn 2027-01-01 (see Port Tracking)."
       },
       "complexity": "S",
       "owner": "Agun (Kimi)",
-      "state": "coming-soon",
+      "state": "playable",
       "triage": {
-        "outcome": "PORT",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Go Fish against the computer; small, friendly, and complete.",
         "criteria": {
@@ -1212,8 +1502,83 @@
           "png": "bsdgames/fish/media/03-gameover.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Gone Fishing",
+          "style": "reborn",
+          "path": "bsdgames/fish/ports/reborn/",
+          "entry": "bsdgames/fish/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/fish/ports/reborn/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "Canvas 2D",
+            "SVG",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · Canvas 2D · SVG · Vite build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/fish/ports/reborn/media/album-firefly-1280.webp",
+            "bsdgames/fish/ports/reborn/media/album-firefly-1920.webp",
+            "bsdgames/fish/ports/reborn/media/album-morning-1280.webp",
+            "bsdgames/fish/ports/reborn/media/album-morning-1920.webp",
+            "bsdgames/fish/ports/reborn/media/book-to-fish-firefly.webp",
+            "bsdgames/fish/ports/reborn/media/book-to-fish-morning.webp",
+            "bsdgames/fish/ports/reborn/media/cast-and-reel-firefly.webp",
+            "bsdgames/fish/ports/reborn/media/cast-and-reel-morning.webp",
+            "bsdgames/fish/ports/reborn/media/daily-pond-firefly-1280.webp",
+            "bsdgames/fish/ports/reborn/media/daily-pond-firefly-1920.webp",
+            "bsdgames/fish/ports/reborn/media/daily-pond-morning-1280.webp",
+            "bsdgames/fish/ports/reborn/media/daily-pond-morning-1920.webp",
+            "bsdgames/fish/ports/reborn/media/game-menu-firefly-1280.webp",
+            "bsdgames/fish/ports/reborn/media/game-menu-firefly-1920.webp",
+            "bsdgames/fish/ports/reborn/media/game-menu-morning-1280.webp",
+            "bsdgames/fish/ports/reborn/media/game-menu-morning-1920.webp",
+            "bsdgames/fish/ports/reborn/media/golden-fish-firefly.webp",
+            "bsdgames/fish/ports/reborn/media/golden-fish-morning.webp",
+            "bsdgames/fish/ports/reborn/media/how-to-play-firefly-1280.webp",
+            "bsdgames/fish/ports/reborn/media/how-to-play-firefly-1920.webp",
+            "bsdgames/fish/ports/reborn/media/how-to-play-morning-1280.webp",
+            "bsdgames/fish/ports/reborn/media/how-to-play-morning-1920.webp",
+            "bsdgames/fish/ports/reborn/media/midgame-firefly.webp",
+            "bsdgames/fish/ports/reborn/media/midgame-morning.webp",
+            "bsdgames/fish/ports/reborn/media/play-firefly-1280.webp",
+            "bsdgames/fish/ports/reborn/media/play-firefly-1920.webp",
+            "bsdgames/fish/ports/reborn/media/play-morning-1280.webp",
+            "bsdgames/fish/ports/reborn/media/play-morning-1920.webp",
+            "bsdgames/fish/ports/reborn/media/quick-game-firefly-1280.webp",
+            "bsdgames/fish/ports/reborn/media/quick-game-firefly-1920.webp",
+            "bsdgames/fish/ports/reborn/media/quick-game-morning-1280.webp",
+            "bsdgames/fish/ports/reborn/media/quick-game-morning-1920.webp",
+            "bsdgames/fish/ports/reborn/media/results-firefly-1280.webp",
+            "bsdgames/fish/ports/reborn/media/results-firefly-1920.webp",
+            "bsdgames/fish/ports/reborn/media/results-morning-1280.webp",
+            "bsdgames/fish/ports/reborn/media/results-morning-1920.webp",
+            "bsdgames/fish/ports/reborn/media/tournament-firefly-1280.webp",
+            "bsdgames/fish/ports/reborn/media/tournament-firefly-1920.webp",
+            "bsdgames/fish/ports/reborn/media/tournament-morning-1280.webp",
+            "bsdgames/fish/ports/reborn/media/tournament-morning-1920.webp"
+          ],
+          "hero": "bsdgames/fish/ports/reborn/media/album-firefly-1280.webp",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/fish"
     },
     {
@@ -1242,13 +1607,13 @@
         },
         "owner": "AntiGravity & Agun",
         "complexity": "M",
-        "notes": "Mille Bornes 101-card race; curses multi-window; AI"
+        "notes": "Mille Bornes 101-card race; curses multi-window; AI · reborn port copied from /usr/games Reborn 2027-01-01 (see Port Tracking)."
       },
       "complexity": "M",
       "owner": "AntiGravity & Agun",
-      "state": "coming-soon",
+      "state": "playable",
       "triage": {
-        "outcome": "PORT",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Mille Bornes, the French road-race card game, with curses windows that become a table.",
         "criteria": {
@@ -1280,8 +1645,104 @@
           "png": null
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Detour",
+          "style": "reborn",
+          "path": "bsdgames/mille/ports/reborn/",
+          "entry": "bsdgames/mille/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/mille/ports/reborn/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "Canvas 2D",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · Canvas 2D · Vite build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/mille/ports/reborn/media/blocked-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/blocked-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/blocked-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/blocked-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/coup-day.webp",
+            "bsdgames/mille/ports/reborn/media/coup-night.webp",
+            "bsdgames/mille/ports/reborn/media/coup-prompt-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/coup-prompt-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/coup-prompt-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/coup-prompt-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/coup-slam-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/coup-slam-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/coup-slam-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/coup-slam-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/daily-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/daily-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/daily-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/daily-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/extension-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/extension-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/extension-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/extension-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/help-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/help-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/help-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/help-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/journal-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/journal-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/journal-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/journal-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/midhand-day.webp",
+            "bsdgames/mille/ports/reborn/media/midhand-night.webp",
+            "bsdgames/mille/ports/reborn/media/options-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/options-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/options-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/options-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/results-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/results-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/results-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/results-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/setup-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/setup-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/setup-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/setup-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/sheet-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/sheet-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/sheet-day.webp",
+            "bsdgames/mille/ports/reborn/media/sheet-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/sheet-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/sheet-night.webp",
+            "bsdgames/mille/ports/reborn/media/table-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/table-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/table-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/table-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/teams-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/teams-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/teams-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/teams-night-1920.webp",
+            "bsdgames/mille/ports/reborn/media/title-day-1280.webp",
+            "bsdgames/mille/ports/reborn/media/title-day-1920.webp",
+            "bsdgames/mille/ports/reborn/media/title-night-1280.webp",
+            "bsdgames/mille/ports/reborn/media/title-night-1920.webp"
+          ],
+          "hero": "bsdgames/mille/ports/reborn/media/blocked-day-1280.webp",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/mille"
     },
     {
@@ -1310,13 +1771,13 @@
         },
         "owner": "Agun (Kimi)",
         "complexity": "XS",
-        "notes": "Docs-only; port skipped by ADR arithmetic-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+        "notes": "Skip ADR superseded 2027-01-01: played in Number Sprint, the reborn port copied from /usr/games Reborn (arithmetic/ports/reborn)."
       },
       "complexity": "XS",
       "owner": "Agun (Kimi)",
-      "state": "not-planned",
+      "state": "playable",
       "triage": {
-        "outcome": "NOT PLANNED",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "A timed arithmetic drill; its one clever idea — asking the problems you miss more often — is documented in its canonical docs. (Owner's decision, 2026-09-26.)",
         "criteria": {
@@ -1327,12 +1788,7 @@
           "history": "Low"
         }
       },
-      "notPlanned": {
-        "confirmed": true,
-        "reason": "A timed arithmetic drill; its one clever idea — asking the problems you miss more often — is documented in its canonical docs. (Owner's decision, 2026-09-26.)",
-        "link": "bsdgames/arithmetic/docs/decisions/arithmetic-001-skip-port.md",
-        "linkLabel": "ADR arithmetic-001"
-      },
+      "notPlanned": null,
       "bundle": null,
       "docs": {
         "readme": "bsdgames/arithmetic/README.md",
@@ -1353,8 +1809,102 @@
           "png": "bsdgames/arithmetic/media/03-gameover.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Number Sprint",
+          "style": "reborn",
+          "path": "bsdgames/arithmetic/ports/reborn/",
+          "entry": "bsdgames/arithmetic/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/arithmetic/ports/reborn/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "Canvas 2D",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · Canvas 2D · Vite build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/arithmetic/ports/reborn/media/album-atom-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/album-atom-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/album-sprint-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/album-sprint-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/daily-results-atom-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/daily-results-atom-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/daily-results-sprint-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/daily-results-sprint-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/game-menu-daily-atom-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/game-menu-daily-atom-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/game-menu-daily-sprint-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/game-menu-daily-sprint-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/hall-menu-console-light-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/hall-menu-machine-room-dark-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/hall-quick-sums-console-light-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/hall-quick-sums-machine-room-dark-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/menu-atom-day-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/menu-atom-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/menu-atom-night-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/menu-atom-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/menu-sprint-day-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/menu-sprint-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/menu-sprint-night-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/menu-sprint-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-atom-day-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-atom-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-atom-night-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-atom-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-mid-block-atom-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-mid-block-atom-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-mid-block-sprint-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-mid-block-sprint-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-sprint-day-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-sprint-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-sprint-night-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/quick-sums-sprint-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/sieve-atom-day-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/sieve-atom-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/sieve-atom-night-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/sieve-atom-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/sieve-sprint-day-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/sieve-sprint-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/sieve-sprint-night-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/sieve-sprint-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/spell-it-atom-day-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/spell-it-atom-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/spell-it-atom-night-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/spell-it-atom-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/spell-it-sprint-day-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/spell-it-sprint-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/spell-it-sprint-night-1280.webp",
+            "bsdgames/arithmetic/ports/reborn/media/spell-it-sprint-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/split-atom-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/split-atom-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/split-sprint-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/split-sprint-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/split-the-last-split-atom-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/split-the-last-split-atom-night-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/split-the-last-split-sprint-day-1920.webp",
+            "bsdgames/arithmetic/ports/reborn/media/split-the-last-split-sprint-night-1920.webp"
+          ],
+          "hero": "bsdgames/arithmetic/ports/reborn/media/album-atom-day-1920.webp",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/arithmetic"
     },
     {
@@ -1383,13 +1933,13 @@
         },
         "owner": "AntiGravity & Agun",
         "complexity": "M",
-        "notes": "Dictionary + word-find algorithm"
+        "notes": "Dictionary + word-find algorithm · reborn port copied from /usr/games Reborn 2027-01-01 (see Port Tracking)."
       },
       "complexity": "M",
       "owner": "AntiGravity & Agun",
-      "state": "coming-soon",
+      "state": "playable",
       "triage": {
-        "outcome": "PORT",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Timed word search with an exhaustive solver that shows every word you missed.",
         "criteria": {
@@ -1417,8 +1967,93 @@
           "png": null
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Chain Letter",
+          "style": "reborn",
+          "path": "bsdgames/boggle/ports/reborn/",
+          "entry": "bsdgames/boggle/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/boggle/ports/reborn/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "raw WebGL2",
+            "Canvas 2D",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · raw WebGL2 · Canvas 2D · Vite build",
+          "webgl": true,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/boggle/ports/reborn/media/choose-board-arcade-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/choose-board-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/choose-board-studio-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/choose-board-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/cubes-tumble-in-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/cubes-tumble-in-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/daily-reveal-arcade-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/daily-reveal-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/daily-reveal-studio-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/daily-reveal-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/duel-arcade-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/duel-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/duel-reveal-arcade-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/duel-reveal-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/duel-reveal-studio-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/duel-reveal-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/duel-studio-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/duel-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/game-menu-arcade-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/game-menu-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/game-menu-studio-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/game-menu-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/how-to-play-arcade-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/how-to-play-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/how-to-play-studio-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/how-to-play-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/long-chain-mid-trace-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/long-chain-mid-trace-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/records-arcade-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/records-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/records-studio-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/records-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/reveal-arcade-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/reveal-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/reveal-studio-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/reveal-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/round-arcade-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/round-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/round-studio-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/round-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/the-reveal-web-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/the-reveal-web-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/tutorial-arcade-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/tutorial-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/tutorial-studio-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/tutorial-studio-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/word-book-arcade-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/word-book-arcade-1920.webp",
+            "bsdgames/boggle/ports/reborn/media/word-book-studio-1280.webp",
+            "bsdgames/boggle/ports/reborn/media/word-book-studio-1920.webp"
+          ],
+          "hero": "bsdgames/boggle/ports/reborn/media/choose-board-arcade-1280.webp",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/boggle"
     },
     {
@@ -1497,21 +2132,29 @@
           "needsBuild": false,
           "buildTool": null,
           "tech": [
+            "Canvas 2D",
             "SVG",
+            "Web Audio",
             "vanilla JS",
             "zero build"
           ],
-          "techSummary": "SVG · vanilla JS · zero build",
+          "techSummary": "Canvas 2D · SVG · Web Audio · vanilla JS · zero build",
           "webgl": false,
           "zeroRaster": false,
           "screenshots": [
-            "bsdgames/hangman/ports/fancy-web/media/01-pirates-hold.png",
-            "bsdgames/hangman/ports/fancy-web/media/02-guessing.png",
-            "bsdgames/hangman/ports/fancy-web/media/03-pharaohs-tomb.png",
-            "bsdgames/hangman/ports/fancy-web/media/04-void-vessel.png"
+            "bsdgames/hangman/ports/fancy-web/media/crypt-1280.webp",
+            "bsdgames/hangman/ports/fancy-web/media/crypt-end-1280.webp",
+            "bsdgames/hangman/ports/fancy-web/media/hold-1280.webp",
+            "bsdgames/hangman/ports/fancy-web/media/hold-end-1280.webp",
+            "bsdgames/hangman/ports/fancy-web/media/hold-panic-1280.webp",
+            "bsdgames/hangman/ports/fancy-web/media/lab-1280.webp",
+            "bsdgames/hangman/ports/fancy-web/media/lab-end-1280.webp",
+            "bsdgames/hangman/ports/fancy-web/media/tomb-1280.webp",
+            "bsdgames/hangman/ports/fancy-web/media/tomb-panic-1280.webp",
+            "bsdgames/hangman/ports/fancy-web/media/void-1280.webp"
           ],
-          "hero": "bsdgames/hangman/ports/fancy-web/media/01-pirates-hold.png",
-          "license": null,
+          "hero": "bsdgames/hangman/ports/fancy-web/media/crypt-1280.webp",
+          "license": "MIT",
           "status": {
             "emoji": "🟢",
             "key": "released",
@@ -1521,7 +2164,7 @@
           "owner": "Agun (Claude) & Kimi",
           "releasedOn": "2026-09-22",
           "liveUrl": null,
-          "readmeStatus": "released"
+          "readmeStatus": null
         }
       ],
       "defaultPort": "fancy-web",
@@ -2715,13 +3358,13 @@
         },
         "owner": "Agun",
         "complexity": "XS",
-        "notes": "Docs-only; port skipped by ADR caesar-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+        "notes": "Skip ADR superseded 2027-01-01: played in Dits & Daws, the reborn port copied from /usr/games Reborn (morse/ports/reborn)."
       },
       "complexity": "XS",
       "owner": "Agun",
-      "state": "not-planned",
+      "state": "playable",
       "triage": {
-        "outcome": "NOT PLANNED",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "A stdin filter that breaks rotation ciphers by letter frequency; its value is the compact C, documented in its canonical docs. (Owner's decision, 2026-09-26.)",
         "criteria": {
@@ -2732,12 +3375,7 @@
           "history": "Med"
         }
       },
-      "notPlanned": {
-        "confirmed": true,
-        "reason": "A stdin filter that breaks rotation ciphers by letter frequency; its value is the compact C, documented in its canonical docs. (Owner's decision, 2026-09-26.)",
-        "link": "bsdgames/caesar/docs/decisions/caesar-001-skip-port.md",
-        "linkLabel": "ADR caesar-001"
-      },
+      "notPlanned": null,
       "bundle": null,
       "docs": {
         "readme": "bsdgames/caesar/README.md",
@@ -2758,8 +3396,44 @@
           "png": "bsdgames/caesar/media/03-gameover.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Dits & Daws",
+          "style": "reborn",
+          "path": "bsdgames/caesar/ports/reborn/",
+          "entry": "bsdgames/caesar/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/caesar/ports/reborn/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/caesar/ports/reborn/media/banner-reveal-morning-1920.webp",
+            "bsdgames/caesar/ports/reborn/media/banner-reveal-night-1920.webp",
+            "bsdgames/caesar/ports/reborn/media/cipher-crack-morning-1920.webp"
+          ],
+          "hero": "bsdgames/caesar/ports/reborn/media/banner-reveal-morning-1920.webp",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/caesar"
     },
     {
@@ -2786,13 +3460,13 @@
         },
         "owner": "Agun",
         "complexity": "XS",
-        "notes": "Docs-only; port skipped by ADR morse-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+        "notes": "Skip ADR superseded 2027-01-01: played in Dits & Daws, the reborn port copied from /usr/games Reborn (morse/ports/reborn)."
       },
       "complexity": "XS",
       "owner": "Agun",
-      "state": "not-planned",
+      "state": "playable",
       "triage": {
-        "outcome": "NOT PLANNED",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "A text-to-Morse filter; the code tables and their history are documented in its canonical docs. (Owner's decision, 2026-09-26.)",
         "criteria": {
@@ -2803,12 +3477,7 @@
           "history": "Med"
         }
       },
-      "notPlanned": {
-        "confirmed": true,
-        "reason": "A text-to-Morse filter; the code tables and their history are documented in its canonical docs. (Owner's decision, 2026-09-26.)",
-        "link": "bsdgames/morse/docs/decisions/morse-001-skip-port.md",
-        "linkLabel": "ADR morse-001"
-      },
+      "notPlanned": null,
       "bundle": null,
       "docs": {
         "readme": "bsdgames/morse/README.md",
@@ -2829,8 +3498,83 @@
           "png": "bsdgames/morse/media/03-gameover.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Dits & Daws",
+          "style": "reborn",
+          "path": "bsdgames/morse/ports/reborn/",
+          "entry": "bsdgames/morse/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/morse/ports/reborn/README.md",
+          "needsBuild": true,
+          "buildTool": "vite",
+          "tech": [
+            "TypeScript",
+            "Canvas 2D",
+            "SVG",
+            "Vite build"
+          ],
+          "techSummary": "TypeScript · Canvas 2D · SVG · Vite build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/morse/ports/reborn/media/banner-reveal-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/banner-reveal-night-1920.webp",
+            "bsdgames/morse/ports/reborn/media/cipher-crack-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/cipher-crack-night-1920.webp",
+            "bsdgames/morse/ports/reborn/media/cipher-morning-1280.webp",
+            "bsdgames/morse/ports/reborn/media/cipher-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/cipher-night-1280.webp",
+            "bsdgames/morse/ports/reborn/media/cipher-night-1920.webp",
+            "bsdgames/morse/ports/reborn/media/desk-message-waiting-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/desk-message-waiting-night-1920.webp",
+            "bsdgames/morse/ports/reborn/media/flags-morning-1280.webp",
+            "bsdgames/morse/ports/reborn/media/flags-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/flags-night-1280.webp",
+            "bsdgames/morse/ports/reborn/media/flags-night-1920.webp",
+            "bsdgames/morse/ports/reborn/media/menu-morning-1280.webp",
+            "bsdgames/morse/ports/reborn/media/menu-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/menu-night-1280.webp",
+            "bsdgames/morse/ports/reborn/media/menu-night-1920.webp",
+            "bsdgames/morse/ports/reborn/media/printer-morning-1280.webp",
+            "bsdgames/morse/ports/reborn/media/printer-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/printer-night-1280.webp",
+            "bsdgames/morse/ports/reborn/media/printer-night-1920.webp",
+            "bsdgames/morse/ports/reborn/media/punch-morning-1280.webp",
+            "bsdgames/morse/ports/reborn/media/punch-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/punch-night-1280.webp",
+            "bsdgames/morse/ports/reborn/media/punch-night-1920.webp",
+            "bsdgames/morse/ports/reborn/media/results-morning-1280.webp",
+            "bsdgames/morse/ports/reborn/media/results-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/results-night-1280.webp",
+            "bsdgames/morse/ports/reborn/media/results-night-1920.webp",
+            "bsdgames/morse/ports/reborn/media/room-morning-1280.webp",
+            "bsdgames/morse/ports/reborn/media/room-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/room-night-1280.webp",
+            "bsdgames/morse/ports/reborn/media/room-night-1920.webp",
+            "bsdgames/morse/ports/reborn/media/semaphore-sending-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/semaphore-sending-night-1920.webp",
+            "bsdgames/morse/ports/reborn/media/telegraph-morning-1280.webp",
+            "bsdgames/morse/ports/reborn/media/telegraph-morning-1920.webp",
+            "bsdgames/morse/ports/reborn/media/telegraph-night-1280.webp",
+            "bsdgames/morse/ports/reborn/media/telegraph-night-1920.webp"
+          ],
+          "hero": "bsdgames/morse/ports/reborn/media/banner-reveal-morning-1920.webp",
+          "license": "MIT",
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/morse"
     },
     {
@@ -3001,13 +3745,13 @@
         },
         "owner": "Agun",
         "complexity": "XS",
-        "notes": "Docs-only; port skipped by ADR factor-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+        "notes": "Skip ADR superseded 2027-01-01: played in Number Sprint, the reborn port copied from /usr/games Reborn (arithmetic/ports/reborn)."
       },
       "complexity": "XS",
       "owner": "Agun",
-      "state": "not-planned",
+      "state": "playable",
       "triage": {
-        "outcome": "NOT PLANNED",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Integer factoring on the command line; the algorithm is documented in its canonical docs. (Owner's decision, 2026-09-26.)",
         "criteria": {
@@ -3018,12 +3762,7 @@
           "history": "Med"
         }
       },
-      "notPlanned": {
-        "confirmed": true,
-        "reason": "Integer factoring on the command line; the algorithm is documented in its canonical docs. (Owner's decision, 2026-09-26.)",
-        "link": "bsdgames/factor/docs/decisions/factor-001-skip-port.md",
-        "linkLabel": "ADR factor-001"
-      },
+      "notPlanned": null,
       "bundle": null,
       "docs": {
         "readme": "bsdgames/factor/README.md",
@@ -3044,8 +3783,44 @@
           "png": "bsdgames/factor/media/03-large.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Number Sprint",
+          "style": "reborn",
+          "path": "bsdgames/factor/ports/reborn/",
+          "entry": "bsdgames/factor/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/factor/ports/reborn/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/factor/ports/reborn/media/album-atom-day-1920.webp",
+            "bsdgames/factor/ports/reborn/media/album-atom-night-1920.webp",
+            "bsdgames/factor/ports/reborn/media/album-sprint-day-1920.webp"
+          ],
+          "hero": "bsdgames/factor/ports/reborn/media/album-atom-day-1920.webp",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/factor"
     },
     {
@@ -3072,13 +3847,13 @@
         },
         "owner": "Agun",
         "complexity": "XS",
-        "notes": "Docs-only; port skipped by ADR number-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+        "notes": "Skip ADR superseded 2027-01-01: played in Number Sprint, the reborn port copied from /usr/games Reborn (arithmetic/ports/reborn)."
       },
       "complexity": "XS",
       "owner": "Agun",
-      "state": "not-planned",
+      "state": "playable",
       "triage": {
-        "outcome": "NOT PLANNED",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Spells numbers out in English words; a pipe filter with no play loop. (Owner's decision, 2026-09-26.)",
         "criteria": {
@@ -3089,12 +3864,7 @@
           "history": "Low"
         }
       },
-      "notPlanned": {
-        "confirmed": true,
-        "reason": "Spells numbers out in English words; a pipe filter with no play loop. (Owner's decision, 2026-09-26.)",
-        "link": "bsdgames/number/docs/decisions/number-001-skip-port.md",
-        "linkLabel": "ADR number-001"
-      },
+      "notPlanned": null,
       "bundle": null,
       "docs": {
         "readme": "bsdgames/number/README.md",
@@ -3115,8 +3885,44 @@
           "png": "bsdgames/number/media/03-large.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Number Sprint",
+          "style": "reborn",
+          "path": "bsdgames/number/ports/reborn/",
+          "entry": "bsdgames/number/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/number/ports/reborn/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/number/ports/reborn/media/album-atom-day-1920.webp",
+            "bsdgames/number/ports/reborn/media/album-atom-night-1920.webp",
+            "bsdgames/number/ports/reborn/media/album-sprint-day-1920.webp"
+          ],
+          "hero": "bsdgames/number/ports/reborn/media/album-atom-day-1920.webp",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/number"
     },
     {
@@ -3145,13 +3951,13 @@
         },
         "owner": "Agun",
         "complexity": "XS",
-        "notes": "Docs-only; port skipped by ADR primes-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+        "notes": "Skip ADR superseded 2027-01-01: played in Number Sprint, the reborn port copied from /usr/games Reborn (arithmetic/ports/reborn)."
       },
       "complexity": "XS",
       "owner": "Agun",
-      "state": "not-planned",
+      "state": "playable",
       "triage": {
-        "outcome": "NOT PLANNED",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Prints the primes in a range with a sieve; documented in its canonical docs. (Owner's decision, 2026-09-26.)",
         "criteria": {
@@ -3162,12 +3968,7 @@
           "history": "Med"
         }
       },
-      "notPlanned": {
-        "confirmed": true,
-        "reason": "Prints the primes in a range with a sieve; documented in its canonical docs. (Owner's decision, 2026-09-26.)",
-        "link": "bsdgames/primes/docs/decisions/primes-001-skip-port.md",
-        "linkLabel": "ADR primes-001"
-      },
+      "notPlanned": null,
       "bundle": null,
       "docs": {
         "readme": "bsdgames/primes/README.md",
@@ -3188,8 +3989,44 @@
           "png": "bsdgames/primes/media/03-large.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Number Sprint",
+          "style": "reborn",
+          "path": "bsdgames/primes/ports/reborn/",
+          "entry": "bsdgames/primes/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/primes/ports/reborn/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/primes/ports/reborn/media/album-atom-day-1920.webp",
+            "bsdgames/primes/ports/reborn/media/album-atom-night-1920.webp",
+            "bsdgames/primes/ports/reborn/media/album-sprint-day-1920.webp"
+          ],
+          "hero": "bsdgames/primes/ports/reborn/media/album-atom-day-1920.webp",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/primes"
     },
     {
@@ -3291,13 +4128,13 @@
         },
         "owner": "Agun",
         "complexity": "XS",
-        "notes": "Docs-only; port skipped by ADR banner-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+        "notes": "Skip ADR superseded 2027-01-01: played in Dits & Daws, the reborn port copied from /usr/games Reborn (morse/ports/reborn)."
       },
       "complexity": "XS",
       "owner": "Agun",
-      "state": "not-planned",
+      "state": "playable",
       "triage": {
-        "outcome": "NOT PLANNED",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Prints giant letters down a line printer's fan-fold paper; a one-shot text filter. (Owner's decision, 2026-09-26.)",
         "criteria": {
@@ -3308,12 +4145,7 @@
           "history": "Med"
         }
       },
-      "notPlanned": {
-        "confirmed": true,
-        "reason": "Prints giant letters down a line printer's fan-fold paper; a one-shot text filter. (Owner's decision, 2026-09-26.)",
-        "link": "bsdgames/banner/docs/decisions/banner-001-skip-port.md",
-        "linkLabel": "ADR banner-001"
-      },
+      "notPlanned": null,
       "bundle": null,
       "docs": {
         "readme": "bsdgames/banner/README.md",
@@ -3334,8 +4166,44 @@
           "png": "bsdgames/banner/media/03-words.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Dits & Daws",
+          "style": "reborn",
+          "path": "bsdgames/banner/ports/reborn/",
+          "entry": "bsdgames/banner/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/banner/ports/reborn/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/banner/ports/reborn/media/banner-reveal-morning-1920.webp",
+            "bsdgames/banner/ports/reborn/media/banner-reveal-night-1920.webp",
+            "bsdgames/banner/ports/reborn/media/cipher-crack-morning-1920.webp"
+          ],
+          "hero": "bsdgames/banner/ports/reborn/media/banner-reveal-morning-1920.webp",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/banner"
     },
     {
@@ -3364,13 +4232,13 @@
         },
         "owner": "Agun",
         "complexity": "XS",
-        "notes": "Docs-only; port skipped by ADR bcd-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+        "notes": "Skip ADR superseded 2027-01-01: played in Dits & Daws, the reborn port copied from /usr/games Reborn (morse/ports/reborn)."
       },
       "complexity": "XS",
       "owner": "Agun",
-      "state": "not-planned",
+      "state": "playable",
       "triage": {
-        "outcome": "NOT PLANNED",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Prints text as an IBM punched card; a one-shot text filter whose card code and its history are documented in its canonical docs. (Owner's decision, 2026-09-26.)",
         "criteria": {
@@ -3381,12 +4249,7 @@
           "history": "Med"
         }
       },
-      "notPlanned": {
-        "confirmed": true,
-        "reason": "Prints text as an IBM punched card; a one-shot text filter whose card code and its history are documented in its canonical docs. (Owner's decision, 2026-09-26.)",
-        "link": "bsdgames/bcd/docs/decisions/bcd-001-skip-port.md",
-        "linkLabel": "ADR bcd-001"
-      },
+      "notPlanned": null,
       "bundle": null,
       "docs": {
         "readme": "bsdgames/bcd/README.md",
@@ -3407,8 +4270,44 @@
           "png": "bsdgames/bcd/media/03-long.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Dits & Daws",
+          "style": "reborn",
+          "path": "bsdgames/bcd/ports/reborn/",
+          "entry": "bsdgames/bcd/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/bcd/ports/reborn/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/bcd/ports/reborn/media/banner-reveal-morning-1920.webp",
+            "bsdgames/bcd/ports/reborn/media/banner-reveal-night-1920.webp",
+            "bsdgames/bcd/ports/reborn/media/cipher-crack-morning-1920.webp"
+          ],
+          "hero": "bsdgames/bcd/ports/reborn/media/banner-reveal-morning-1920.webp",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/bcd"
     },
     {
@@ -3435,13 +4334,13 @@
         },
         "owner": "Agun",
         "complexity": "XS",
-        "notes": "Docs-only; port skipped by ADR ppt-001 (owner's decision, 2026-09-26) — a museum piece in the Arcade Hall"
+        "notes": "Skip ADR superseded 2027-01-01: played in Dits & Daws, the reborn port copied from /usr/games Reborn (morse/ports/reborn)."
       },
       "complexity": "XS",
       "owner": "Agun",
-      "state": "not-planned",
+      "state": "playable",
       "triage": {
-        "outcome": "NOT PLANNED",
+        "outcome": "PORTED",
         "proposed": false,
         "reason": "Prints text as punched paper tape; a one-shot text filter. (Owner's decision, 2026-09-26.)",
         "criteria": {
@@ -3452,12 +4351,7 @@
           "history": "Med"
         }
       },
-      "notPlanned": {
-        "confirmed": true,
-        "reason": "Prints text as punched paper tape; a one-shot text filter. (Owner's decision, 2026-09-26.)",
-        "link": "bsdgames/ppt/docs/decisions/ppt-001-skip-port.md",
-        "linkLabel": "ADR ppt-001"
-      },
+      "notPlanned": null,
       "bundle": null,
       "docs": {
         "readme": "bsdgames/ppt/README.md",
@@ -3478,8 +4372,44 @@
           "png": "bsdgames/ppt/media/03-decode.png"
         }
       ],
-      "ports": [],
-      "defaultPort": null,
+      "ports": [
+        {
+          "slug": "reborn",
+          "title": "Dits & Daws",
+          "style": "reborn",
+          "path": "bsdgames/ppt/ports/reborn/",
+          "entry": "bsdgames/ppt/ports/reborn/index.html",
+          "entryExists": true,
+          "readme": "bsdgames/ppt/ports/reborn/README.md",
+          "needsBuild": false,
+          "buildTool": null,
+          "tech": [
+            "vanilla JS",
+            "zero build"
+          ],
+          "techSummary": "vanilla JS · zero build",
+          "webgl": false,
+          "zeroRaster": false,
+          "screenshots": [
+            "bsdgames/ppt/ports/reborn/media/banner-reveal-morning-1920.webp",
+            "bsdgames/ppt/ports/reborn/media/banner-reveal-night-1920.webp",
+            "bsdgames/ppt/ports/reborn/media/cipher-crack-morning-1920.webp"
+          ],
+          "hero": "bsdgames/ppt/ports/reborn/media/banner-reveal-morning-1920.webp",
+          "license": null,
+          "status": {
+            "emoji": "🟢",
+            "key": "released",
+            "label": "Released"
+          },
+          "released": true,
+          "owner": "Agun (Claude)",
+          "releasedOn": null,
+          "liveUrl": null,
+          "readmeStatus": null
+        }
+      ],
+      "defaultPort": "reborn",
       "upstream": "https://github.com/vattam/BSDGames/tree/master/ppt"
     },
     {
@@ -4197,8 +5127,56 @@
     {
       "level": "info",
       "code": "game-status-lags-port",
+      "message": "backgammon: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "backgammon"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "dab: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "dab"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "monop: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "monop"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
       "message": "sail: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
       "game": "sail"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "cribbage: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "cribbage"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "fish: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "fish"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "mille: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "mille"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "arithmetic: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "arithmetic"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "boggle: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "boggle"
     },
     {
       "level": "info",
@@ -4223,6 +5201,54 @@
       "code": "game-status-lags-port",
       "message": "trek: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
       "game": "trek"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "caesar: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "caesar"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "morse: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "morse"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "factor: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "factor"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "number: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "number"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "primes: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "primes"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "banner: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "banner"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "bcd: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "bcd"
+    },
+    {
+      "level": "info",
+      "code": "game-status-lags-port",
+      "message": "ppt: a port is Released but the game row in progress.md is In Progress (allowed by AGENTS.md §6.6 while canonical docs are incomplete)",
+      "game": "ppt"
     },
     {
       "level": "info",

@@ -54,17 +54,17 @@ U = Unix-only dependence, O = overlap, H = historical value.
 | battlestar | Adventure & RPG | High | High | None | adventure (genre only) | Med | PORTED | A 275-room Berkeley adventure with a day/night world and a dogfight; nothing in it needs Unix. |
 | hack | Adventure & RPG | High | High | None | — | High | PORT | The roguelike ancestor of NetHack; curses and save files map directly onto a browser. |
 | phantasia | Adventure & RPG | High | High | Partial | — | High | PORT | A 1986 proto-MMO; the shared world file becomes a small server, the single-player game runs offline. |
-| backgammon | Board Games | High | High | None | — | Med | PORT | A complete board game with an AI and a tutor mode; hot-seat play is natural in a browser. |
-| dab | Board Games | High | High | None | — | Low | PORT | Dots and Boxes with human/computer seats in any combination; a tidy two-player game. |
+| backgammon | Board Games | High | High | None | — | Med | PORTED | A complete board game with an AI and a tutor mode; hot-seat play is natural in a browser. |
+| dab | Board Games | High | High | None | — | Low | PORTED | Dots and Boxes with human/computer seats in any combination; a tidy two-player game. |
 | gomoku | Board Games | High | High | None | — | Med | PORTED | Five in a row with a readable heuristic AI and hot-seat mode. |
-| monop | Board Games | High | High | None | — | Med | PORT | Hot-seat property trading for 2–9 players; needs a trademark-safe rename, not a Unix host. |
+| monop | Board Games | High | High | None | — | Med | PORTED | Hot-seat property trading for 2–9 players; needs a trademark-safe rename, not a Unix host. |
 | sail | Board Games | High | High | Partial | — | High | PORTED | Napoleonic naval battles; the multi-process driver becomes an engine, the battles become cinema. |
 | canfield | Card Games | High | High | None | — | Med | PORTED | Casino solitaire with betting economics; cards are a natural browser interface. |
-| cribbage | Card Games | High | High | None | — | Med | PORT | Cribbage against the 1980 computer opponent, with the pegboard as the visual centrepiece. |
-| fish | Card Games | High | Med | None | — | Low | PORT | Go Fish against the computer; small, friendly, and complete. |
-| mille | Card Games | High | High | None | — | Med | PORT | Mille Bornes, the French road-race card game, with curses windows that become a table. |
-| arithmetic | Puzzle & Word Games | High | Med | None | quiz (drill format) | Low | NOT PLANNED | A timed arithmetic drill; its one clever idea — asking the problems you miss more often — is documented in its canonical docs. (Owner's decision, 2026-09-26.) |
-| boggle | Puzzle & Word Games | High | High | None | — | Med | PORT | Timed word search with an exhaustive solver that shows every word you missed. |
+| cribbage | Card Games | High | High | None | — | Med | PORTED | Cribbage against the 1980 computer opponent, with the pegboard as the visual centrepiece. |
+| fish | Card Games | High | Med | None | — | Low | PORTED | Go Fish against the computer; small, friendly, and complete. |
+| mille | Card Games | High | High | None | — | Med | PORTED | Mille Bornes, the French road-race card game, with curses windows that become a table. |
+| arithmetic | Puzzle & Word Games | High | Med | None | quiz (drill format) | Low | PORTED | A timed arithmetic drill; its one clever idea — asking the problems you miss more often — is documented in its canonical docs. (Owner's decision, 2026-09-26.) |
+| boggle | Puzzle & Word Games | High | High | None | — | Med | PORTED | Timed word search with an exhaustive solver that shows every word you missed. |
 | hangman | Puzzle & Word Games | High | High | None | — | Med | PORTED | Letter guessing under a miss budget; the port frames it as a five-room escape. |
 | quiz | Puzzle & Word Games | High | Med | None | arithmetic (drill format) | Low | NOT PLANNED | A category quiz driven by 1980s data files; the engine, the file format and its subjects are documented in its canonical docs. (Owner's decision, 2026-09-26.) |
 | wump | Puzzle & Word Games | High | High | None | — | High | PORTED | Hunt the Wumpus on a procedural cave graph; deduction from sensory clues. |
@@ -76,17 +76,17 @@ U = Unix-only dependence, O = overlap, H = historical value.
 | atc | Simulation & Strategy | High | High | None | — | High | PORTED | Air traffic control on a radar with a typed command grammar. |
 | trek | Simulation & Strategy | High | High | None | — | High | PORTED | Eric Allman's 1976 starship command sim, root of the space-sim genre. |
 | wargames | Simulation & Strategy | Med | Low | Partial | — | Med | NOT PLANNED | A short shell-script joke that launches another installed game; it needs a Unix /usr/games behind it to mean anything. (Owner's decision, 2026-09-26.) |
-| caesar | Cryptography / Text Toys | Med | Med | Partial | — | Med | NOT PLANNED | A stdin filter that breaks rotation ciphers by letter frequency; its value is the compact C, documented in its canonical docs. (Owner's decision, 2026-09-26.) |
-| morse | Cryptography / Text Toys | High | High | None | bcd, ppt (encoder family) | Med | NOT PLANNED | A text-to-Morse filter; the code tables and their history are documented in its canonical docs. (Owner's decision, 2026-09-26.) |
+| caesar | Cryptography / Text Toys | Med | Med | Partial | — | Med | PORTED | A stdin filter that breaks rotation ciphers by letter frequency; its value is the compact C, documented in its canonical docs. (Owner's decision, 2026-09-26.) |
+| morse | Cryptography / Text Toys | High | High | None | bcd, ppt (encoder family) | Med | PORTED | A text-to-Morse filter; the code tables and their history are documented in its canonical docs. (Owner's decision, 2026-09-26.) |
 | pig | Cryptography / Text Toys | Med | Low | Partial | — | Low | NOT PLANNED | A Pig Latin text filter with no play loop. (Owner's decision, 2026-09-26.) |
 | wtf | Cryptography / Text Toys | Med | Low | Partial | — | Low | NOT PLANNED | An acronym lookup that answers in one line from a word list. (Owner's decision, 2026-09-26.) |
-| factor | Math / Number Utilities | Med | Med | Partial | primes (same author, same math) | Med | NOT PLANNED | Integer factoring on the command line; the algorithm is documented in its canonical docs. (Owner's decision, 2026-09-26.) |
-| number | Math / Number Utilities | Med | Low | Partial | countmail (number words) | Low | NOT PLANNED | Spells numbers out in English words; a pipe filter with no play loop. (Owner's decision, 2026-09-26.) |
-| primes | Math / Number Utilities | Med | Med | Partial | factor (same author, same math) | Med | NOT PLANNED | Prints the primes in a range with a sieve; documented in its canonical docs. (Owner's decision, 2026-09-26.) |
+| factor | Math / Number Utilities | Med | Med | Partial | primes (same author, same math) | Med | PORTED | Integer factoring on the command line; the algorithm is documented in its canonical docs. (Owner's decision, 2026-09-26.) |
+| number | Math / Number Utilities | Med | Low | Partial | countmail (number words) | Low | PORTED | Spells numbers out in English words; a pipe filter with no play loop. (Owner's decision, 2026-09-26.) |
+| primes | Math / Number Utilities | Med | Med | Partial | factor (same author, same math) | Med | PORTED | Prints the primes in a range with a sieve; documented in its canonical docs. (Owner's decision, 2026-09-26.) |
 | random | Math / Number Utilities | Med | Low | Partial | — | Low | NOT PLANNED | Picks random lines from a stream; meaningful only between other commands. (Owner's decision, 2026-09-26.) |
-| banner | Display Toys | High | High | None | bcd, ppt (encoder family) | Med | NOT PLANNED | Prints giant letters down a line printer's fan-fold paper; a one-shot text filter. (Owner's decision, 2026-09-26.) |
-| bcd | Display Toys | High | High | None | ppt, morse (encoder family) | Med | NOT PLANNED | Prints text as an IBM punched card; a one-shot text filter whose card code and its history are documented in its canonical docs. (Owner's decision, 2026-09-26.) |
-| ppt | Display Toys | High | High | None | bcd, morse (encoder family) | Med | NOT PLANNED | Prints text as punched paper tape; a one-shot text filter. (Owner's decision, 2026-09-26.) |
+| banner | Display Toys | High | High | None | bcd, ppt (encoder family) | Med | PORTED | Prints giant letters down a line printer's fan-fold paper; a one-shot text filter. (Owner's decision, 2026-09-26.) |
+| bcd | Display Toys | High | High | None | ppt, morse (encoder family) | Med | PORTED | Prints text as an IBM punched card; a one-shot text filter whose card code and its history are documented in its canonical docs. (Owner's decision, 2026-09-26.) |
+| ppt | Display Toys | High | High | None | bcd, morse (encoder family) | Med | PORTED | Prints text as punched paper tape; a one-shot text filter. (Owner's decision, 2026-09-26.) |
 | rain | Display Toys | High | High | None | worms (screensaver family) | Med | PORTED | The 9600-baud screensaver, seen as rain on still water. |
 | worms | Display Toys | High | High | None | rain (screensaver family) | Med | PORTED | Worms wandering the screen, seen as a bioluminescent sea floor. |
 | fortune | Fun / Fortune / Info | High | Med | None | — | High | NOT PLANNED | Prints a random quote; its value is the quote databases and the strfile index, documented in its canonical docs. (Owner's decision, 2026-09-26.) |
