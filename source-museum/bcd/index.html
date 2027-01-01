@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bcd · a zone and a digit make a letter · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 11 · <code>bcd</code> (Steve Hayman, 1989; corrected by Dyane Bruce, 1993)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>A zone and a digit make a letter</h1>
+        <p>
+          For decades, programs and data lived on <b>punch cards</b>: stiff paper cards with twelve rows,
+          where a column of holes stood for one character. <code>bcd</code> prints your text as such a card.
+        </p>
+        <p>
+          A card has only ten digit rows (0 to 9) plus two more at the top (12 and 11). That is enough for
+          the 26 letters because of a clever rule: a letter is <b>two holes in the same column</b>, one
+          <i>zone</i> hole and one <i>digit</i> hole.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=bcd">▶ Open in the block editor</a>
+          <a class="btn" href="bcd.sb3" download>Download bcd.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <table class="turns">
+          <thead><tr><th>zone hole</th><th>+ 1</th><th>+ 2</th><th>+ 3</th><th>+ 4</th><th>+ 5</th><th>+ 6</th><th>+ 7</th><th>+ 8</th><th>+ 9</th></tr></thead>
+          <tbody>
+            <tr><td>12</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td></tr>
+            <tr><td>11</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td></tr>
+            <tr><td>0</td><td></td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
+            <tr><td>none</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+          </tbody>
+        </table>
+        <p class="why">
+          Inside the program, a column is a 12-bit number: one bit per row, 1 for a hole. The table
+          <code>holes[]</code> holds that number for every character. <i>A</i> is <code>0x900</code>:
+          the 12 row (<code>0x800</code>) plus the 1 row (<code>0x100</code>). Signs like <code>$</code> use three
+          holes. To print a card, <code>bcd</code> asks, row by row and column by column, "is this bit set?".
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>bcd/bcd.c</code>: the story of the table (shortened), a piece of it, and the loop that punches the rows.</p>
+          <pre><code>/*
+ * I couldn't find a BCD table handy so I wrote a
+ * shell script to deduce what the patterns were
+ * that the old bcd was using ... These may be
+ * wrong, but they match the old program!
+ *                              Steve Hayman, 1989
+ *
+ * I found an error in the table ... The error
+ * caused 'Q' and 'R' to have the same punch code.
+ *                              Dyane Bruce, 1993
+ */
+const u_short holes[256] = {
+    /* ... */
+    0x022, <mark>0x900</mark>, 0x880, 0x840, ... /* @ A B C */
+    /* ... */
+};
+
+/* 12 rows of potential holes */
+for (row = 0; row &lt;= 11; ++row) {
+    putchar('|');
+    for (i = 0, p = str; *p; i++, p++) {
+        if (<mark>bit(holes[(int)*p], 11 - row)</mark>)
+            putchar(']');    /* a hole */
+        else
+            putchar(rowchars[row]);
+    }
+    putchar('|');
+    putchar('\n');
+}</code></pre>
+          <p class="note">
+            Row 0 of the loop is the card's 12 row, so it tests bit 11, the highest. Before punching,
+            <code>printcard()</code> turns small letters into capitals and cuts the line at 48 columns.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>punch a card from text:
+    text = capitals of text, at most 48
+    for row from 0 to 11:
+        for each character c in text:
+            pattern = holes[c]
+            if bit (11 - row) of pattern is 1:
+                punch a hole
+            else:
+                print the row's digit
+
+bit b of n is 1  when  (n div 2^b) is odd
+
+explain a column:
+    for each row that has a hole:
+        say the row's name (12, 11, 0, 1 ... 9)</code></pre>
+          <p class="note">
+            The table was never written down from a manual: it was rebuilt by testing the old program, and
+            a mistake in it survived for years. A good reminder to test even tables.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">Part of the Puncher's <i>draw</i>: the twelve rows of one column.</p>
+          <pre class="blocks">set [pattern v] to (item (k) of [cols v])
+set [row v] to (0)
+repeat (12)
+  if &lt;(([floor v] of ((pattern) / (item ((12) - (row)) of [powers v]))) mod (2)) = (1)&gt; then
+    switch costume to (hole v)
+    go to x: (x) y: ((136) - ((row) * (12)))
+    stamp
+  end
+  change [row v] by (1)
+end</pre>
+          <p class="note">
+            <i>item (12 − row) of powers</i> is 2<sup>11 − row</sup>, the value of bit 11 − row. Scratch finds
+            a character in its <i>chars</i> list without caring about case, which here does exactly what
+            <code>bcd</code>'s upper-casing does.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>t</kbd> types a new card. <b>Click any column</b> (or use <kbd>←</kbd> <kbd>→</kbd>) to see which rows it punches and its value in the table.</li>
+          <li><b>Find the pattern.</b> Click A, J and S, then I, R and Z. What stays the same, what changes?</li>
+          <li><b>Why no 0 + 1?</b> S is 0 + 2, not 0 + 1. Punch a <code>/</code> and see who got 0 + 1.</li>
+          <li><b>Plant the old bug.</b> Change R's number in the <i>holes</i> list to Q's. How would you have spotted it without knowing the card code?</li>
+        </ul>
+        <p class="small">
+          The card here has 48 columns, as <code>bcd</code> prints; real IBM cards had 80. Checked by playing it in the
+          Scratch engine (<code>npm run check</code>): the list is <code>holes[]</code> from <code>bcd.c</code>, every
+          typed card is punched from it after upper-casing, and each column's rows are named correctly.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1989, 1993 The Regents of the University of California (code by Steve Hayman), BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is
+      not affiliated with Scratch or the Scratch Foundation. Blocks drawn with
+      <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

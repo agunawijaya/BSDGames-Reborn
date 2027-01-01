@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>boggle · follow a path, back up when stuck · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 19 · <code>boggle</code> (Barry Brachman, 1993)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Follow a path, back up when stuck</h1>
+        <p>
+          In Boggle, sixteen letter cubes are shaken into a 4 × 4 tray, and you hunt for words made of letters that touch
+          each other, across, up and down or diagonally, never using a cube twice. When you type a word, <code>boggle</code>
+          must check that it really can be traced on the board.
+        </p>
+        <p>
+          That is a maze search. Start at a square with the first letter, step to a touching square with the next letter,
+          and keep going. When there is nowhere to go, <b>step back</b> and try a different square. This is called
+          <b>backtracking</b>, and <code>checkword()</code> does it with a function that calls itself.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=boggle">▶ Open in the block editor</a>
+          <a class="btn" href="boggle.sb3" download>Download boggle.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Go forward.</b> For the next letter, take the first square that holds it, touches the last square and is not
+            in the path yet. Add it to the path.</li>
+          <li><b>Stuck? Step back.</b> If no square works, remove the last square from the path and try the <i>next</i> square
+            for that earlier letter.</li>
+          <li><b>Stop</b> when the path has every letter (found) or when you have stepped back past the first letter (not on
+            the board).</li>
+        </ol>
+        <p class="why">
+          To find "taste" on the demo board, the search starts at the T in the top row, runs into dead ends, backs up three
+          times and finally traces T-A-S-T-E: down to the A, diagonally down to the S, up to the second T and right to the E. The panel on the right is the <b>stack</b>: one line per letter,
+          with the square chosen for it. Going forward pushes a line; stepping back pops one. A recursive function keeps exactly
+          this stack, hidden inside the computer; the Scratch project keeps it in plain sight.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>boggle/boggle/bog.c</code>: the heart of <code>checkword()</code>, after the first letter.</p>
+          <pre><code>int
+checkword(const char *word, int prev, int *path)
+{
+    if (*word == '\0')
+        return (1);            /* every letter placed */
+
+    lm = letter_map[*word - 'a'];   /* squares with it */
+    /* ... the first letter is handled apart ... */
+
+    for (i = 0; lm[i] != -1; i++) {
+        if (adjacency[prev][lm[i]]) {
+            int used;
+
+            used = 1 &lt;&lt; lm[i];
+            if (!reuse &amp;&amp; (usedbits &amp; used))
+                continue;      /* already in the path */
+            *path = lm[i];
+            <mark>usedbits |= used;</mark>           /* step forward */
+            if (<mark>checkword(word + 1, lm[i], path + 1)</mark> &gt; 0)
+                return (1);
+            <mark>usedbits &amp;= ~used;</mark>          /* step back */
+        }
+    }
+    return (-1);
+}</code></pre>
+          <p class="note">
+            <code>letter_map</code> lists, for every letter, the squares that show it. <code>adjacency</code> is a 16 × 16 table of
+            which squares touch. <code>usedbits</code> is one number whose 16 bits say which squares are in the path.
+            <code>checkword()</code> calls itself for the rest of the word: that is the recursion.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>can trace (rest of word, last square):
+    if the rest is empty: yes
+    for each square s with the next letter:
+        if s touches last square
+           and s is not used:
+            use s
+            if can trace (rest minus a letter, s):
+                yes
+            un-use s          (back up)
+    no
+
+the same thing with your own stack:
+    depth = 1, try from square 1
+    repeat:
+        find the next good square for letter[depth]
+        found one:  push it, depth + 1
+        none left:  pop, depth − 1
+    until the word is full or depth = 0</code></pre>
+          <p class="note">
+            A "qu" cube counts as one letter; a word with a q not followed by u can never be traced.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Finder's loop: forward or back, one step at a time.</p>
+          <pre class="blocks">repeat until &lt;&lt;(found) = (1)&gt; or &lt;(depth) = (0)&gt;&gt;
+  look for the next good square :: custom
+  if &lt;(ok) = (0)&gt; then
+    change [backs v] by (1)
+    delete (depth) of [from v]
+    change [depth v] by (-1)
+    if &lt;(depth) &gt; (0)&gt; then
+      delete (depth) of [path v]
+    end
+  else
+    add (ok) to [path v]
+    replace item (depth) of [from v] with ((ok) + (1))
+    if &lt;(depth) = (length of [letters v])&gt; then
+      set [found v] to (1)
+    else
+      change [depth v] by (1)
+      add (1) to [from v]
+    end
+  end
+end</pre>
+          <p class="note">
+            <i>path</i> and <i>from</i> are the stack: the square chosen for each letter, and where to carry on looking for
+            it after a step back. (The project writes the search for the next square out in full.)
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>t</kbd> types a word to look for, <kbd>r</kbd> shakes the sixteen real Boggle cubes into a new board. Gold squares are the path; a red square is where the search just backed out.</li>
+          <li><b>Count the steps back.</b> On the demo board, try <i>stand</i>, <i>aster</i> and <i>start</i>. Which needs the most backing up, and why?</li>
+          <li><b>Reuse allowed.</b> <code>boggle</code> has an option to let a cube be used twice. Remove the "not in path" test. Which new words can you find?</li>
+          <li><b>Longest word.</b> Roll a board and find the longest word you can. Is it really there?</li>
+        </ul>
+        <p class="small">
+          <code>boggle</code> also finds every word of its dictionary on the board for the computer's list, using the same
+          <code>checkword()</code>. Checked by playing it in the Scratch engine (<code>npm run check</code>): 48 searches on 12 rolled
+          boards give the same path, the same squares tried and the same steps back as the backtracking search in JavaScript.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt and cube letters © 1993 The Regents of the University of California (code by Barry Brachman), BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated
+      with Scratch or the Scratch Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

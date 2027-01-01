@@ -1,0 +1,6073 @@
+{
+ "targets": [
+  {
+   "isStage": true,
+   "name": "Stage",
+   "variables": {
+    "v1": [
+     "rooms",
+     0
+    ],
+    "v2": [
+     "delta",
+     0
+    ],
+    "v3": [
+     "step size",
+     0
+    ],
+    "v4": [
+     "gcd",
+     0
+    ],
+    "v5": [
+     "loops",
+     0
+    ],
+    "v6": [
+     "mode",
+     0
+    ],
+    "v7": [
+     "a",
+     0
+    ],
+    "v8": [
+     "b",
+     0
+    ],
+    "v9": [
+     "r",
+     0
+    ],
+    "va": [
+     "i",
+     0
+    ],
+    "vb": [
+     "j",
+     0
+    ],
+    "vc": [
+     "link",
+     0
+    ],
+    "vd": [
+     "busy",
+     0
+    ]
+   },
+   "lists": {
+    "le": [
+     "tunnel 1",
+     []
+    ],
+    "lf": [
+     "tunnel 2",
+     []
+    ],
+    "lg": [
+     "tunnel 3",
+     []
+    ],
+    "lh": [
+     "visited",
+     []
+    ]
+   },
+   "broadcasts": {
+    "mi": "new cave"
+   },
+   "blocks": {},
+   "comments": {},
+   "currentCostume": 0,
+   "costumes": [
+    {
+     "name": "cave",
+     "dataFormat": "svg",
+     "assetId": "75caf676eef2e57bfa43d64cbf149526",
+     "md5ext": "75caf676eef2e57bfa43d64cbf149526.svg",
+     "rotationCenterX": 240,
+     "rotationCenterY": 180
+    }
+   ],
+   "sounds": [],
+   "volume": 100,
+   "layerOrder": 0,
+   "tempo": 60,
+   "videoTransparency": 50,
+   "videoState": "on",
+   "textToSpeechLanguage": null
+  },
+  {
+   "isStage": false,
+   "name": "Cave",
+   "variables": {},
+   "lists": {},
+   "broadcasts": {},
+   "blocks": {
+    "bj": {
+     "opcode": "event_whenflagclicked",
+     "next": "bk",
+     "parent": null,
+     "inputs": {},
+     "fields": {},
+     "shadow": false,
+     "topLevel": true,
+     "x": 40,
+     "y": 40
+    },
+    "bk": {
+     "opcode": "looks_hide",
+     "next": "bl",
+     "parent": "bj",
+     "inputs": {},
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "bl": {
+     "opcode": "data_setvariableto",
+     "next": "bm",
+     "parent": "bk",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "20"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "bm": {
+     "opcode": "data_setvariableto",
+     "next": "bn",
+     "parent": "bl",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "good"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "mode",
+       "v6"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "bn": {
+     "opcode": "event_broadcast",
+     "next": null,
+     "parent": "bm",
+     "inputs": {
+      "BROADCAST_INPUT": [
+       1,
+       [
+        11,
+        "new cave",
+        "mi"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "bo": {
+     "opcode": "event_whenkeypressed",
+     "next": "bt",
+     "parent": null,
+     "inputs": {},
+     "fields": {
+      "KEY_OPTION": [
+       "space",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": true,
+     "x": 980,
+     "y": 40
+    },
+    "bp": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "bq",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "busy",
+       "vd"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "bq": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "bt",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "bp",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "br": {
+     "opcode": "data_setvariableto",
+     "next": "bs",
+     "parent": "bt",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "good"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "mode",
+       "v6"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "bs": {
+     "opcode": "event_broadcast",
+     "next": null,
+     "parent": "br",
+     "inputs": {
+      "BROADCAST_INPUT": [
+       1,
+       [
+        11,
+        "new cave",
+        "mi"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "bt": {
+     "opcode": "control_if",
+     "next": null,
+     "parent": "bo",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "bq"
+      ],
+      "SUBSTACK": [
+       2,
+       "br"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "bu": {
+     "opcode": "event_whenkeypressed",
+     "next": "bz",
+     "parent": null,
+     "inputs": {},
+     "fields": {
+      "KEY_OPTION": [
+       "b",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": true,
+     "x": 980,
+     "y": 330
+    },
+    "bv": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "bw",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "busy",
+       "vd"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "bw": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "bz",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "bv",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "bx": {
+     "opcode": "data_setvariableto",
+     "next": "by",
+     "parent": "bz",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "bad"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "mode",
+       "v6"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "by": {
+     "opcode": "event_broadcast",
+     "next": null,
+     "parent": "bx",
+     "inputs": {
+      "BROADCAST_INPUT": [
+       1,
+       [
+        11,
+        "new cave",
+        "mi"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "bz": {
+     "opcode": "control_if",
+     "next": null,
+     "parent": "bu",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "bw"
+      ],
+      "SUBSTACK": [
+       2,
+       "bx"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b10": {
+     "opcode": "event_whenkeypressed",
+     "next": "b19",
+     "parent": null,
+     "inputs": {},
+     "fields": {
+      "KEY_OPTION": [
+       "up arrow",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": true,
+     "x": 40,
+     "y": 380
+    },
+    "b11": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b12",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "busy",
+       "vd"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b12": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b15",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b11",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b13": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b14",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b14": {
+     "opcode": "operator_lt",
+     "next": null,
+     "parent": "b15",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b13",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "30"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b15": {
+     "opcode": "operator_and",
+     "next": null,
+     "parent": "b19",
+     "inputs": {
+      "OPERAND1": [
+       2,
+       "b12"
+      ],
+      "OPERAND2": [
+       2,
+       "b14"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b16": {
+     "opcode": "data_changevariableby",
+     "next": "b17",
+     "parent": "b19",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b17": {
+     "opcode": "data_setvariableto",
+     "next": "b18",
+     "parent": "b16",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "good"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "mode",
+       "v6"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b18": {
+     "opcode": "event_broadcast",
+     "next": null,
+     "parent": "b17",
+     "inputs": {
+      "BROADCAST_INPUT": [
+       1,
+       [
+        11,
+        "new cave",
+        "mi"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b19": {
+     "opcode": "control_if",
+     "next": null,
+     "parent": "b10",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "b15"
+      ],
+      "SUBSTACK": [
+       2,
+       "b16"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1a": {
+     "opcode": "event_whenkeypressed",
+     "next": "b1j",
+     "parent": null,
+     "inputs": {},
+     "fields": {
+      "KEY_OPTION": [
+       "down arrow",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": true,
+     "x": 980,
+     "y": 620
+    },
+    "b1b": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b1c",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "busy",
+       "vd"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1c": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b1f",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b1b",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1d": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b1e",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1e": {
+     "opcode": "operator_gt",
+     "next": null,
+     "parent": "b1f",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b1d",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "10"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1f": {
+     "opcode": "operator_and",
+     "next": null,
+     "parent": "b1j",
+     "inputs": {
+      "OPERAND1": [
+       2,
+       "b1c"
+      ],
+      "OPERAND2": [
+       2,
+       "b1e"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1g": {
+     "opcode": "data_changevariableby",
+     "next": "b1h",
+     "parent": "b1j",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        4,
+        "-1"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1h": {
+     "opcode": "data_setvariableto",
+     "next": "b1i",
+     "parent": "b1g",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "good"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "mode",
+       "v6"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1i": {
+     "opcode": "event_broadcast",
+     "next": null,
+     "parent": "b1h",
+     "inputs": {
+      "BROADCAST_INPUT": [
+       1,
+       [
+        11,
+        "new cave",
+        "mi"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1j": {
+     "opcode": "control_if",
+     "next": null,
+     "parent": "b1a",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "b1f"
+      ],
+      "SUBSTACK": [
+       2,
+       "b1g"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1k": {
+     "opcode": "event_whenbroadcastreceived",
+     "next": "b1l",
+     "parent": null,
+     "inputs": {},
+     "fields": {
+      "BROADCAST_OPTION": [
+       "new cave",
+       "mi"
+      ]
+     },
+     "shadow": false,
+     "topLevel": true,
+     "x": 40,
+     "y": 720
+    },
+    "b1l": {
+     "opcode": "data_setvariableto",
+     "next": "b1m",
+     "parent": "b1k",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "1"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "busy",
+       "vd"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1m": {
+     "opcode": "looks_say",
+     "next": "b1n",
+     "parent": "b1l",
+     "inputs": {
+      "MESSAGE": [
+       1,
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1n": {
+     "opcode": "data_setvariableto",
+     "next": "b2n",
+     "parent": "b1m",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "gcd",
+       "v4"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1o": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b1p",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "mode",
+       "v6"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1p": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b1s",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b1o",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "good"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1q": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b1r",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "gcd",
+       "v4"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1r": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b1s",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b1q",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1s": {
+     "opcode": "operator_and",
+     "next": null,
+     "parent": "b1y",
+     "inputs": {
+      "OPERAND1": [
+       2,
+       "b1p"
+      ],
+      "OPERAND2": [
+       2,
+       "b1r"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1t": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b1u",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "mode",
+       "v6"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1u": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b1x",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b1t",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "bad"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1v": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b1w",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "gcd",
+       "v4"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1w": {
+     "opcode": "operator_gt",
+     "next": null,
+     "parent": "b1x",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b1v",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1x": {
+     "opcode": "operator_and",
+     "next": null,
+     "parent": "b1y",
+     "inputs": {
+      "OPERAND1": [
+       2,
+       "b1u"
+      ],
+      "OPERAND2": [
+       2,
+       "b1w"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1y": {
+     "opcode": "operator_or",
+     "next": null,
+     "parent": "b2n",
+     "inputs": {
+      "OPERAND1": [
+       2,
+       "b1s"
+      ],
+      "OPERAND2": [
+       2,
+       "b1x"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b1z": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b20",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b20": {
+     "opcode": "operator_subtract",
+     "next": null,
+     "parent": "b21",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b1z",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b21": {
+     "opcode": "operator_random",
+     "next": null,
+     "parent": "b22",
+     "inputs": {
+      "FROM": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ],
+      "TO": [
+       3,
+       "b20",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b22": {
+     "opcode": "data_setvariableto",
+     "next": "b25",
+     "parent": "b2n",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b21",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "delta",
+       "v2"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b23": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b24",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "delta",
+       "v2"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b24": {
+     "opcode": "operator_add",
+     "next": null,
+     "parent": "b25",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b23",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b25": {
+     "opcode": "data_setvariableto",
+     "next": "b27",
+     "parent": "b22",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b24",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "step size",
+       "v3"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b26": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b27",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b27": {
+     "opcode": "data_setvariableto",
+     "next": "b29",
+     "parent": "b25",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b26",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "a",
+       "v7"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b28": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b29",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "step size",
+       "v3"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b29": {
+     "opcode": "data_setvariableto",
+     "next": "b2k",
+     "parent": "b27",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b28",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "b",
+       "v8"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2a": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b2b",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "b",
+       "v8"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2b": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b2k",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b2a",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2c": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b2e",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "a",
+       "v7"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2d": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b2e",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "b",
+       "v8"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2e": {
+     "opcode": "operator_mod",
+     "next": null,
+     "parent": "b2f",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b2c",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b2d",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2f": {
+     "opcode": "data_setvariableto",
+     "next": "b2h",
+     "parent": "b2k",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b2e",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "r",
+       "v9"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2g": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b2h",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "b",
+       "v8"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2h": {
+     "opcode": "data_setvariableto",
+     "next": "b2j",
+     "parent": "b2f",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b2g",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "a",
+       "v7"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2i": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b2j",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "r",
+       "v9"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2j": {
+     "opcode": "data_setvariableto",
+     "next": null,
+     "parent": "b2h",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b2i",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "b",
+       "v8"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2k": {
+     "opcode": "control_repeat_until",
+     "next": "b2m",
+     "parent": "b29",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "b2b"
+      ],
+      "SUBSTACK": [
+       2,
+       "b2f"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2l": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b2m",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "a",
+       "v7"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2m": {
+     "opcode": "data_setvariableto",
+     "next": null,
+     "parent": "b2k",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b2l",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "gcd",
+       "v4"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2n": {
+     "opcode": "control_repeat_until",
+     "next": "b2o",
+     "parent": "b1n",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "b1y"
+      ],
+      "SUBSTACK": [
+       2,
+       "b22"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2o": {
+     "opcode": "data_deletealloflist",
+     "next": "b2p",
+     "parent": "b2n",
+     "inputs": {},
+     "fields": {
+      "LIST": [
+       "tunnel 1",
+       "le"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2p": {
+     "opcode": "data_deletealloflist",
+     "next": "b2q",
+     "parent": "b2o",
+     "inputs": {},
+     "fields": {
+      "LIST": [
+       "tunnel 2",
+       "lf"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2q": {
+     "opcode": "data_deletealloflist",
+     "next": "b2r",
+     "parent": "b2p",
+     "inputs": {},
+     "fields": {
+      "LIST": [
+       "tunnel 3",
+       "lg"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2r": {
+     "opcode": "data_deletealloflist",
+     "next": "b31",
+     "parent": "b2q",
+     "inputs": {},
+     "fields": {
+      "LIST": [
+       "visited",
+       "lh"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2s": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b2u",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2t": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b2u",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "delta",
+       "v2"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2u": {
+     "opcode": "operator_add",
+     "next": null,
+     "parent": "b2w",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b2s",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b2t",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2v": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b2w",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2w": {
+     "opcode": "operator_mod",
+     "next": null,
+     "parent": "b2x",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b2u",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b2v",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2x": {
+     "opcode": "operator_add",
+     "next": null,
+     "parent": "b2y",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b2w",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2y": {
+     "opcode": "data_addtolist",
+     "next": "b2z",
+     "parent": "b33",
+     "inputs": {
+      "ITEM": [
+       3,
+       "b2x",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 1",
+       "le"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b2z": {
+     "opcode": "data_addtolist",
+     "next": "b30",
+     "parent": "b2y",
+     "inputs": {
+      "ITEM": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 2",
+       "lf"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b30": {
+     "opcode": "data_addtolist",
+     "next": null,
+     "parent": "b2z",
+     "inputs": {
+      "ITEM": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "visited",
+       "lh"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b31": {
+     "opcode": "data_setvariableto",
+     "next": "b34",
+     "parent": "b2r",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b32": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b34",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b33": {
+     "opcode": "data_changevariableby",
+     "next": "b2y",
+     "parent": "b34",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b34": {
+     "opcode": "control_repeat",
+     "next": "b39",
+     "parent": "b31",
+     "inputs": {
+      "TIMES": [
+       3,
+       "b32",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "SUBSTACK": [
+       2,
+       "b33"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b35": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b36",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b36": {
+     "opcode": "data_itemoflist",
+     "next": null,
+     "parent": "b38",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b35",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 1",
+       "le"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b37": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b38",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b38": {
+     "opcode": "data_replaceitemoflist",
+     "next": null,
+     "parent": "b3b",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b36",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "ITEM": [
+       3,
+       "b37",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 2",
+       "lf"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b39": {
+     "opcode": "data_setvariableto",
+     "next": "b3c",
+     "parent": "b34",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3a": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b3c",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3b": {
+     "opcode": "data_changevariableby",
+     "next": "b38",
+     "parent": "b3c",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3c": {
+     "opcode": "control_repeat",
+     "next": "b3z",
+     "parent": "b39",
+     "inputs": {
+      "TIMES": [
+       3,
+       "b3a",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "SUBSTACK": [
+       2,
+       "b3b"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3d": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b3e",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3e": {
+     "opcode": "data_setvariableto",
+     "next": "b3w",
+     "parent": "b41",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b3d",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "link",
+       "vc"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3f": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b3h",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "link",
+       "vc"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3g": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b3h",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3h": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b3r",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b3f",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       3,
+       "b3g",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3i": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b3l",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "link",
+       "vc"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3j": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b3k",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3k": {
+     "opcode": "data_itemoflist",
+     "next": null,
+     "parent": "b3l",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b3j",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 1",
+       "le"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3l": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b3q",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b3i",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       3,
+       "b3k",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3m": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b3p",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "link",
+       "vc"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3n": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b3o",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3o": {
+     "opcode": "data_itemoflist",
+     "next": null,
+     "parent": "b3p",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b3n",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 2",
+       "lf"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3p": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b3q",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b3m",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       3,
+       "b3o",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3q": {
+     "opcode": "operator_or",
+     "next": null,
+     "parent": "b3r",
+     "inputs": {
+      "OPERAND1": [
+       2,
+       "b3l"
+      ],
+      "OPERAND2": [
+       2,
+       "b3p"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3r": {
+     "opcode": "operator_or",
+     "next": null,
+     "parent": "b3s",
+     "inputs": {
+      "OPERAND1": [
+       2,
+       "b3h"
+      ],
+      "OPERAND2": [
+       2,
+       "b3q"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3s": {
+     "opcode": "operator_not",
+     "next": null,
+     "parent": "b3w",
+     "inputs": {
+      "OPERAND": [
+       2,
+       "b3r"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3t": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b3u",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3u": {
+     "opcode": "operator_random",
+     "next": null,
+     "parent": "b3v",
+     "inputs": {
+      "FROM": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ],
+      "TO": [
+       3,
+       "b3t",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3v": {
+     "opcode": "data_setvariableto",
+     "next": null,
+     "parent": "b3w",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b3u",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "link",
+       "vc"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3w": {
+     "opcode": "control_repeat_until",
+     "next": "b3y",
+     "parent": "b3e",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "b3s"
+      ],
+      "SUBSTACK": [
+       2,
+       "b3v"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3x": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b3y",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "link",
+       "vc"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3y": {
+     "opcode": "data_addtolist",
+     "next": null,
+     "parent": "b3w",
+     "inputs": {
+      "ITEM": [
+       3,
+       "b3x",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 3",
+       "lg"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b3z": {
+     "opcode": "data_setvariableto",
+     "next": "b42",
+     "parent": "b3c",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b40": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b42",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b41": {
+     "opcode": "data_changevariableby",
+     "next": "b3e",
+     "parent": "b42",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b42": {
+     "opcode": "control_repeat",
+     "next": "b43",
+     "parent": "b3z",
+     "inputs": {
+      "TIMES": [
+       3,
+       "b40",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "SUBSTACK": [
+       2,
+       "b41"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b43": {
+     "opcode": "data_setvariableto",
+     "next": "b4k",
+     "parent": "b42",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "loops",
+       "v5"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b44": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b45",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b45": {
+     "opcode": "data_itemoflist",
+     "next": null,
+     "parent": "b46",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b44",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "visited",
+       "lh"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b46": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b4j",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b45",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b47": {
+     "opcode": "data_changevariableby",
+     "next": "b49",
+     "parent": "b4j",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "loops",
+       "v5"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b48": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b49",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b49": {
+     "opcode": "data_setvariableto",
+     "next": "b4i",
+     "parent": "b47",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b48",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "j",
+       "vb"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4a": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b4b",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "j",
+       "vb"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4b": {
+     "opcode": "data_itemoflist",
+     "next": null,
+     "parent": "b4c",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b4a",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "visited",
+       "lh"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4c": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b4i",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b4b",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4d": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b4e",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "j",
+       "vb"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4e": {
+     "opcode": "data_replaceitemoflist",
+     "next": "b4h",
+     "parent": "b4i",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b4d",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "ITEM": [
+       1,
+       [
+        10,
+        "1"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "visited",
+       "lh"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4f": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b4g",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "j",
+       "vb"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4g": {
+     "opcode": "data_itemoflist",
+     "next": null,
+     "parent": "b4h",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b4f",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 1",
+       "le"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4h": {
+     "opcode": "data_setvariableto",
+     "next": null,
+     "parent": "b4e",
+     "inputs": {
+      "VALUE": [
+       3,
+       "b4g",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "j",
+       "vb"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4i": {
+     "opcode": "control_repeat_until",
+     "next": null,
+     "parent": "b49",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "b4c"
+      ],
+      "SUBSTACK": [
+       2,
+       "b4e"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4j": {
+     "opcode": "control_if",
+     "next": null,
+     "parent": "b4m",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "b46"
+      ],
+      "SUBSTACK": [
+       2,
+       "b47"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4k": {
+     "opcode": "data_setvariableto",
+     "next": "b4n",
+     "parent": "b43",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4l": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b4n",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4m": {
+     "opcode": "data_changevariableby",
+     "next": "b4j",
+     "parent": "b4n",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4n": {
+     "opcode": "control_repeat",
+     "next": "b4o",
+     "parent": "b4k",
+     "inputs": {
+      "TIMES": [
+       3,
+       "b4l",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "SUBSTACK": [
+       2,
+       "b4m"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4o": {
+     "opcode": "pen_clear",
+     "next": "b4p",
+     "parent": "b4n",
+     "inputs": {},
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4p": {
+     "opcode": "pen_setPenSizeTo",
+     "next": "b4q",
+     "parent": "b4o",
+     "inputs": {
+      "SIZE": [
+       1,
+       [
+        4,
+        "2"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4q": {
+     "opcode": "pen_setPenColorToColor",
+     "next": "b5y",
+     "parent": "b4p",
+     "inputs": {
+      "COLOR": [
+       1,
+       [
+        9,
+        "#4a5878"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4r": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b4s",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "mode",
+       "v6"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4s": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b5y",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b4r",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "good"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4t": {
+     "opcode": "pen_penUp",
+     "next": "b59",
+     "parent": "b5w",
+     "inputs": {},
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4u": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b4v",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4v": {
+     "opcode": "operator_subtract",
+     "next": null,
+     "parent": "b4y",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b4u",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4w": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b4x",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4x": {
+     "opcode": "operator_divide",
+     "next": null,
+     "parent": "b4y",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "360"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b4w",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4y": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b4z",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b4v",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b4x",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b4z": {
+     "opcode": "operator_mathop",
+     "next": null,
+     "parent": "b50",
+     "inputs": {
+      "NUM": [
+       3,
+       "b4y",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "OPERATOR": [
+       "sin",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b50": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b59",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "150"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b4z",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b51": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b52",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b52": {
+     "opcode": "operator_subtract",
+     "next": null,
+     "parent": "b55",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b51",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b53": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b54",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b54": {
+     "opcode": "operator_divide",
+     "next": null,
+     "parent": "b55",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "360"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b53",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b55": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b56",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b52",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b54",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b56": {
+     "opcode": "operator_mathop",
+     "next": null,
+     "parent": "b57",
+     "inputs": {
+      "NUM": [
+       3,
+       "b55",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "OPERATOR": [
+       "cos",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b57": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b58",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "150"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b56",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b58": {
+     "opcode": "operator_add",
+     "next": null,
+     "parent": "b59",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "-8"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b57",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b59": {
+     "opcode": "motion_gotoxy",
+     "next": "b5a",
+     "parent": "b4t",
+     "inputs": {
+      "X": [
+       3,
+       "b50",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "Y": [
+       3,
+       "b58",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5a": {
+     "opcode": "pen_penDown",
+     "next": "b5s",
+     "parent": "b59",
+     "inputs": {},
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5b": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b5c",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5c": {
+     "opcode": "data_itemoflist",
+     "next": null,
+     "parent": "b5d",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b5b",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 3",
+       "lg"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5d": {
+     "opcode": "operator_subtract",
+     "next": null,
+     "parent": "b5g",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b5c",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5e": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b5f",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5f": {
+     "opcode": "operator_divide",
+     "next": null,
+     "parent": "b5g",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "360"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b5e",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5g": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b5h",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b5d",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b5f",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5h": {
+     "opcode": "operator_mathop",
+     "next": null,
+     "parent": "b5i",
+     "inputs": {
+      "NUM": [
+       3,
+       "b5g",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "OPERATOR": [
+       "sin",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5i": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b5s",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "150"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b5h",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5j": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b5k",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5k": {
+     "opcode": "data_itemoflist",
+     "next": null,
+     "parent": "b5l",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b5j",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 3",
+       "lg"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5l": {
+     "opcode": "operator_subtract",
+     "next": null,
+     "parent": "b5o",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b5k",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5m": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b5n",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5n": {
+     "opcode": "operator_divide",
+     "next": null,
+     "parent": "b5o",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "360"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b5m",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5o": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b5p",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b5l",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b5n",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5p": {
+     "opcode": "operator_mathop",
+     "next": null,
+     "parent": "b5q",
+     "inputs": {
+      "NUM": [
+       3,
+       "b5o",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "OPERATOR": [
+       "cos",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5q": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b5r",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "150"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b5p",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5r": {
+     "opcode": "operator_add",
+     "next": null,
+     "parent": "b5s",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "-8"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b5q",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5s": {
+     "opcode": "motion_gotoxy",
+     "next": "b5t",
+     "parent": "b5a",
+     "inputs": {
+      "X": [
+       3,
+       "b5i",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "Y": [
+       3,
+       "b5r",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5t": {
+     "opcode": "pen_penUp",
+     "next": null,
+     "parent": "b5s",
+     "inputs": {},
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5u": {
+     "opcode": "data_setvariableto",
+     "next": "b5x",
+     "parent": "b5y",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5v": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b5x",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5w": {
+     "opcode": "data_changevariableby",
+     "next": "b4t",
+     "parent": "b5x",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5x": {
+     "opcode": "control_repeat",
+     "next": null,
+     "parent": "b5u",
+     "inputs": {
+      "TIMES": [
+       3,
+       "b5v",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "SUBSTACK": [
+       2,
+       "b5w"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5y": {
+     "opcode": "control_if",
+     "next": "b5z",
+     "parent": "b4q",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "b4s"
+      ],
+      "SUBSTACK": [
+       2,
+       "b5u"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b5z": {
+     "opcode": "pen_setPenSizeTo",
+     "next": "b64",
+     "parent": "b5y",
+     "inputs": {
+      "SIZE": [
+       1,
+       [
+        4,
+        "4"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b60": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b61",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "mode",
+       "v6"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b61": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b64",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b60",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "good"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b62": {
+     "opcode": "pen_setPenColorToColor",
+     "next": null,
+     "parent": "b64",
+     "inputs": {
+      "COLOR": [
+       1,
+       [
+        9,
+        "#ffd166"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b63": {
+     "opcode": "pen_setPenColorToColor",
+     "next": null,
+     "parent": "b64",
+     "inputs": {
+      "COLOR": [
+       1,
+       [
+        9,
+        "#ff5a5a"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b64": {
+     "opcode": "control_if_else",
+     "next": "b76",
+     "parent": "b5z",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "b61"
+      ],
+      "SUBSTACK": [
+       2,
+       "b62"
+      ],
+      "SUBSTACK2": [
+       2,
+       "b63"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b65": {
+     "opcode": "pen_penUp",
+     "next": "b6l",
+     "parent": "b78",
+     "inputs": {},
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b66": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b67",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b67": {
+     "opcode": "operator_subtract",
+     "next": null,
+     "parent": "b6a",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b66",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b68": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b69",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b69": {
+     "opcode": "operator_divide",
+     "next": null,
+     "parent": "b6a",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "360"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b68",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6a": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b6b",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b67",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b69",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6b": {
+     "opcode": "operator_mathop",
+     "next": null,
+     "parent": "b6c",
+     "inputs": {
+      "NUM": [
+       3,
+       "b6a",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "OPERATOR": [
+       "sin",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6c": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b6l",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "150"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b6b",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6d": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b6e",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6e": {
+     "opcode": "operator_subtract",
+     "next": null,
+     "parent": "b6h",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b6d",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6f": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b6g",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6g": {
+     "opcode": "operator_divide",
+     "next": null,
+     "parent": "b6h",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "360"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b6f",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6h": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b6i",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b6e",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b6g",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6i": {
+     "opcode": "operator_mathop",
+     "next": null,
+     "parent": "b6j",
+     "inputs": {
+      "NUM": [
+       3,
+       "b6h",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "OPERATOR": [
+       "cos",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6j": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b6k",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "150"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b6i",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6k": {
+     "opcode": "operator_add",
+     "next": null,
+     "parent": "b6l",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "-8"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b6j",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6l": {
+     "opcode": "motion_gotoxy",
+     "next": "b6m",
+     "parent": "b65",
+     "inputs": {
+      "X": [
+       3,
+       "b6c",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "Y": [
+       3,
+       "b6k",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6m": {
+     "opcode": "pen_penDown",
+     "next": "b74",
+     "parent": "b6l",
+     "inputs": {},
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6n": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b6o",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6o": {
+     "opcode": "data_itemoflist",
+     "next": null,
+     "parent": "b6p",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b6n",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 1",
+       "le"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6p": {
+     "opcode": "operator_subtract",
+     "next": null,
+     "parent": "b6s",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b6o",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6q": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b6r",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6r": {
+     "opcode": "operator_divide",
+     "next": null,
+     "parent": "b6s",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "360"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b6q",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6s": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b6t",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b6p",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b6r",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6t": {
+     "opcode": "operator_mathop",
+     "next": null,
+     "parent": "b6u",
+     "inputs": {
+      "NUM": [
+       3,
+       "b6s",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "OPERATOR": [
+       "sin",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6u": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b74",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "150"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b6t",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6v": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b6w",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6w": {
+     "opcode": "data_itemoflist",
+     "next": null,
+     "parent": "b6x",
+     "inputs": {
+      "INDEX": [
+       3,
+       "b6v",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "LIST": [
+       "tunnel 1",
+       "le"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6x": {
+     "opcode": "operator_subtract",
+     "next": null,
+     "parent": "b70",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b6w",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6y": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b6z",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b6z": {
+     "opcode": "operator_divide",
+     "next": null,
+     "parent": "b70",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "360"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b6y",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b70": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b71",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b6x",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b6z",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b71": {
+     "opcode": "operator_mathop",
+     "next": null,
+     "parent": "b72",
+     "inputs": {
+      "NUM": [
+       3,
+       "b70",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "OPERATOR": [
+       "cos",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b72": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b73",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "150"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b71",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b73": {
+     "opcode": "operator_add",
+     "next": null,
+     "parent": "b74",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "-8"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b72",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b74": {
+     "opcode": "motion_gotoxy",
+     "next": "b75",
+     "parent": "b6m",
+     "inputs": {
+      "X": [
+       3,
+       "b6u",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "Y": [
+       3,
+       "b73",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b75": {
+     "opcode": "pen_penUp",
+     "next": null,
+     "parent": "b74",
+     "inputs": {},
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b76": {
+     "opcode": "data_setvariableto",
+     "next": "b79",
+     "parent": "b64",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b77": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b79",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b78": {
+     "opcode": "data_changevariableby",
+     "next": "b65",
+     "parent": "b79",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b79": {
+     "opcode": "control_repeat",
+     "next": "b7a",
+     "parent": "b76",
+     "inputs": {
+      "TIMES": [
+       3,
+       "b77",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "SUBSTACK": [
+       2,
+       "b78"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7a": {
+     "opcode": "looks_show",
+     "next": "b7v",
+     "parent": "b79",
+     "inputs": {},
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7b": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b7d",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7c": {
+     "opcode": "looks_costume",
+     "next": null,
+     "parent": "b7d",
+     "inputs": {},
+     "fields": {
+      "COSTUME": [
+       "",
+       null
+      ]
+     },
+     "shadow": true,
+     "topLevel": false
+    },
+    "b7d": {
+     "opcode": "looks_switchcostumeto",
+     "next": "b7t",
+     "parent": "b7x",
+     "inputs": {
+      "COSTUME": [
+       3,
+       "b7b",
+       "b7c"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7e": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b7f",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7f": {
+     "opcode": "operator_subtract",
+     "next": null,
+     "parent": "b7i",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b7e",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7g": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b7h",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7h": {
+     "opcode": "operator_divide",
+     "next": null,
+     "parent": "b7i",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "360"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b7g",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7i": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b7j",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b7f",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b7h",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7j": {
+     "opcode": "operator_mathop",
+     "next": null,
+     "parent": "b7k",
+     "inputs": {
+      "NUM": [
+       3,
+       "b7i",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "OPERATOR": [
+       "sin",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7k": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b7t",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "150"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b7j",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7l": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b7m",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7m": {
+     "opcode": "operator_subtract",
+     "next": null,
+     "parent": "b7p",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b7l",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7n": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b7o",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7o": {
+     "opcode": "operator_divide",
+     "next": null,
+     "parent": "b7p",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "360"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b7n",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7p": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b7q",
+     "inputs": {
+      "NUM1": [
+       3,
+       "b7m",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b7o",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7q": {
+     "opcode": "operator_mathop",
+     "next": null,
+     "parent": "b7r",
+     "inputs": {
+      "NUM": [
+       3,
+       "b7p",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "OPERATOR": [
+       "cos",
+       null
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7r": {
+     "opcode": "operator_multiply",
+     "next": null,
+     "parent": "b7s",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "150"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b7q",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7s": {
+     "opcode": "operator_add",
+     "next": null,
+     "parent": "b7t",
+     "inputs": {
+      "NUM1": [
+       1,
+       [
+        4,
+        "-8"
+       ]
+      ],
+      "NUM2": [
+       3,
+       "b7r",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7t": {
+     "opcode": "motion_gotoxy",
+     "next": "b7u",
+     "parent": "b7d",
+     "inputs": {
+      "X": [
+       3,
+       "b7k",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "Y": [
+       3,
+       "b7s",
+       [
+        4,
+        "0"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7u": {
+     "opcode": "pen_stamp",
+     "next": null,
+     "parent": "b7t",
+     "inputs": {},
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7v": {
+     "opcode": "data_setvariableto",
+     "next": "b7y",
+     "parent": "b7a",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7w": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b7y",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7x": {
+     "opcode": "data_changevariableby",
+     "next": "b7d",
+     "parent": "b7y",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        4,
+        "1"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "i",
+       "va"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7y": {
+     "opcode": "control_repeat",
+     "next": "b80",
+     "parent": "b7v",
+     "inputs": {
+      "TIMES": [
+       3,
+       "b7w",
+       [
+        4,
+        "0"
+       ]
+      ],
+      "SUBSTACK": [
+       2,
+       "b7x"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b7z": {
+     "opcode": "looks_costume",
+     "next": null,
+     "parent": "b80",
+     "inputs": {},
+     "fields": {
+      "COSTUME": [
+       "guide",
+       null
+      ]
+     },
+     "shadow": true,
+     "topLevel": false
+    },
+    "b80": {
+     "opcode": "looks_switchcostumeto",
+     "next": "b81",
+     "parent": "b7y",
+     "inputs": {
+      "COSTUME": [
+       1,
+       "b7z"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b81": {
+     "opcode": "motion_gotoxy",
+     "next": "b8c",
+     "parent": "b80",
+     "inputs": {
+      "X": [
+       1,
+       [
+        4,
+        "0"
+       ]
+      ],
+      "Y": [
+       1,
+       [
+        4,
+        "-8"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b82": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b83",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "loops",
+       "v5"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b83": {
+     "opcode": "operator_equals",
+     "next": null,
+     "parent": "b8c",
+     "inputs": {
+      "OPERAND1": [
+       3,
+       "b82",
+       [
+        10,
+        ""
+       ]
+      ],
+      "OPERAND2": [
+       1,
+       [
+        10,
+        "1"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b84": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b85",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "rooms",
+       "v1"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b85": {
+     "opcode": "operator_join",
+     "next": null,
+     "parent": "b86",
+     "inputs": {
+      "STRING1": [
+       3,
+       "b84",
+       [
+        10,
+        ""
+       ]
+      ],
+      "STRING2": [
+       1,
+       [
+        10,
+        " rooms: every room can be reached."
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b86": {
+     "opcode": "operator_join",
+     "next": null,
+     "parent": "b87",
+     "inputs": {
+      "STRING1": [
+       1,
+       [
+        10,
+        "One ring through all "
+       ]
+      ],
+      "STRING2": [
+       3,
+       "b85",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b87": {
+     "opcode": "looks_say",
+     "next": null,
+     "parent": "b8c",
+     "inputs": {
+      "MESSAGE": [
+       3,
+       "b86",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b88": {
+     "opcode": "data_variable",
+     "next": null,
+     "parent": "b89",
+     "inputs": {},
+     "fields": {
+      "VARIABLE": [
+       "loops",
+       "v5"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    },
+    "b89": {
+     "opcode": "operator_join",
+     "next": null,
+     "parent": "b8a",
+     "inputs": {
+      "STRING1": [
+       3,
+       "b88",
+       [
+        10,
+        ""
+       ]
+      ],
+      "STRING2": [
+       1,
+       [
+        10,
+        " loops. Some rooms can never be reached!"
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b8a": {
+     "opcode": "operator_join",
+     "next": null,
+     "parent": "b8b",
+     "inputs": {
+      "STRING1": [
+       1,
+       [
+        10,
+        "The ring broke into "
+       ]
+      ],
+      "STRING2": [
+       3,
+       "b89",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b8b": {
+     "opcode": "looks_say",
+     "next": null,
+     "parent": "b8c",
+     "inputs": {
+      "MESSAGE": [
+       3,
+       "b8a",
+       [
+        10,
+        ""
+       ]
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b8c": {
+     "opcode": "control_if_else",
+     "next": "b8d",
+     "parent": "b81",
+     "inputs": {
+      "CONDITION": [
+       2,
+       "b83"
+      ],
+      "SUBSTACK": [
+       2,
+       "b87"
+      ],
+      "SUBSTACK2": [
+       2,
+       "b8b"
+      ]
+     },
+     "fields": {},
+     "shadow": false,
+     "topLevel": false
+    },
+    "b8d": {
+     "opcode": "data_setvariableto",
+     "next": null,
+     "parent": "b8c",
+     "inputs": {
+      "VALUE": [
+       1,
+       [
+        10,
+        "0"
+       ]
+      ]
+     },
+     "fields": {
+      "VARIABLE": [
+       "busy",
+       "vd"
+      ]
+     },
+     "shadow": false,
+     "topLevel": false
+    }
+   },
+   "comments": {},
+   "currentCostume": 0,
+   "costumes": [
+    {
+     "name": "1",
+     "dataFormat": "svg",
+     "assetId": "29da0b76d8c1547ca280dc286a5db6db",
+     "md5ext": "29da0b76d8c1547ca280dc286a5db6db.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "2",
+     "dataFormat": "svg",
+     "assetId": "10874a57c95d63a3672a0be460dedcbf",
+     "md5ext": "10874a57c95d63a3672a0be460dedcbf.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "3",
+     "dataFormat": "svg",
+     "assetId": "f77bd9c15d9b53495d2321521f474aec",
+     "md5ext": "f77bd9c15d9b53495d2321521f474aec.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "4",
+     "dataFormat": "svg",
+     "assetId": "96a5bfc0b13dee2d13260015ffac491c",
+     "md5ext": "96a5bfc0b13dee2d13260015ffac491c.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "5",
+     "dataFormat": "svg",
+     "assetId": "e7fa6697b46c042e5b885302f02234c0",
+     "md5ext": "e7fa6697b46c042e5b885302f02234c0.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "6",
+     "dataFormat": "svg",
+     "assetId": "dbe8208808134092928126aaaa3b3925",
+     "md5ext": "dbe8208808134092928126aaaa3b3925.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "7",
+     "dataFormat": "svg",
+     "assetId": "be022a286cb02adcf151006ca642fa91",
+     "md5ext": "be022a286cb02adcf151006ca642fa91.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "8",
+     "dataFormat": "svg",
+     "assetId": "c08b1dee503d5633b9e41390b61a35ae",
+     "md5ext": "c08b1dee503d5633b9e41390b61a35ae.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "9",
+     "dataFormat": "svg",
+     "assetId": "718111d62bbccea79f25a71adede64cb",
+     "md5ext": "718111d62bbccea79f25a71adede64cb.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "10",
+     "dataFormat": "svg",
+     "assetId": "7d50d216d9caf8ea5602e9e6c4555822",
+     "md5ext": "7d50d216d9caf8ea5602e9e6c4555822.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "11",
+     "dataFormat": "svg",
+     "assetId": "059e34c84a8954d50f74ec54f73c9526",
+     "md5ext": "059e34c84a8954d50f74ec54f73c9526.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "12",
+     "dataFormat": "svg",
+     "assetId": "69ed7c44235d49bad852dfde6d40a3d4",
+     "md5ext": "69ed7c44235d49bad852dfde6d40a3d4.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "13",
+     "dataFormat": "svg",
+     "assetId": "0f15ef55ce2ad1d84c871d0dd14732c9",
+     "md5ext": "0f15ef55ce2ad1d84c871d0dd14732c9.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "14",
+     "dataFormat": "svg",
+     "assetId": "114a59835195b164e879e3984f68c3ca",
+     "md5ext": "114a59835195b164e879e3984f68c3ca.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "15",
+     "dataFormat": "svg",
+     "assetId": "943075b92030c23f64586169b6e700b6",
+     "md5ext": "943075b92030c23f64586169b6e700b6.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "16",
+     "dataFormat": "svg",
+     "assetId": "9039f912591bb9cb6bebc3373b713ed0",
+     "md5ext": "9039f912591bb9cb6bebc3373b713ed0.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "17",
+     "dataFormat": "svg",
+     "assetId": "11fc526691bb4bc99d4c8e0c6b8b9006",
+     "md5ext": "11fc526691bb4bc99d4c8e0c6b8b9006.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "18",
+     "dataFormat": "svg",
+     "assetId": "4c6a8bb396e36803125d6b43ca309c4e",
+     "md5ext": "4c6a8bb396e36803125d6b43ca309c4e.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "19",
+     "dataFormat": "svg",
+     "assetId": "51837d51a42ff8a841cda231149062c4",
+     "md5ext": "51837d51a42ff8a841cda231149062c4.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "20",
+     "dataFormat": "svg",
+     "assetId": "3c216aa10901238169da058b69b80227",
+     "md5ext": "3c216aa10901238169da058b69b80227.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "21",
+     "dataFormat": "svg",
+     "assetId": "ac55856ef3300671f57a64ac1b9f5403",
+     "md5ext": "ac55856ef3300671f57a64ac1b9f5403.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "22",
+     "dataFormat": "svg",
+     "assetId": "2ce86e8ddf3988497f9b278c9d828f30",
+     "md5ext": "2ce86e8ddf3988497f9b278c9d828f30.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "23",
+     "dataFormat": "svg",
+     "assetId": "ccd39eae777ee4858a261141a022bc59",
+     "md5ext": "ccd39eae777ee4858a261141a022bc59.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "24",
+     "dataFormat": "svg",
+     "assetId": "60fe1758be0d4ecedcd2e0d4fd24151e",
+     "md5ext": "60fe1758be0d4ecedcd2e0d4fd24151e.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "25",
+     "dataFormat": "svg",
+     "assetId": "ad67ac5555c68a4d9cdaa7f1e2b94379",
+     "md5ext": "ad67ac5555c68a4d9cdaa7f1e2b94379.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "26",
+     "dataFormat": "svg",
+     "assetId": "051ce1b02cab5286dff9e1662e81aa7a",
+     "md5ext": "051ce1b02cab5286dff9e1662e81aa7a.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "27",
+     "dataFormat": "svg",
+     "assetId": "3e5d1924e05a2e85fb2ef3e6b6958edf",
+     "md5ext": "3e5d1924e05a2e85fb2ef3e6b6958edf.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "28",
+     "dataFormat": "svg",
+     "assetId": "58170f9c350eead26d35463ed54b62b3",
+     "md5ext": "58170f9c350eead26d35463ed54b62b3.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "29",
+     "dataFormat": "svg",
+     "assetId": "dffd6d755cdd607d6178372d77285507",
+     "md5ext": "dffd6d755cdd607d6178372d77285507.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "30",
+     "dataFormat": "svg",
+     "assetId": "9fb1b67f550207005f19ecfa4af2028a",
+     "md5ext": "9fb1b67f550207005f19ecfa4af2028a.svg",
+     "rotationCenterX": 15,
+     "rotationCenterY": 15
+    },
+    {
+     "name": "guide",
+     "dataFormat": "svg",
+     "assetId": "19f81014b5946bd9190216b6c7db40b5",
+     "md5ext": "19f81014b5946bd9190216b6c7db40b5.svg",
+     "rotationCenterX": 1,
+     "rotationCenterY": 1
+    }
+   ],
+   "sounds": [],
+   "volume": 100,
+   "layerOrder": 1,
+   "visible": false,
+   "x": 0,
+   "y": 0,
+   "size": 100,
+   "direction": 90,
+   "draggable": false,
+   "rotationStyle": "don't rotate"
+  }
+ ],
+ "monitors": [
+  {
+   "id": "v1",
+   "mode": "default",
+   "opcode": "data_variable",
+   "params": {
+    "VARIABLE": "rooms"
+   },
+   "spriteName": null,
+   "value": 0,
+   "width": 0,
+   "height": 0,
+   "x": 5,
+   "y": 5,
+   "visible": true,
+   "sliderMin": 0,
+   "sliderMax": 100,
+   "isDiscrete": true
+  },
+  {
+   "id": "v2",
+   "mode": "default",
+   "opcode": "data_variable",
+   "params": {
+    "VARIABLE": "delta"
+   },
+   "spriteName": null,
+   "value": 0,
+   "width": 0,
+   "height": 0,
+   "x": 102,
+   "y": 5,
+   "visible": true,
+   "sliderMin": 0,
+   "sliderMax": 100,
+   "isDiscrete": true
+  },
+  {
+   "id": "v3",
+   "mode": "default",
+   "opcode": "data_variable",
+   "params": {
+    "VARIABLE": "step size"
+   },
+   "spriteName": null,
+   "value": 0,
+   "width": 0,
+   "height": 0,
+   "x": 199,
+   "y": 5,
+   "visible": true,
+   "sliderMin": 0,
+   "sliderMax": 100,
+   "isDiscrete": true
+  },
+  {
+   "id": "v4",
+   "mode": "default",
+   "opcode": "data_variable",
+   "params": {
+    "VARIABLE": "gcd"
+   },
+   "spriteName": null,
+   "value": 0,
+   "width": 0,
+   "height": 0,
+   "x": 324,
+   "y": 5,
+   "visible": true,
+   "sliderMin": 0,
+   "sliderMax": 100,
+   "isDiscrete": true
+  },
+  {
+   "id": "v5",
+   "mode": "default",
+   "opcode": "data_variable",
+   "params": {
+    "VARIABLE": "loops"
+   },
+   "spriteName": null,
+   "value": 0,
+   "width": 0,
+   "height": 0,
+   "x": 407,
+   "y": 5,
+   "visible": true,
+   "sliderMin": 0,
+   "sliderMax": 100,
+   "isDiscrete": true
+  }
+ ],
+ "extensions": [
+  "pen"
+ ],
+ "meta": {
+  "semver": "3.0.0",
+  "vm": "4.8.115",
+  "agent": "BSDGames source museum (wump/make-sb3.mjs)"
+ }
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>fortune · an index makes random fair and fast · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 13 · <code>fortune</code> and <code>strfile</code> (Ken Arnold, 1986)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>An index makes random fair and fast</h1>
+        <p>
+          Log in to an old Unix machine and <code>fortune</code> greets you with a random saying, picked from
+          files holding thousands of them, separated by lines with just a <code>%</code> on them.
+        </p>
+        <p>
+          <code>hangman</code> (exhibit 12) picks its word quickly but unfairly, by landing on a random byte. <code>fortune</code>
+          is both quick <b>and</b> fair, because someone did the slow work once, in advance. A helper program,
+          <code>strfile</code>, reads the whole file one time and writes an <b>index</b>: the byte where every
+          fortune begins.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=fortune">▶ Open in the block editor</a>
+          <a class="btn" href="fortune.sb3" download>Download fortune.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Once: build the index.</b> <code>strfile</code> reads line by line. Every time it meets a
+            <code>%</code> line, it writes down the byte where the next fortune begins. It also stores the count.</li>
+          <li><b>Every time: pick a number.</b> With 10 fortunes, <code>fortune</code> picks 0 to 9. Every number is
+            equally likely, so every fortune is too.</li>
+          <li><b>Jump.</b> Entry <i>n</i> of the index says where fortune <i>n</i> starts; entry <i>n + 1</i> says
+            where the next one starts, so the difference is its length. <code>fseek</code> goes straight there.</li>
+        </ol>
+        <p class="why">
+          This is the same trade that makes the index at the back of a book, or a database index, worth having:
+          spend time once to build a table of positions, and every later lookup is a jump instead of a search.
+          The price is that the index must be rebuilt whenever the file changes.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>fortune/strfile/strfile.c</code> (the loop, shortened) and <code>fortune/fortune/fortune.c</code>.</p>
+          <pre><code>/* strfile: one pass over the fortune file */
+add_offset(outf, ftell(inf));      /* the first one */
+last_off = 0;
+do {
+    sp = fgets(string, 256, inf);
+    if (sp == NULL || <mark>(sp[0] == dc &amp;&amp; sp[1] == '\n')</mark>) {
+        pos = ftell(inf);
+        length = pos - last_off - (sp ? strlen(sp) : 0);
+        last_off = pos;
+        if (!length)
+            continue;              /* an empty fortune */
+        <mark>add_offset(outf, pos);</mark>     /* the next one starts here */
+        /* ... note the longest and shortest ... */
+    }
+    /* ... */
+} while (sp != NULL);
+
+/* fortune: get_pos() and get_fort() */
+fp-&gt;pos = <mark>random() % fp-&gt;tbl.str_numstr;</mark>
+if (++(fp-&gt;pos) &gt;= fp-&gt;tbl.str_numstr)
+    fp-&gt;pos -= fp-&gt;tbl.str_numstr;
+/* ... */
+lseek(fp-&gt;datfd, (off_t) (sizeof fp-&gt;tbl +
+      fp-&gt;pos * sizeof Seekpts[0]), SEEK_SET);
+read(fp-&gt;datfd, <mark>Seekpts</mark>, sizeof Seekpts);
+
+/* and to print it: */
+fseek(fp-&gt;inf, (long)Seekpts[0], SEEK_SET);</code></pre>
+          <p class="note">
+            <code>dc</code> is the delimiter character, <code>%</code>. <code>Seekpts</code> holds two numbers read from the index: where the fortune starts and where the next
+            one starts. <code>random() % n</code> gives 0 to n − 1; the <code>++</code> after it just moves on by
+            one, which is still fair.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>strfile (once):
+    index = [0]
+    for each line of the file:
+        if the line is "%":
+            add (where the next line starts)
+                to index
+
+fortune (every time):
+    n = number of fortunes
+    pick = random whole number 0 .. n-1
+    from = index[pick]
+    to   = index[pick + 1]
+    print the file from byte "from",
+          up to the % line before "to"</code></pre>
+          <p class="note">
+            Compare <code>hangman</code>: no index, so it lands on a byte and hopes. Here the random choice is
+            made among the fortunes, not among the bytes.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Librarian's <i>fortune</i> script.</p>
+          <pre class="blocks">set [n v] to ((length of [offsets v]) - (1))
+set [pick v] to (((pick random (0) to ((n) - (1))) + (1)) mod (n))
+set [from v] to (item ((pick) + (1)) of [offsets v])
+set [to v] to (item ((pick) + (2)) of [offsets v])
+set [fortune v] to []
+set [pos v] to (from)
+repeat (((to) - (from)) - (3))
+  change [pos v] by (1)
+  set [fortune v] to (join (fortune) (letter (pos) of (file)))
+end</pre>
+          <p class="note">
+            The whole file is one text with ¶ for every end of line, so <i>letter (pos) of (file)</i> reaches any
+            byte at once, like <code>fseek</code>. The −3 drops the "¶%¶" that ends every fortune.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>space</kbd> gives a fortune (see which index card and which line light up), <kbd>m</kbd> gives 1000 at once, <kbd>s</kbd> runs <code>strfile</code> again and watches it fill the index.</li>
+          <li><b>Fair at last.</b> After <kbd>m</kbd>, are the green bars as even as you expected? Compare with <code>hangman</code>'s.</li>
+          <li><b>A stale index.</b> Add a word to the first fortune in the <i>file</i> variable but do not press <kbd>s</kbd>. What goes wrong, and why?</li>
+          <li><b>Your own fortunes.</b> Replace the sayings with your own (keep the ¶%¶ after each), then rebuild the index.</li>
+        </ul>
+        <p class="small">
+          The sayings here were written for this museum; real fortune files hold thousands. <code>fortune</code> can also pick
+          among several files by percentage, and <code>strfile</code> can shuffle or sort the index. Checked by playing it in the
+          Scratch engine (<code>npm run check</code>): the index holds the right offsets, every pick reads exactly its fortune by
+          jumping to it, and 2,000 picks come out even.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1986, 1989, 1993 The Regents of the University of California (code by Ken Arnold), BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated
+      with Scratch or the Scratch Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

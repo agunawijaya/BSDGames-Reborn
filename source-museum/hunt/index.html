@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hunt · bullets that bounce at right angles · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 4 · <code>hunt</code> (Conrad Huang, Ken Arnold and Greg Couch, UCSF, 1985)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Bullets that bounce at right angles</h1>
+        <p>
+          <code>hunt</code> is a multi-player maze shooter for text terminals: every player sees the maze
+          as letters, and bullets are characters that move across it. Built with the <code>REFLECT</code>
+          option, the maze also holds diagonal walls, drawn as <code>/</code> and <code>\</code>, that
+          <b>bounce bullets</b>.
+        </p>
+        <p>
+          Bouncing sounds like geometry: angles of incidence, sines and cosines. But on a grid a bullet can
+          only move four ways, so the whole of physics fits in <b>a table of four lines</b>. And then the
+          authors added a mischievous twist: every mirror a bullet hits <b>flips round</b>.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=hunt">▶ Open in the block editor</a>
+          <a class="btn" href="hunt.sb3" download>Download hunt.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <p>
+          A bullet has a <b>face</b>: <code>LEFTS</code>, <code>RIGHT</code>, <code>ABOVE</code> or
+          <code>BELOW</code>. Each step it moves one square that way. If the square holds a mirror, the
+          face changes by looking it up:
+        </p>
+        <table class="turns">
+          <thead><tr><th>moving…</th><th>hits <code>/</code></th><th>hits <code>\</code></th></tr></thead>
+          <tbody>
+            <tr><td>left ←</td><td>down ↓</td><td>up ↑</td></tr>
+            <tr><td>right →</td><td>up ↑</td><td>down ↓</td></tr>
+            <tr><td>up ↑</td><td>right →</td><td>left ←</td></tr>
+            <tr><td>down ↓</td><td>left ←</td><td>right →</td></tr>
+          </tbody>
+        </table>
+        <p class="why">
+          No angles, no trigonometry: a right-angle bounce is just <b>renaming the direction</b>. Then
+          <code>Maze[y][x] = WALL5</code> turns the <code>/</code> it hit into a <code>\</code> (and back
+          again), so the next bullet down the same corridor goes somewhere else. In a game for many
+          players, that makes the maze itself change as people shoot.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>hunt/huntd/shots.c</code>, inside <code>move_normal_shot()</code>: one step of a bullet (other kinds of square left out).</p>
+          <pre><code>switch (bp->b_face) {     /* take one step */
+  case LEFTS: x--; break;
+  case RIGHT: x++; break;
+  case ABOVE: y--; break;
+  case BELOW: y++; break;
+}
+
+switch (Maze[y][x]) {
+# ifdef REFLECT
+  case WALL4:   /* reflecting walls */
+    switch (bp->b_face) {
+      case LEFTS: bp->b_face = BELOW; break;
+      case RIGHT: bp->b_face = ABOVE; break;
+      case ABOVE: bp->b_face = RIGHT; break;
+      case BELOW: bp->b_face = LEFTS; break;
+    }
+    <mark>Maze[y][x] = WALL5;</mark>
+    break;
+  case WALL5:
+    switch (bp->b_face) {
+      case LEFTS: bp->b_face = ABOVE; break;
+      case RIGHT: bp->b_face = BELOW; break;
+      case ABOVE: bp->b_face = LEFTS; break;
+      case BELOW: bp->b_face = RIGHT; break;
+    }
+    <mark>Maze[y][x] = WALL4;</mark>
+    break;
+# endif</code></pre>
+          <p class="note">
+            In <code>hunt.h</code>, <code>WALL4</code> is the character <code>'/'</code> and
+            <code>WALL5</code> is <code>'\\'</code>: the maze is stored as the very letters players see.
+            Bullets move <code>BULSPD</code> = 5 squares per turn.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>turn at /  = { left: down,  right: up,
+               up: right,   down: left }
+turn at \  = { left: up,    right: down,
+               up: left,    down: right }
+
+move a bullet:
+    repeat:
+        step one square in direction face
+        if outside the maze: stop
+        if the square is /:
+            face = turn at /  [face]
+            make the square \
+        else if the square is \:
+            face = turn at \  [face]
+            make the square /</code></pre>
+          <p class="note">
+            Notice the two tables are the same four moves in a different order. Also notice that a
+            <code>/</code> mirror swaps left with down and right with up: a bounce is its own undo.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The bullet sprite's main loop. Directions are numbers 1–4, the tables are lists.</p>
+          <pre class="blocks">repeat until &lt;(done) = (1)&gt;
+  change [bx v] by (item (dir) of [step x v])
+  change [by v] by (item (dir) of [step y v])
+  if &lt;outside the maze?&gt; then
+    set [done v] to (1)
+  else
+    set [cell v] to (item (here) of [maze v])
+    if &lt;(cell) = (1)&gt; then
+      set [dir v] to (item (dir) of [slash turns v])
+      replace item (here) of [maze v] with (2)
+    end
+    if &lt;(cell) = (2)&gt; then
+      set [dir v] to (item (dir) of [backslash turns v])
+      replace item (here) of [maze v] with (1)
+    end
+  end
+  go to x: (...) y: (...)
+end</pre>
+          <p class="note">
+            <i>outside the maze?</i> and <i>here</i> stand for the longer blocks in the project
+            (<code>here</code> is <code>row × 18 + column + 1</code>, the square's place in the list).
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>↑</kbd> <kbd>↓</kbd> aim the gun, <kbd>space</kbd> fires, <kbd>f</kbd> turns mirror flipping on or off, <kbd>r</kbd> makes a new maze. <b>Click a square</b> to place or turn a mirror.</li>
+          <li><b>Fire twice.</b> Shoot the same row two times with flipping on. Why does the second bullet take another road?</li>
+          <li><b>Build a trap.</b> With flipping off, place four mirrors so a bullet goes round in a square for ever. (The project stops it after 300 steps, just in case.)</li>
+          <li><b>Add a door.</b> Built with <code>RANDOM</code>, <code>hunt</code> also has doors (<code>#</code>) that send a bullet off in a random direction. Add a third kind of square that does that.</li>
+        </ul>
+        <p class="small">
+          In <code>hunt</code> a bullet that hits an ordinary wall explodes; here it simply stops at the edge.
+          Checked by playing it in the Scratch engine (<code>npm run check</code>): 30 random shots are compared
+          square by square with a copy of <code>move_normal_shot()</code>, including every mirror flip.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1983–2003 The Regents of the University of California (hunt by Conrad Huang, Ken Arnold
+      and Greg Couch), BSD licence (see <code>ATTRIBUTION.md</code>). The block editor is built on the
+      open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the Scratch
+      Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

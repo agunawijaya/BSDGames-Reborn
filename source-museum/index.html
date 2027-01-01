@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Source museum · BSDGames</title>
+    <link rel="stylesheet" href="museum.css" />
+  </head>
+  <body>
+    <header class="top"><span>BSDGames · Source museum</span></header>
+    <main>
+      <h1>How the old games think</h1>
+      <p style="max-width: 760px">
+        Each exhibit takes one clever idea from the original BSD programs and shows it three ways: the
+        real C code from 1980s Berkeley, plain pseudocode, and blocks you can run and change in the
+        built-in block editor. No installation: everything runs in the browser.
+      </p>
+      <div class="cards">
+        <a class="card" href="robots/index.html">
+          <h3>robots · the two-line robot brain</h3>
+          <p>Why a crowd of robots that only know <code>sign()</code> is enough for a whole game, and why every turn needs two passes.</p>
+        </a>
+        <a class="card" href="wump/index.html"><h3>wump · a random cave that can never fall apart</h3><p>One line of arithmetic and Euclid's gcd keep every room reachable. Press a key and watch a cave break when the rule is ignored.</p></a>
+        <a class="card" href="worm/index.html"><h3>worm · the worm that never moves its body</h3><p>However long the worm, a step changes two squares: a new head, one less tail. A queue you can see.</p></a>
+        <a class="card" href="hunt/index.html"><h3>hunt · bullets that bounce at right angles</h3><p>A bounce is four lines in a table, and every mirror a bullet hits flips round. Aim, fire, then fire again.</p></a>
+        <a class="card" href="primes/index.html"><h3>primes · cross out, never divide</h3><p>Eratosthenes' sieve on a table of odd numbers, where the multiples of 7 are just 7 cells apart.</p></a>
+        <a class="card" href="number/index.html"><h3>number · read it in groups of three</h3><p>One routine reads every group of three digits; a name from a list says how big the group is.</p></a>
+        <a class="card" href="morse/index.html"><h3>morse · look it up, or search for it</h3><p>Sending jumps straight to a code; reading it back has to search. Tap the telegraph key yourself.</p></a>
+        <a class="card" href="caesar/index.html"><h3>caesar · crack a code by counting letters</h3><p>No key needed: count the letters, score all 26 shifts against English, keep the best.</p></a>
+        <a class="card" href="banner/index.html"><h3>banner · a whole font in a list of numbers</h3><p>banner's serif font is 9,271 numbers: put y #'s at column x, print the line n times. The project runs the real bytes.</p></a>
+        <a class="card" href="ppt/index.html"><h3>ppt · letters are numbers, numbers are holes</h3><p>Every character is a number, every number is eight holes. Flip the bits yourself and punch the tape.</p></a>
+        <a class="card" href="bcd/index.html"><h3>bcd · a zone and a digit make a letter</h3><p>Twelve rows, two holes a letter. Plus the story of a table rebuilt by testing, and the Q = R bug found years later.</p></a>
+        <a class="card" href="hangman/index.html"><h3>hangman · a quick random word that is not fair</h3><p>Jump to a random byte, take the next line: fast, but a word's chance is the length of the word before it.</p></a>
+        <a class="card" href="fortune/index.html"><h3>fortune · an index makes random fair and fast</h3><p>strfile writes down where every saying starts; fortune picks a number and jumps. Fair, unlike hangman.</p></a>
+        <a class="card" href="arithmetic/index.html"><h3>arithmetic · extra tickets for what you got wrong</h3><p>A wrong answer gives its numbers 5 extra raffle tickets; practice uses them up. Times tables to try.</p></a>
+        <a class="card" href="factor/index.html"><h3>factor · divide by the smallest, again and again</h3><p>A factor tree grown by trying only primes from a table, smallest first, each divided out completely.</p></a>
+        <a class="card" href="pom/index.html"><h3>pom · the Moon as two clocks</h3><p>The Sun and the Moon as two clocks plus small wobbles; the phase is one angle between them. Try any date.</p></a>
+        <a class="card" href="sail/index.html"><h3>sail · you cannot sail into the wind</h3><p>Eight headings, one wind: a speed rose from maxmove() and the wind-effect table. In irons, you go nowhere.</p></a>
+        <a class="card" href="cribbage/index.html"><h3>cribbage · count the ways, don't list them</h3><p>fifteens() never lists the 31 sets: a table of ways to make 1..15 grows card by card.</p></a>
+        <a class="card" href="boggle/index.html"><h3>boggle · follow a path, back up when stuck</h3><p>Trace a word on the 4x4 board: step forward, back up when stuck. The recursion's stack, in plain sight.</p></a>
+        <a class="card" href="snake/index.html"><h3>snake · a hunter that misses on purpose</h3><p>The snake knows the best way to you, then rolls weighted dice. Poor, it wanders; rich, it hunts.</p></a>
+        <a class="card" href="fish/index.html"><h3>fish · an opponent made of rules</h3><p>Go Fish against four rules tried in order: a memory, a greedy move, a 1-in-1024 peek, and the rest.</p></a>
+        <a class="card" href="gomoku/index.html"><h3>gomoku · every five in a row, counted</h3><p>Think in frames, every five-in-a-row window: find your best square and mine, and block only if I must.</p></a>
+        <a class="card" href="tetris/index.html"><h3>tetris · 19 shapes and a wall that does the checking</h3><p>One long list with the walls inside it, and every rotation its own table line pointing to the next.</p></a>
+        <a class="card" href="atc/index.html"><h3>atc · atc</h3><p>Planes on a grid with altitudes. too_close() is a 3 x 3 x 3 box test, not a distance: two levels apart can share a square.</p></a>
+      </div>
+    </main>
+    <footer class="foot">
+      The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not
+      affiliated with Scratch or the Scratch Foundation.
+    </footer>
+  </body>
+</html>

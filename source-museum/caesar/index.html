@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>caesar · crack a code by counting letters · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 8 · <code>caesar</code> (Stan King and John Eldridge, 1982, after an idea by Bob Morris)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Crack a code by counting letters</h1>
+        <p>
+          Julius Caesar hid his letters by moving every letter three places along the alphabet: A became
+          D, B became E. <code>caesar 3</code> does the same. But run <code>caesar</code> with <b>no key at
+          all</b>, and it works out the key by itself and prints the message in clear.
+        </p>
+        <p>
+          It does not understand English. It simply knows that in English, <b>E</b> and <b>T</b> are
+          everywhere and <b>Q</b> and <b>Z</b> are rare, and it picks the shift that makes the message
+          look most like that.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=caesar">▶ Open in the block editor</a>
+          <a class="btn" href="caesar.sb3" download>Download caesar.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Count.</b> Go through the secret and count each letter: how many A's, how many B's, and so on.</li>
+          <li><b>Try every key.</b> There are only 26. For each shift, pretend it is right: each counted
+            letter turns into another letter, and you add up how <i>English</i> those letters are.</li>
+          <li><b>Keep the best.</b> The shift with the highest total wins. Shift the secret by it, and the
+            message appears.</li>
+        </ol>
+        <p class="why">
+          The clever part is how "English" is measured. <code>caesar.c</code> does not use the raw
+          percentages but their <b>logarithms</b>. A percentage near 12 (E) gives a small plus; a
+          percentage near 0.04 (J) gives a big minus. So a wrong shift that turns common letters into J's,
+          Q's and Z's is punished very hard, and one wrong guess is enough to lose. The comment says it
+          well: "weight low probs REAL low".
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>caesar/caesar.c</code>, inside <code>main()</code>.</p>
+          <pre><code>/* adjust frequency table to weight
+   low probs REAL low */
+for (i = 0; i &lt; 26; ++i)
+    <mark>stdf[i] = log(stdf[i]) + log(26.0 / 100.0);</mark>
+
+/* count the letters (obs = observed) */
+for (i = nread; i--;) {
+    ch = inbuf[i];
+    if (islower(ch))
+        ++obs[ch - 'a'];
+    else if (isupper(ch))
+        ++obs[ch - 'A'];
+}
+
+/* now "dot" the freqs with the observed
+   letter freqs and keep track of best fit */
+for (try = winner = 0; try &lt; 26; ++try) {
+    dot = 0;
+    for (i = 0; i &lt; 26; i++)
+        <mark>dot += obs[i] * stdf[(i + try) % 26];</mark>
+    if (try == 0)
+        winnerdot = dot;
+    if (dot &gt; winnerdot) {
+        /* got a new winner! */
+        winner = try;
+        winnerdot = dot;
+    }
+}</code></pre>
+          <p class="note">
+            <code>stdf</code> starts as 26 percentages, "taken from some unix(tm) documentation": 12.37 for
+            E, 0.04 for J. Multiplying counts by a table and adding up is called a <b>dot product</b>, hence
+            the name <code>dot</code>.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>weight[letter] = log(percent[letter])
+                 + log(26 / 100)
+
+count[letter] = how often letter is
+                in the secret
+
+for key from 0 to 25:
+    score = 0
+    for each letter:
+        moved = letter shifted by key
+        score += count[letter] × weight[moved]
+    if score is the best so far:
+        best key = key
+
+print the secret shifted by best key</code></pre>
+          <p class="note">
+            Adding <code>log(26 / 100)</code> to every weight changes every score by the same amount for
+            a given message, so it never changes the winner. It only tidies the numbers.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The heart of the Stage's My Block <i>crack</i>: score all 26 shifts.</p>
+          <pre class="blocks">set [try v] to (0)
+set [winner v] to (0)
+repeat (26)
+  set [dot v] to (0)
+  set [i v] to (0)
+  repeat (26)
+    change [i v] by (1)
+    change [dot v] by ((item (i) of [obs v]) * (item ((((i) - (1)) + (try)) mod (26)) + (1) of [stdf v]))
+  end
+  add (dot) to [scores v]
+  if &lt;(try) = (0)&gt; then
+    set [best v] to (dot)
+  end
+  if &lt;(dot) &gt; (best)&gt; then
+    set [winner v] to (try)
+    set [best v] to (dot)
+  end
+  change [try v] by (1)
+end</pre>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>space</kbd> cracks the secret (watch the wheel turn to the gold bar), <kbd>←</kbd> <kbd>→</kbd> turn the wheel by hand, <kbd>n</kbd> hides the next sample with a random key, <kbd>t</kbd> lets you type your own message.</li>
+          <li><b>Fool it.</b> Type a very short message, like <i>ZOO</i> or <i>JAZZ</i>. Does it still crack? Why do short messages fail?</li>
+          <li><b>Read the bars.</b> After cracking, which other shifts score high? Shift the message by them: do they look almost like English?</li>
+          <li><b>Take the logarithm out.</b> Change the table to the plain percentages. Does it still find the key as often?</li>
+        </ul>
+        <p class="small">
+          Here the message is shown in capitals; <code>caesar.c</code> keeps small letters small. Checked by playing it
+          in the Scratch engine (<code>npm run check</code>): the weighted table, all 26 scores and the winner match a
+          copy of <code>caesar.c</code> for every sample and for a typed message.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1989, 1993 The Regents of the University of California (code by Rick Adams; algorithm by Stan King
+      and John Eldridge after Bob Morris), BSD licence (see <code>ATTRIBUTION.md</code>). The block editor is built on
+      the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the Scratch Foundation.
+      Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

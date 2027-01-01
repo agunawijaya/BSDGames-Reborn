@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>number Â· read it in groups of three Â· Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">â† Source museum</a>
+      <span>Exhibit 6 Â· <code>number</code> (BSD, 1988)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Read it in groups of three</h1>
+        <p>
+          Type <code>number</code>, then <code>1984</code>, and the computer answers <i>one thousand.
+          nine hundred eighty-four.</i> It can read numbers with more than sixty digits, right up to
+          <i>vigintillion</i>. Yet the program knows only 50 words.
+        </p>
+        <p>
+          The secret is the way people read big numbers anyway: cut the digits into <b>groups of three,
+          starting from the right</b>. Every group is read exactly the same way, and then it gets a name
+          that says how many groups come after it.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=number">â–¶ Open in the block editor</a>
+          <a class="btn" href="number.sb3" download>Download number.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <table class="turns">
+          <thead><tr><th>digits</th><th colspan="3">grouped from the right</th></tr></thead>
+          <tbody>
+            <tr><td><code>12345678</code></td><td><code>12</code> million</td><td><code>345</code> thousand</td><td><code>678</code></td></tr>
+            <tr><td></td><td>twelve million</td><td>three hundred forty-five thousand</td><td>six hundred seventy-eight</td></tr>
+          </tbody>
+        </table>
+        <ol class="passes">
+          <li><b>One routine for every group.</b> A group of up to three digits is "<i>hundreds</i> hundred,
+            then the rest". The rest is either one word (zero to nineteen have their own names) or a tens
+            word plus a dash and a ones word (<i>forty-five</i>).</li>
+          <li><b>The first group takes the leftovers.</b> 8 digits = 2 + 3 + 3. So the program reads
+            <code>8 mod 3 = 2</code> digits first, then three at a time.</li>
+          <li><b>The name comes from what is left.</b> After reading a group, if 6 digits remain, that is
+            6 Ã· 3 = 2 groups, so the group's name is word number 2 in the list: <i>million</i>.</li>
+        </ol>
+        <p class="why">
+          A group of <code>000</code> says nothing at all, not even its name. That is why
+          <code>1000001</code> is <i>one million one</i>, with no "thousand" in the middle. The same rule,
+          with no special case, handles every size of number.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 Â· The original C</h3>
+          <p class="src">From <code>number/number.c</code>: the three word lists (shortened) and <code>unit()</code>, which cuts the digits into groups.</p>
+          <pre><code>name1[] = { "", "one", "two", ... "nineteen" },
+name2[] = { "", "ten", "twenty", ... "ninety" },
+name3[] = { "hundred", "thousand", "million",
+            "billion", ... "vigintillion" };
+
+unit(len, p, singular)
+{
+    if (len &gt; 3) {
+        if (len % 3) {          /* leftover digits first */
+            <mark>off = len % 3;</mark>
+            len -= off;
+            if (number(p, off, singular))
+                printf(" %s%s", <mark>name3[len / 3]</mark>, ...);
+            p += off;
+        }
+        for (; len &gt; 3; p += 3) {   /* then threes */
+            len -= 3;
+            if (number(p, 3, singular))
+                printf(" %s%s", <mark>name3[len / 3]</mark>, ...);
+        }
+    }
+    number(p, len, singular);   /* the last group */
+}</code></pre>
+          <p class="note">
+            <code>number()</code> reads one group. It works on the <b>characters</b> of the digits, not
+            on a number: <code>*p - '0'</code> turns the character <code>'7'</code> into the value 7. That
+            is how it reads numbers far too long to fit in any computer variable.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 Â· Pseudocode</h3>
+          <pre class="pseudo"><code>read a group (v from 0 to 999):
+    h = v div 100,  t = v mod 100
+    if h &gt; 0:  say ones[h], "hundred"
+    if t &gt; 0:
+        if t &lt; 20:  say ones[t]
+        else:
+            say tens[t div 10]
+            if t mod 10 &gt; 0:
+                say "-", ones[t mod 10]
+
+read a number (a string of digits):
+    size = (length mod 3), or 3 if that is 0
+    while there are digits left:
+        v = the next size digits
+        left = how many digits remain after them
+        if v &gt; 0:
+            read a group (v)
+            if left &gt; 0:  say big[left / 3]
+        size = 3
+    if nothing was said:  say "zero"</code></pre>
+        </article>
+
+        <article>
+          <h3>3 Â· Blocks</h3>
+          <p class="src">The Reader's My Block <i>read a group</i>. The answer is left in <i>part</i>.</p>
+          <pre class="blocks">define read a group
+set [part v] to []
+set [h v] to ([floor v] of ((v) / (100)))
+set [t v] to ((v) mod (100))
+if &lt;(h) &gt; (0)&gt; then
+  set [part v] to (join (item (h) of [ones v]) [ hundred])
+end
+if &lt;(t) &gt; (0)&gt; then
+  if &lt;not &lt;(part) = []&gt;&gt; then
+    set [part v] to (join (part) [ ])
+  end
+  if &lt;(t) &lt; (20)&gt; then
+    set [part v] to (join (part) (item (t) of [ones v]))
+  else
+    set [part v] to (join (part) (item ([floor v] of ((t) / (10))) of [tens v]))
+    if &lt;((t) mod (10)) &gt; (0)&gt; then
+      set [part v] to (join (join (part) [-]) (item ((t) mod (10)) of [ones v]))
+    end
+  end
+end</pre>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>space</kbd> asks you for a number, <kbd>r</kbd> makes up a random one. The board shows the groups in two colours with each group's name under it.</li>
+          <li><b>Find the silent groups.</b> Type <code>1000001</code> and <code>5000000020</code>. Which groups say nothing, and why does their name vanish too?</li>
+          <li><b>Go bigger.</b> The project stops at 12 digits. Add <i>trillion</i> to the <i>big</i> list and change the limit. What is the only other thing you need to change?</li>
+          <li><b>Another language.</b> Change the word lists to Indonesian. What breaks? (Hint: <i>sebelas</i>, <i>seratus</i> and <i>seribu</i>.)</li>
+        </ul>
+        <p class="small">
+          Like <code>number -l</code>, the Reader says the whole answer on one line; the list <i>lines</i>
+          keeps one line per group, as plain <code>number</code> prints it. Fractions and negative numbers,
+          which <code>number.c</code> also reads, are left out. Checked by playing it in the Scratch engine
+          (<code>npm run check</code>): 26 tricky numbers and 25 random ones read exactly as a copy of
+          <code>unit()</code> and <code>number()</code> reads them.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt Â© 1988, 1993, 1994 The Regents of the University of California, BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7 (BSD
+      3-Clause) and is not affiliated with Scratch or the Scratch Foundation. Blocks drawn with
+      <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pom · the Moon as two clocks · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 16 · <code>pom</code> (Keith E. Brandt, 1984; updated by Paul Janzen, 1998)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>The Moon as two clocks</h1>
+        <p>
+          <code>pom</code> stands for "phase of the moon". Type it and it tells you, for any date, whether the Moon is
+          new, full, or something like <i>Waxing Crescent (25% of Full)</i>. It has no telescope and no table of dates,
+          just about twenty lines of arithmetic, copied section by section from an astronomy book for pocket
+          calculators.
+        </p>
+        <p>
+          The big idea is simple. The phase depends only on <b>one angle</b>: how far apart the Sun and the Moon look,
+          seen from Earth. When they are together, the Moon's bright side faces away from us: new Moon. When they are
+          opposite, it faces us: full Moon.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=pom">▶ Open in the block editor</a>
+          <a class="btn" href="pom.sb3" download>Download pom.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Two clocks.</b> From Earth, the Sun seems to go round the sky once a year, 0.986° a day. The Moon goes round
+            once a month, 13.18° a day. Start both from where they stood on a known day (1990 January 0, the book's
+            "epoch") and multiply by the number of days since then.</li>
+          <li><b>Wobbles.</b> Orbits are ellipses, not circles, and the Sun tugs on the Moon. So a few corrections are added,
+            each a small sine wave with a name from astronomy: the equation of the centre, evection, the annual equation,
+            variation. Most are under a degree; the biggest is about 6°.</li>
+          <li><b>The angle D.</b> Subtract the Sun's position from the Moon's. The lit fraction is
+            <code>50 × (1 − cos D)</code> per cent: 0 when D = 0, 100 when D = 180°.</li>
+        </ol>
+        <p class="why">
+          To tell <i>waxing</i> from <i>waning</i>, <code>pom</code> simply works out tomorrow too: if tomorrow's number is bigger,
+          the Moon is growing. Every comment in the code, like <code>/* sec 65 #7 */</code>, points to the section and step of
+          Peter Duffett-Smith's book, so anyone can check the arithmetic against it.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>pom/pom.c</code>: <code>potm()</code>, nearly whole.</p>
+          <pre><code>N = 360 * days / 365.242191;             /* sec 46 #3 */
+adj360(&amp;N);
+Msol = N + EPSILONg - RHOg;              /* sec 46 #4 */
+adj360(&amp;Msol);
+Ec = 360 / PI * ECCEN * sin(dtor(Msol)); /* sec 46 #5 */
+LambdaSol = N + Ec + EPSILONg;           /* sec 46 #6 */
+adj360(&amp;LambdaSol);
+<mark>l = 13.1763966 * days + lzero;</mark>          /* sec 65 #4 */
+adj360(&amp;l);
+Mm = l - (0.1114041 * days) - Pzero;     /* sec 65 #5 */
+adj360(&amp;Mm);
+Ev = 1.2739 * sin(dtor(2*(l - LambdaSol) - Mm));
+Ac = 0.1858 * sin(dtor(Msol));
+A3 = 0.37 * sin(dtor(Msol));
+Mmprime = Mm + Ev - Ac - A3;             /* sec 65 #9 */
+Ec = 6.2886 * sin(dtor(Mmprime));        /* sec 65 #10 */
+A4 = 0.214 * sin(dtor(2 * Mmprime));     /* sec 65 #11 */
+lprime = l + Ev + Ec - Ac + A4;          /* sec 65 #12 */
+V = 0.6583 * sin(dtor(2 * (lprime - LambdaSol)));
+ldprime = lprime + V;                    /* sec 65 #14 */
+<mark>D = ldprime - LambdaSol;</mark>                  /* sec 67 #2 */
+return(<mark>50.0 * (1 - cos(dtor(D)))</mark>);      /* sec 67 #3 */</code></pre>
+          <p class="note">
+            <code>LambdaSol</code> is where the Sun is, <code>ldprime</code> where the Moon is, both in degrees round the sky.
+            <code>dtor()</code> turns degrees into radians for C's <code>sin</code>; <code>adj360()</code> keeps angles
+            between 0 and 360.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>phase(days since 1990 Jan 0):
+    sun  = where the Sun was on that day
+         + 0.9856 × days
+         + a small wobble
+    moon = where the Moon was on that day
+         + 13.1764 × days
+         + four small wobbles
+    D = moon − sun
+    answer 50 × (1 − cos D)
+
+words for a day:
+    today = phase(day)
+    if today is about 100: "Full"
+    if today is about 0:   "New"
+    if phase(day + 1) &gt; today: "Waxing"
+    else: "Waning"
+    over 50: "Gibbous", under 50: "Crescent"</code></pre>
+          <p class="note">
+            0.9856 is 360 ÷ 365.242191, the Sun's daily step.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The last steps of the Stage's My Block <i>potm</i>.</p>
+          <pre class="blocks">set [lprime v] to (((((l) + (Ev)) + (Ec)) - (Ac)) + (A4))
+set [V v] to ((0.6583) * ([sin v] of ((2) * ((lprime) - (LambdaSol)))))
+set [ldprime v] to ((lprime) + (V))
+set [D v] to ((ldprime) - (LambdaSol))
+set [phase v] to ((50) * ((1) - ([cos v] of (D))))</pre>
+          <p class="note">
+            Scratch's <i>sin</i> and <i>cos</i> already work in degrees, so the project needs no <code>dtor()</code>.
+            And <i>mod 360</i> does <code>adj360()</code>'s job in one block.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>←</kbd> <kbd>→</kbd> move a day, <kbd>↑</kbd> <kbd>↓</kbd> a week, <kbd>t</kbd> types any date (YYYY-MM-DD), <kbd>n</kbd> comes back to today. Watch the pink angle D on the left and the Moon on the right.</li>
+          <li><b>How long is a month?</b> Step from one full Moon to the next. Is it 30 days? Why not exactly 27.3, the time the Moon takes to go round once?</li>
+          <li><b>Your birthday.</b> Type the date you were born. What did the Moon look like?</li>
+          <li><b>Switch off the wobbles.</b> Set <i>Ev</i>, <i>Ac</i>, <i>A3</i>, <i>A4</i> and <i>V</i> to 0. How far out is the phase now, and on which days does it matter?</li>
+        </ul>
+        <p class="small">
+          Days are counted from midnight UTC; <code>pom</code> also takes an hour and uses your local time. At midnight on an eclipse
+          day the Moon is usually still a thin crescent, because the new Moon comes later that day. Checked by playing it in the Scratch
+          engine (<code>npm run check</code>): 60 days in a row give the same phase as <code>potm()</code> (to nine decimal places) and the
+          same words as <code>pom.c</code>, and typed dates convert both ways.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1989, 1993 The Regents of the University of California (code by Keith E. Brandt, after Peter Duffett-Smith's
+      <i>Practical Astronomy with Your Calculator</i>), BSD licence (see <code>ATTRIBUTION.md</code>). The block editor is built on the
+      open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the Scratch Foundation. Blocks drawn with
+      <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

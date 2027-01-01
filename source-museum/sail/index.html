@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>sail · you cannot sail into the wind · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 17 · <code>sail</code> (Dave Riggle and Ed Wang, 1983)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>You cannot sail into the wind</h1>
+        <p>
+          <code>sail</code> is a game of sea battles between wooden warships of the age of sail. Before any cannon fires,
+          every captain faces the same question each turn: <b>how far can my ship move?</b>
+        </p>
+        <p>
+          The answer is one short function, <code>maxmove()</code>. It knows what every sailor of 1800 knew: a square-rigged
+          ship cannot sail straight into the wind, crawls when it sails close to it, and is fastest not with the wind dead
+          behind, but with the wind coming over its back corner. The rest comes from a small table of numbers.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=sail">▶ Open in the block editor</a>
+          <a class="btn" href="sail.sb3" download>Download sail.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <table class="turns">
+          <thead><tr><th>heading compared with the wind</th><th>sailors call it</th><th>moves this turn</th></tr></thead>
+          <tbody>
+            <tr><td>where the wind is going</td><td>running</td><td>speed − 1 − B</td></tr>
+            <tr><td>one point off it</td><td>broad reach</td><td>speed − A <i>(usually the best)</i></td></tr>
+            <tr><td>across the wind</td><td>beam reach</td><td>speed − 1 − C</td></tr>
+            <tr><td>three points off</td><td>close-hauled</td><td>1 (2 with full sails) − D</td></tr>
+            <tr><td>straight into the wind</td><td>in irons</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p class="why">
+          There are only eight headings, so "compared with the wind" is just a difference of two numbers from 1 to 8.
+          The letters A to D come from the table <code>WET</code> ("wind effect table"): one row per wind strength from
+          calm to gale, one column per ship class. In a moderate breeze every entry is 0. In light airs the big ships lose more; in a gale it is the
+          small ones that suffer. The rose on the stage draws all eight answers at once: sailors still draw such "polar" diagrams
+          for racing yachts.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>sail/game.c</code>: <code>maxmove()</code> (the rigging count shortened).</p>
+          <pre><code>int
+maxmove(struct ship *ship, int dir, int fs)
+{
+    int riggone = 0, Move, flank = 0;
+
+    Move = ship-&gt;specs-&gt;bs;          /* battle sails */
+    /* riggone = masts shot away ... */
+    if ((ship-&gt;file-&gt;FS || fs) &amp;&amp; fs != -1) {
+        flank = 1;
+        Move = ship-&gt;specs-&gt;fs;      /* full sails */
+    }
+    if (dir == winddir)
+        Move -= 1 + WET[windspeed][ship-&gt;specs-&gt;class-1].B;
+    else if (dir == winddir + 2 || dir == winddir - 2
+          || dir == winddir - 6 || dir == winddir + 6)
+        Move -= 1 + WET[windspeed][ship-&gt;specs-&gt;class-1].C;
+    else if (dir == winddir + 3 || dir == winddir - 3
+          || dir == winddir - 5 || dir == winddir + 5)
+        Move = (flank ? 2 : 1) - WET[windspeed][ship-&gt;specs-&gt;class-1].D;
+    else if (<mark>dir == winddir + 4 || dir == winddir - 4</mark>)
+        <mark>Move = 0;</mark>
+    else
+        Move -= WET[windspeed][ship-&gt;specs-&gt;class-1].A;
+    Move -= riggone;
+    Move = Move &lt; 0 ? 0 : Move;
+    return(Move);
+}</code></pre>
+          <p class="note">
+            <code>winddir</code> is the way the wind blows <i>to</i>: a ship left drifting moves that way. The tests
+            <code>winddir + 6</code> and <code>− 6</code> handle going round the compass past 8 back to 1.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>max move (heading, wind, ship, sails):
+    speed = full sails ? ship.fs : ship.bs
+    turn = (heading − wind) mod 8
+    A, B, C, D = WET[wind strength][ship class]
+    if turn = 0:         speed = speed − 1 − B
+    if turn = 2 or 6:    speed = speed − 1 − C
+    if turn = 3 or 5:    speed = (full ? 2 : 1) − D
+    if turn = 4:         speed = 0
+    if turn = 1 or 7:    speed = speed − A
+    speed = speed − masts lost
+    answer the larger of speed and 0</code></pre>
+          <p class="note">
+            <i>mod 8</i> turns all the "+ 6, − 6, + 5, − 5" cases of the C into one number from 0 to 7.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Stage's My Block <i>maxmove</i>.</p>
+          <pre class="blocks">if &lt;(full) = (1)&gt; then
+  set [move v] to (fs)
+else
+  set [move v] to (bs)
+end
+set [rel v] to (((k) - (winddir)) mod (8))
+if &lt;(rel) = (0)&gt; then
+  change [move v] by ((0) - ((1) + (WET B :: grey)))
+else
+  if &lt;&lt;(rel) = (2)&gt; or &lt;(rel) = (6)&gt;&gt; then
+    change [move v] by ((0) - ((1) + (WET C :: grey)))
+  else
+    if &lt;&lt;(rel) = (3)&gt; or &lt;(rel) = (5)&gt;&gt; then
+      set [move v] to (((1) + (full)) - (WET D :: grey))
+    else
+      if &lt;(rel) = (4)&gt; then
+        set [move v] to (0)
+      else
+        change [move v] by ((0) - (WET A :: grey))
+      end
+    end
+  end
+end
+if &lt;(move) &lt; (0)&gt; then
+  set [move v] to (0)
+end</pre>
+          <p class="note">
+            <i>WET B</i> stands for <i>item ((windspeed × 6) + class) of [wet B]</i>: the table is stored as four lists, one
+            per letter, with the 7 × 6 entries one after another.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>←</kbd> <kbd>→</kbd> turn the ship, <kbd>↑</kbd> <kbd>↓</kbd> change the wind's strength, <kbd>w</kbd> turns the wind, <kbd>f</kbd> switches battle and full sails, <kbd>s</kbd> changes the ship. The gold petal is your heading; red means you cannot move.</li>
+          <li><b>Upwind.</b> The wind blows south and you must go north. You cannot head north at all. How do real ships get there? (Try heading NE, then NW, in turns.)</li>
+          <li><b>Big and small.</b> Compare the sloop and the first-rate in a gale. Which loses more, and in which direction?</li>
+          <li><b>A modern yacht.</b> Racing yachts sail fastest across the wind. Which numbers would you change to make the beam reach the best?</li>
+        </ul>
+        <p class="small">
+          Rigging is intact here; in the game every mast shot away costs one move more, and diagonal moves cover less ground
+          (<code>dtab</code>). Checked by playing it in the Scratch engine (<code>npm run check</code>): all 336 combinations of
+          ship, sails, wind direction and strength give <code>maxmove()</code>'s speed in each of the eight headings.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt and tables © 1983, 1993 The Regents of the University of California, BSD licence (see <code>ATTRIBUTION.md</code>).
+      The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the
+      Scratch Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

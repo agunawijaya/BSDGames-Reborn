@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>factor · divide by the smallest, again and again · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 15 · <code>factor</code> (Landon Curt Noll, 1989)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Divide by the smallest, again and again</h1>
+        <p>
+          Type <code>factor 360</code> and BSD answers <code>360: 2 2 2 3 3 5</code>: the primes that multiply
+          together to make 360. Every whole number above 1 has exactly one such list.
+        </p>
+        <p>
+          The method is the one you may know from school as a <b>factor tree</b>: find the smallest number that
+          divides it, split it off, and carry on with what is left. <code>factor</code> adds one shortcut: it only
+          ever tries <b>primes</b>, read from a ready-made table, because trying 4 or 6 is a waste once 2 and 3 are
+          gone.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=factor">▶ Open in the block editor</a>
+          <a class="btn" href="factor.sb3" download>Download factor.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Smallest first.</b> Try the table's primes in order, 2, 3, 5, 7 … until one divides. For 360 that is 2
+            straight away.</li>
+          <li><b>Divide it out completely.</b> 360 → 180 → 90 → 45. Only then move on: 45 is not divisible by 2, so try 3:
+            45 → 15 → 5. Then 5 → 1.</li>
+          <li><b>Never go back.</b> Once 2 is used up it can never divide again, so the search carries on from where it
+            stopped. And every prime found this way is the smallest left, so the list comes out sorted.</li>
+        </ol>
+        <p class="why">
+          What if a number survives the whole table? In this project the table holds the primes below 100. A number up to
+          9,999 that none of them divides must itself be prime, because a number that is not prime always has a factor no
+          bigger than its square root, and the square root of 9,999 is below 100. <code>factor</code>'s real table goes up to
+          65,537, and it uses the same square-root test to decide when the leftover is prime.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>factor/factor.c</code>: <code>pr_fact()</code> (the very-big-number branch shortened).</p>
+          <pre><code>for (fact = &amp;prime[0]; !BN_is_one(val); ++fact) {
+    /* Look for the smallest factor. */
+    do {
+        if (<mark>BN_mod_word(val, *fact) == 0</mark>)
+            break;
+    } while (++fact &lt;= pr_limit);
+
+    /* Watch for primes larger than the table. */
+    if (fact &gt; pr_limit) {
+        /* if (last prime)² &gt; val, val is prime */
+        printf(" %s", BN_bn2dec(val));
+        break;
+    }
+
+    /* Divide factor out until none are left. */
+    do {
+        printf(" %lu", *fact);
+        <mark>BN_div_word(val, *fact);</mark>
+    } while (BN_mod_word(val, *fact) == 0);
+}</code></pre>
+          <p class="note">
+            <code>prime[]</code> is the table from <code>pr_tbl.c</code>, shared with <code>primes</code> (exhibit 5).
+            <code>BN_</code> means "big number": with the OpenSSL library, <code>factor</code> can split numbers far bigger
+            than a normal variable holds.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>factor n:
+    val = n
+    i = first prime in the table
+    while val is not 1:
+        while table[i] does not divide val:
+            i = next prime
+            if the table has run out:
+                say val       (it is prime)
+                stop
+        while table[i] divides val:
+            say table[i]
+            val = val / table[i]</code></pre>
+          <p class="note">
+            Count the tries in the corner of the stage: 9240 needs only 9 tests, though it has seven prime factors.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Divider's main loop.</p>
+          <pre class="blocks">repeat until &lt;(val) = (1)&gt;
+  set [found v] to (0)
+  repeat until &lt;&lt;(found) = (1)&gt; or &lt;(i) &gt; (length of [primes v])&gt;&gt;
+    change [tries v] by (1)
+    if &lt;((val) mod (item (i) of [primes v])) = (0)&gt; then
+      set [found v] to (1)
+    else
+      change [i v] by (1)
+    end
+  end
+  if &lt;(found) = (0)&gt; then
+    add (val) to [factors v]
+    set [val v] to (1)
+  else
+    set [p v] to (item (i) of [primes v])
+    repeat until &lt;not &lt;((val) mod (p)) = (0)&gt;&gt;
+      add (p) to [factors v]
+      set [val v] to ((val) / (p))
+    end
+  end
+end</pre>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>t</kbd> asks for a number from 2 to 9,999, <kbd>r</kbd> picks one at random. The strip at the top lights each prime that was tried; gold ones divided.</li>
+          <li><b>Long and thin.</b> Try 8192, then 9973. One makes the deepest possible tree, the other the shortest. Which needs more tries?</li>
+          <li><b>Past the table.</b> Try 101 and 9,999. How does the project know 101 is prime without ever dividing by it?</li>
+          <li><b>Break the shortcut.</b> Delete 7 from the <i>primes</i> list and factor 49. What goes wrong, and why does a table need to be complete?</li>
+        </ul>
+        <p class="small">
+          The table here stops at 97 so numbers stay under 10,000; <code>factor</code>'s own table runs to 65,537 and it reads numbers
+          of any size. Checked by playing it in the Scratch engine (<code>npm run check</code>): typed and random numbers give the same
+          primes, in the same order, with the same number of tries as <code>pr_fact()</code>'s loop.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1989, 1993 The Regents of the University of California (code by Landon Curt Noll), BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated
+      with Scratch or the Scratch Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

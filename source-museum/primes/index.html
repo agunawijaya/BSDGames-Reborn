@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>primes · cross out, never divide · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 5 · <code>primes</code> (Landon Curt Noll, 1989, after Eratosthenes, about 240 BC)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Cross out, never divide</h1>
+        <p>
+          Type <code>primes 1 100</code> and BSD prints every prime up to 100; ask for a billion and it is
+          still quick. The obvious way to find primes is to take each number and try dividing it. That is
+          slow, because division is slow and you do it again and again.
+        </p>
+        <p>
+          <code>primes</code> uses a much older idea, the <b>sieve of Eratosthenes</b>: write the numbers
+          down, then cross out the multiples of each prime. Whatever is never crossed out is prime. And
+          Landon Curt Noll added two tricks that make it fit a computer beautifully.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=primes">▶ Open in the block editor</a>
+          <a class="btn" href="primes.sb3" download>Download primes.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Only odd numbers.</b> 2 is the only even prime, so the table skips the even numbers: cell
+            <code>k</code> stands for the number <code>2k + 1</code>. Half the memory, half the work.</li>
+          <li><b>Multiples are a fixed distance apart.</b> In a table of odd numbers, the odd multiples of 7
+            (21, 35, 49, …) are exactly <b>7 cells apart</b>. So crossing them out is just
+            <code>q += factor</code>: add, add, add. No division at all.</li>
+          <li><b>Stop at the square root.</b> If a number up to 359 has a factor, it has one no bigger than
+            √359 ≈ 18.9. So six rounds (3, 5, 7, 11, 13, 17) find every prime up to 359.</li>
+        </ol>
+        <p class="why">
+          The second trick is the <b>pattern</b>. Once 3, 5, 7, 11 and 13 are crossed out, the picture
+          repeats every 2 × 3 × 5 × 7 × 11 × 13 = 30030 numbers. So <code>primes</code> crosses them out
+          once, keeps the result in a table called <code>pattern</code>, and starts every new stretch by
+          copying it (<code>memcpy</code>) instead of sieving again. You can see the same effect in the
+          Scratch project: with 15 columns, the multiples of 3 and 5 fall into straight columns, because
+          15 = 3 × 5.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>primes/primes.c</code>, inside <code>primes()</code>: copy the pattern, then sieve with 17 and up.</p>
+          <pre><code>/* factor out 3, 5, 7, 11 and 13 */
+/* initial pattern copy */
+factor = (start%(2*3*5*7*11*13))/2;
+<mark>memcpy(table, &amp;pattern[factor],
+       pattern_size-factor);</mark>
+/* ... more copies fill the table ... */
+
+/* sieve for factors >= 17 */
+factor = 17;  /* 17 is first prime to use */
+p = &amp;prime[7];  /* 19 is next prime */
+do {
+    /* the factor's first spot */
+    mod = start%factor;
+    if (mod &amp; 0x1) {
+        q = &amp;table[(factor-mod)/2];
+    } else {
+        q = &amp;table[mod ? factor-(mod/2) : 0];
+    }
+    /* sieve for our current factor */
+    for ( ; q &lt; tab_lim; <mark>q += factor</mark>) {
+        *q = '\0';  /* sieve out a spot */
+    }
+} while ((factor=(ubig)(*(p++))) &lt;= fact_lim);
+
+/* print generated primes */
+for (q = table; q &lt; tab_lim; ++q, start+=2) {
+    if (*q) {
+        printf("%lu\n", (unsigned long) start);
+    }
+}</code></pre>
+          <p class="note">
+            <code>fact_lim</code> is the square root of the biggest number in the table. The
+            <code>mod</code> lines find the first odd multiple in a stretch that starts anywhere, which
+            is how <code>primes</code> can begin at a billion without sieving everything below it.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>table: one cell per odd number
+       (cell k means 2k + 1)
+mark every cell "maybe prime"
+cross out cell 0           (1 is not prime)
+
+factor = 3
+while factor × factor ≤ biggest:
+    if cell of factor is still "maybe":
+        q = cell of factor × factor
+        while q is inside the table:
+            cross out cell q
+            q = q + factor
+    factor = factor + 2
+
+print 2
+print every number still "maybe"</code></pre>
+          <p class="note">
+            Start crossing at <code>factor × factor</code>: smaller multiples, like 3 × 7, were already
+            crossed out by a smaller prime. (<code>primes.c</code> starts at the first multiple in its
+            stretch instead, which is the same when you begin at 1.)
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">One round of the Sieve sprite. <i>draw cell</i> is a My Block that stamps one card.</p>
+          <pre class="blocks">change [factor v] by (2)
+repeat until &lt;(item (((factor) - (1)) / (2)) + (1) of [table v]) = (1)&gt;
+  change [factor v] by (2)
+end
+set [q v] to ((((factor) * (factor)) - (1)) / (2))
+repeat until &lt;(q) &gt; (179)&gt;
+  if &lt;(item ((q) + (1)) of [table v]) = (1)&gt; then
+    replace item ((q) + (1)) of [table v] with (0)
+    change [crossed out v] by (1)
+    set [k v] to (q)
+    draw cell :: custom
+  end
+  change [q v] by (factor)
+end</pre>
+          <p class="note">
+            Scratch lists count from 1, so cell <code>k</code> is item <code>k + 1</code>. The
+            <i>draw cell</i> block runs "without screen refresh", so a whole card appears at once.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>space</kbd> runs one round (the red-edged card is the prime doing the crossing out), <kbd>a</kbd> runs them all, <kbd>r</kbd> starts again.</li>
+          <li><b>Watch the stripes.</b> Why do the multiples of 3 and 5 make straight columns, while 7 and 11 make slanting lines?</li>
+          <li><b>Count the work.</b> The counter says 108 cross-outs for 359 numbers. Change the project to start at <code>3 × factor</code> instead of <code>factor × factor</code>. How many cross-outs now, and why is the answer the same?</li>
+          <li><b>Make it bigger.</b> Change 15 columns to 21 (= 3 × 7). Which primes make columns now?</li>
+        </ul>
+        <p class="small">
+          Here the whole table is one stretch, from 1 to 359; <code>primes.c</code> sieves a big table again
+          and again for each new stretch of numbers. Checked by playing it in the Scratch engine
+          (<code>npm run check</code>): every round is compared with a JavaScript sieve, and the survivors are
+          exactly the 72 primes up to 359.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1989, 1993 The Regents of the University of California (code by Landon Curt Noll), BSD
+      licence (see <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI
+      4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the Scratch Foundation. Blocks drawn with
+      <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

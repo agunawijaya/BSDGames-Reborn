@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>banner · a whole font in a list of numbers · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 9 · <code>banner</code> (BSD, 1980)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>A whole font in a list of numbers</h1>
+        <p>
+          In 1980 a computer centre printed on a <b>line printer</b>: a noisy machine that hammered out one
+          line of 132 characters at a time onto a long strip of folded paper. <code>banner</code> used it to
+          print signs with letters as tall as the paper is wide, each letter drawn with hundreds of
+          <code>#</code> characters.
+        </p>
+        <p>
+          The program carries its own font: an elegant serif typeface with 84 characters: capitals, small letters, digits and signs. And
+          it fits the whole font into <b>9,271 small numbers</b>. The trick is called <b>run-length
+          encoding</b>, and the project on this page runs the original numbers, taken straight out of
+          <code>banner.c</code>.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=banner">▶ Open in the block editor</a>
+          <a class="btn" href="banner.sb3" download>Download banner.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <p>
+          Nobody stores every <code>#</code>. A printed line is mostly blank, with a few solid stretches, and
+          the same line often repeats for a while (think of the straight stem of a <b>B</b>). So the table
+          holds only three kinds of number:
+        </p>
+        <table class="turns">
+          <thead><tr><th>number</th><th>meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>x</code> (under 128), then <code>y</code></td><td>put <code>y</code> #'s starting at column <code>x</code></td></tr>
+            <tr><td>128 + <code>n</code></td><td>print the line built so far <code>n</code> times, then start a fresh line</td></tr>
+            <tr><td>above 192</td><td>the same, and this was the letter's last number</td></tr>
+          </tbody>
+        </table>
+        <p class="why">
+          For "BSD 1980" the project reads 1,003 numbers and prints 9,485 #'s. Nearly ten #'s for every
+          number stored. The solid stem of the D is 9 identical lines of 91 #'s, which is 819 #'s, and it costs just three
+          numbers: <code>30, 91, 137</code>, meaning "start at column 30, put 91 #'s, print that line 128 + 9 = 137, so 9 times". The same idea still shrinks pictures today: fax machines, the
+          <i>BMP</i> and <i>TIFF</i> image formats and parts of <i>JPEG</i> all use run-length codes.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>banner/banner.c</code>: the table's own description, and the loop that prints one character.</p>
+          <pre><code>/*
+ * Table of stuff to print. Format:
+ * 128+n -&gt; print current line n times.
+ * 64+n  -&gt; this is last byte of char.
+ * else, put m chars at position n (where m
+ * is the next elt in array) and goto second
+ * next element in array.
+ */
+
+pc = <mark>asc_ptr[message[i]]</mark>;  /* where it starts */
+term = 0;
+while (!term) {
+    x = data_table[pc] &amp; 0377;
+    if (<mark>x &gt;= 128</mark>) {
+        if (x &gt; 192) term++;
+        x = x &amp; 63;
+        while (x--) {              /* n lines */
+            for (j = 0; j &lt;= max; j++)
+                putchar(line[j]);
+            putchar('\n');
+        }
+        for (j = 0; j &lt; DWIDTH; j++)
+            line[j] = ' ';
+        pc++;
+    } else {
+        y = data_table[pc+1];
+        max = x + y;
+        <mark>while (x &lt; max) line[x++] = '#';</mark>
+        pc += 2;
+    }
+}</code></pre>
+          <p class="note">
+            <code>x &amp; 63</code> keeps the lowest six bits of the number, which is the same as
+            <code>x mod 64</code>. <code>asc_ptr</code> is a second table: for each character, where its
+            numbers begin in <code>data_table</code>.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>print a letter:
+    pc = start[letter]
+    line = all blank
+    repeat until the letter ends:
+        x = data[pc]
+        if x ≥ 128:
+            if x &gt; 192: this is the end
+            n = x mod 64
+            print line, n times
+            line = all blank
+            pc = pc + 1
+        else:
+            y = data[pc + 1]
+            fill y cells of line with #,
+                starting at column x
+            pc = pc + 2</code></pre>
+          <p class="note">
+            On paper, each printed line runs across the strip, so the letters come out lying on their
+            side. The project turns the paper round so you can read them.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Printer's My Block <i>run letter</i>, printing part (counting is the same walk).</p>
+          <pre class="blocks">set [pc v] to (item (k) of [starts v])
+set [term v] to (0)
+repeat until &lt;(term) = (1)&gt;
+  set [x v] to (item (pc) of [data v])
+  if &lt;(x) &gt; (127)&gt; then
+    if &lt;(x) &gt; (192)&gt; then
+      set [term v] to (1)
+    end
+    set [n v] to ((x) mod (64))
+    repeat (n)
+      print one line :: custom
+    end
+    delete all of [run x v]
+    delete all of [run y v]
+    change [pc v] by (1)
+  else
+    add (x) to [run x v]
+    add (item ((pc) + (1)) of [data v]) to [run y v]
+    change [pc v] by (2)
+  end
+end</pre>
+          <p class="note">
+            Instead of 132 cells, the project keeps just the runs of the current line in two lists, and
+            <i>print one line</i> draws each run as a stroke of the pen.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>t</kbd> types your own banner, <kbd>space</kbd> prints it again, <kbd>f</kbd> switches between watching the print line move and printing at once. Watch <i>bytes read</i> and <i>hashes printed</i>.</li>
+          <li><b>Which letters are cheap?</b> Print <i>I</i>, then <i>W</i>, then <i>&amp;</i>. Which needs the most numbers, and why?</li>
+          <li><b>Open the list.</b> Tick the <i>data</i> list in the Variables section and find where the <i>I</i> starts (its number is in <i>starts</i>). Can you read its shape from the numbers?</li>
+          <li><b>Make it bold.</b> Change <i>print one line</i> so every run is drawn a little longer. What happens to thin strokes?</li>
+        </ul>
+        <p class="small">
+          The project carries the numbers for 44 characters: capitals, digits and a few signs (Scratch cannot
+          tell <i>a</i> from <i>A</i> in a list, so small letters print as capitals). <code>banner.c</code> also has
+          small letters and all other signs, and a <code>-w</code> option for narrower printers. Checked by playing it
+          in the Scratch engine (<code>npm run check</code>): the lists are <code>data_table</code> byte for byte, and
+          every banner reads the same bytes and prints the same lines and #'s as <code>banner.c</code>'s loop.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt and font © 1980, 1993, 1994 The Regents of the University of California, BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is
+      not affiliated with Scratch or the Scratch Foundation. Blocks drawn with
+      <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

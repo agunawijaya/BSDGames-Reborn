@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cribbage · count the ways, don't list them · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 18 · <code>cribbage</code> (Earl T. Cohen; screen interface by Ken Arnold, 1980)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Count the ways, don't list them</h1>
+        <p>
+          In the card game cribbage, a hand scores 2 points for every set of cards that adds up to 15. With 5, 5, 5, J and
+          a 5 turned up, that is 5+J four times, plus 5+5+5 four times: eight fifteens, 16 points.
+        </p>
+        <p>
+          The obvious way to count is to list every set of cards and add each one up: 31 sets for five cards. Earl Cohen's
+          <code>fifteens()</code> never lists a single set. It keeps a little table, "how many ways can I make each total
+          from 1 to 15 with the cards so far", and updates it one card at a time. This trick has a name: <b>dynamic
+          programming</b>.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=cribbage">▶ Open in the block editor</a>
+          <a class="btn" href="cribbage.sb3" download>Download cribbage.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Start empty.</b> With no cards, there are 0 ways to make anything.</li>
+          <li><b>Add a card worth c.</b> There is now one more way to make c: the card alone. And every old way to make
+            some total v can take this card too, giving a new way to make v + c.</li>
+          <li><b>After the last card,</b> the box for 15 holds the number of fifteens. Each card costs at most 15 small
+            additions, however many sets there are.</li>
+        </ol>
+        <p class="why">
+          Five cards have only 31 sets, so here listing would be fine. But the table stays small while the number of sets
+          doubles with every card: 20 cards would have over a million sets, and the table would still be 15 boxes. Counting
+          ways without listing them is how programs plan routes, split bills, check spelling and fold proteins.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>cribbage/score.c</code>, the whole of <code>fifteens()</code>.</p>
+          <pre><code>int
+fifteens(const CARD hand[], int n)
+{
+    int *sp, *np;
+    int i;
+    const CARD *endp;
+    static int sums[15], nsums[15];
+
+    np = nsums;
+    sp = sums;
+    i = 16;
+    while (--i) {           /* clear both tables */
+        *np++ = 0;
+        *sp++ = 0;
+    }
+    for (endp = &amp;hand[n]; hand &lt; endp; hand++) {
+        i = hand-&gt;rank + 1;
+        if (i &gt; 10)
+            i = 10;         /* J, Q, K count 10 */
+        np = &amp;nsums[i];
+        <mark>np[-1]++;</mark>          /* one way to make this */
+        sp = sums;
+        while (i &lt; 15) {
+            <mark>*np++ += *sp++;</mark>
+            i++;
+        }
+        sp = sums;
+        np = nsums;
+        i = 16;
+        while (--i)
+            *sp++ = *np++;  /* copy new into old */
+    }
+    return sums[14];        /* ways to make 15 */
+}</code></pre>
+          <p class="note">
+            Written with pointers: <code>sums[0]</code> holds the ways to make 1, so <code>sums[14]</code> is the ways to make
+            15. <code>*np++ += *sp++</code> walks both tables together: new ways to make c + 1 get the old ways to make 1, and
+            so on.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>ways[1..15] = 0
+new[1..15]  = 0
+
+for each card:
+    c = its value (A = 1, J Q K = 10)
+    new[c] = new[c] + 1
+    for v from 1 while c + v ≤ 15:
+        new[c + v] = new[c + v] + ways[v]
+    ways = a copy of new
+
+fifteens = ways[15]
+score    = 2 × fifteens</code></pre>
+          <p class="note">
+            Why two tables? If we added into <i>ways</i> directly, one card could be used twice in the same sum: a 5 would
+            build 10 from itself, then 15.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Counter's loop for one card.</p>
+          <pre class="blocks">set [c v] to ((item (card) of [hand rank v]) + (1))
+if &lt;(c) &gt; (10)&gt; then
+  set [c v] to (10)
+end
+replace item (c) of [nsums v] with ((item (c) of [nsums v]) + (1))
+set [v v] to (1)
+repeat until &lt;((c) + (v)) &gt; (15)&gt;
+  replace item ((c) + (v)) of [nsums v] with ((item ((c) + (v)) of [nsums v]) + (item (v) of [sums v]))
+  change [v v] by (1)
+end
+set [k v] to (0)
+repeat (15)
+  change [k v] by (1)
+  replace item (k) of [sums v] with (item (k) of [nsums v])
+end</pre>
+          <p class="note">
+            After all five cards, the Counter also tries the 31 sets the slow way (a number from 1 to 31, one bit per card),
+            so you can check the table against a plain list.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>space</kbd> deals a new hand and fills the table card by card. The green flag brings back the famous 5 5 5 J with a 5 turned up.</li>
+          <li><b>Read the table.</b> After the first two cards of a hand, what do the numbers in the boxes mean? Check one by hand.</li>
+          <li><b>Break it on purpose.</b> Change the project to add into <i>sums</i> directly instead of <i>nsums</i>. Deal 5 5 5 J 5 again. How many fifteens now, and why?</li>
+          <li><b>Other targets.</b> Change 15 to 21. How many ways can five cards make 21?</li>
+        </ul>
+        <p class="small">
+          Cribbage also scores pairs, runs, flushes and "his nobs"; <code>score.c</code> has a function for each. Checked by
+          playing it in the Scratch engine (<code>npm run check</code>): over 60 random hands the whole table matches
+          <code>fifteens()</code>, and its answer always equals the slow count over all 31 sets.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1980, 1993 The Regents of the University of California (logic by Earl T. Cohen), BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated
+      with Scratch or the Scratch Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

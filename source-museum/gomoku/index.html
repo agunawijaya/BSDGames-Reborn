@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>gomoku · every five in a row, counted · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 22 · <code>gomoku</code> (Ralph Campbell, 1994)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Every five in a row, counted</h1>
+        <p>
+          Gomoku is played on a Go board: black and white take turns placing stones, and the first to get five in a row, across,
+          down or diagonally, wins. <code>gomoku</code> plays it well enough to beat most people.
+        </p>
+        <p>
+          Its trick is to stop thinking about stones and think about <b>frames</b>: every group of five squares in a row, in any
+          direction. A frame is still useful to a player only while the other colour has no stone in it. For each useful frame, the
+          question is simple: <b>how many more moves would fill it?</b>
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=gomoku">▶ Open in the block editor</a>
+          <a class="btn" href="gomoku.sb3" download>Download gomoku.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Frames.</b> Every square sits in up to 20 frames: 4 directions, and 5 positions within each. On this 13 × 13 board
+            there are 396 frames in all.</li>
+          <li><b>A value for every empty square.</b> If I play here, what is the fewest moves any of my still-open frames through
+            this square would then need? Zero means five in a row. Press <kbd>v</kbd> to see White's numbers.</li>
+          <li><b>Two best squares.</b> Like <code>pickmove()</code>, find the best square for me and the best square for you, comparing
+            with <code>better()</code>: fewer moves needed first, then more open frames.</li>
+          <li><b>Block only if you must.</b> If you are one move from an unstoppable threat and I am not closer to winning, take your
+            square; otherwise take mine.</li>
+        </ol>
+        <p class="why">
+          The real <code>gomoku</code> goes further. It writes each frame's value as a pair &lt;A, B&gt;, moves to make a "force"
+          (a threat that cannot be stopped) and moves to win, and then <b>combines</b> frames that cross, with the rule
+          A' = A1 + A2 − 2 − V. Two half-built lines that share a square can be worse news than one nearly finished line. This project
+          keeps to single frames, so it can be beaten by such double threats. Try it.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>gomoku/gomoku.h</code> (the frame values, shortened) and the end of <code>gomoku/pickmove.c</code>.</p>
+          <pre><code>/*
+ * Single frame combo values:
+ *     &lt;A,B&gt;  board values
+ *      5,0   . . . . . O
+ *      4,1   . . . . . .
+ *      3,1   . . . . X .
+ *      1,1   . . X X X .
+ *      0,1   . X X X X .
+ *      0,0   X X X X X O
+ */
+
+/* find the spot with the highest value */
+for (sp = ...; --sp &gt;= &amp;board[PT(A,1)]; ) {
+    if (sp-&gt;s_occ != EMPTY)
+        continue;
+    if (<mark>better(sp, sp1, BLACK)</mark>)   /* best black move */
+        sp1 = sp;
+    if (<mark>better(sp, sp2, WHITE)</mark>)   /* best white move */
+        sp2 = sp;
+}
+/*
+ * Block their combo only if we have to (i.e., if they
+ * are one move away from completing a force and we
+ * don't have a force that we can complete which takes
+ * fewer moves to win).
+ */
+if (<mark>Tcp-&gt;c.a &lt;= 1</mark> &amp;&amp; (Ocp-&gt;c.a &gt; 1 ||
+    Tcp-&gt;c.a + Tcp-&gt;c.b &lt; Ocp-&gt;c.a + Ocp-&gt;c.b))
+    return (sp2 - board);        /* block them */
+return (sp1 - board);            /* play ours */</code></pre>
+          <p class="note">
+            <code>Ocp</code> is our best combo, <code>Tcp</code> theirs. <code>better()</code> compares two squares by combo value,
+            then by "level" and the number of forces, then by the opponent's values.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>value of square s for colour c:
+    best = none
+    for each of the 20 frames through s:
+        if the frame holds a stone of the
+           other colour: skip it
+        need = 5 − (c's stones in it + 1)
+        best = the smaller of best and need
+    answer best (and how many frames)
+
+choose a move:
+    mine  = my best square   (smallest need,
+    yours = your best square  most frames)
+    if yours needs ≤ 1 and
+       (mine needs more than 1 or
+        yours needs less than mine):
+        play yours          (block)
+    else:
+        play mine</code></pre>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Player's choice, after finding both best squares.</p>
+          <pre class="blocks">if &lt;&lt;not &lt;(need) &gt; (1)&gt;&gt; and &lt;&lt;(own) &gt; (1)&gt; or &lt;(need) &lt; (own)&gt;&gt;&gt; then
+  set [pick v] to (them)
+  set [reason v] to [I must block you]
+else
+  set [pick v] to (me)
+  if &lt;(own) = (0)&gt; then
+    set [reason v] to [five in a row]
+  else
+    set [reason v] to (join [my best frame needs ] (own))
+  end
+end
+broadcast (place v) and wait</pre>
+          <p class="note">
+            <i>need</i> is your best square's value, <i>own</i> mine. The frame values themselves come from the My Block
+            <i>frames</i>: five nested loops, over squares, colours, directions, positions and the five cells of each frame.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>You are black: click a point to play. <kbd>v</kbd> shows White's frame values (1 is urgent!), <kbd>s</kbd> lets the computer move for you too, <kbd>n</kbd> starts again.</li>
+          <li><b>Beat it with two threats.</b> Build two lines of three that cross at an empty point. Can the computer stop both?</li>
+          <li><b>A braver player.</b> Change the rule so it blocks only when you need 0 more moves. Does it still win?</li>
+          <li><b>Which frames matter?</b> Count the frames through a corner point and through the centre. Why is the centre stronger?</li>
+        </ul>
+        <p class="small">
+          <code>gomoku</code> plays on a 19 × 19 board and combines frames into combos several levels deep; this project uses single frames on
+          13 × 13. Checked by playing it in the Scratch engine (<code>npm run check</code>): in four games against itself, every square's frame
+          value matches before each of 88 moves, every move follows the two best squares and the blocking rule, and wins are spotted exactly.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1994 The Regents of the University of California (code by Ralph Campbell), BSD licence (see <code>ATTRIBUTION.md</code>).
+      The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the Scratch Foundation.
+      Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

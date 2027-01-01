@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>wump · a random cave that can never fall apart · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 3 · <code>wump</code> (Dave Taylor, 1989, after Gregory Yob's 1973 game)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>A random cave that can never fall apart</h1>
+        <p>
+          <i>Hunt the Wumpus</i> (Gregory Yob, 1973) happened in 20 rooms joined like the corners of a
+          dodecahedron, the same cave every game. When Dave Taylor rewrote it for BSD Unix he made a
+          <b>new random cave every time</b>. That raises a real problem: joining rooms at random can leave
+          some rooms cut off, and a game where the wumpus hides in a room you cannot reach is broken.
+        </p>
+        <p>
+          His fix is one line of arithmetic, and it is a lovely piece of mathematics.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=wump">▶ Open in the block editor</a>
+          <a class="btn" href="wump.sb3" download>Download wump.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <p>
+          Put the <i>n</i> rooms in a circle. Give every room <i>i</i> one guaranteed tunnel to room
+          <code>((i + delta) mod n) + 1</code>, which is simply "<b>jump delta + 1 rooms round the circle</b>".
+          Follow those tunnels from room 1 and you hop round and round the circle.
+        </p>
+        <ol class="passes">
+          <li>With 20 rooms and a jump of <b>3</b>: 1 → 4 → 7 → … you land on every room before you get home.
+            One ring, and the whole cave is connected.</li>
+          <li>With 20 rooms and a jump of <b>5</b>: 1 → 6 → 11 → 16 → 1. Only four rooms! The circle has
+            broken into <b>5</b> separate loops.</li>
+        </ol>
+        <p class="why">
+          The rule: the jump visits every room exactly when the jump and the number of rooms share no
+          common factor, that is when <b>gcd(n, jump) = 1</b>. Otherwise the ring breaks into exactly
+          <b>gcd(n, jump)</b> loops. So <code>wump</code> keeps picking a random <code>delta</code> until
+          <code>gcd(n, delta + 1) = 1</code>, then adds the other tunnels at random, knowing the cave can
+          never fall apart.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>wump/wump.c</code>: <code>gcd</code> and the start of <code>cave_init</code> (the random extra tunnels are left out).</p>
+          <pre><code>int
+gcd(int a, int b)
+{
+    int r;
+
+    r = a % b;
+    if (r == 0)
+        return (b);
+    <mark>return (gcd(b, r));</mark>       /* Euclid, recursively */
+}
+
+/* To keep the cave connected, we need
+ * the greatest common divisor of
+ * (delta + 1) and room_num to be 1. */
+do {
+    delta = (random() % (room_num - 1)) + 1;
+} <mark>while (gcd(room_num, delta + 1) != 1);</mark>
+
+for (i = 1; i &lt;= room_num; ++i) {
+    <mark>link = ((i + delta) % room_num) + 1;</mark>
+    cave[i].tunnel[0] = link;    /* forward */
+    cave[link].tunnel[1] = i;    /* back */
+}</code></pre>
+          <p class="note">
+            Taylor's own comment above this code: <i>"This does most of the interesting work in this
+            program actually!"</i>
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>gcd(a, b):                 (Euclid, about 300 BC)
+    while b is not 0:
+        a, b = b, a mod b
+    return a
+
+make a cave of n rooms:
+    repeat:
+        delta = a random number 1 .. n-1
+    until gcd(n, delta + 1) = 1
+
+    for each room i from 1 to n:
+        link = ((i + delta) mod n) + 1
+        tunnel from i forward to link
+        tunnel from link back to i
+
+    add one more random tunnel per room</code></pre>
+          <p class="note">
+            The C version of <code>gcd</code> calls itself (<b>recursion</b>); Scratch uses a loop. Both
+            are Euclid's algorithm, over 2,000 years old and still the fastest simple way.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The cave sprite's choice of <i>delta</i> and the guaranteed tunnels.</p>
+          <pre class="blocks">repeat until &lt;(gcd) = (1)&gt;
+  set [delta v] to (pick random (1) to ((rooms) - (1)))
+  set [a v] to (rooms)
+  set [b v] to ((delta) + (1))
+  repeat until &lt;(b) = (0)&gt;
+    set [r v] to ((a) mod (b))
+    set [a v] to (b)
+    set [b v] to (r)
+  end
+  set [gcd v] to (a)
+end
+set [i v] to (0)
+repeat (rooms)
+  change [i v] by (1)
+  add ((((i) + (delta)) mod (rooms)) + (1)) to [tunnel 1 v]
+end</pre>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>space</kbd> makes a new cave, <kbd>b</kbd> picks a <i>bad</i> delta on purpose (red ring), the arrows change the number of rooms (10 to 30).</li>
+          <li><b>Primes are special.</b> Set the rooms to 13, 17, 23 or 29 and press <kbd>b</kbd>. Why is the only bad jump the one that never leaves the room?</li>
+          <li><b>Predict before you press.</b> With 24 rooms and a jump of 9, how many loops? (Hint: gcd(24, 9).)</li>
+          <li><b>Follow the path.</b> Change the project so it lights up the rooms one by one as it walks round the ring.</li>
+        </ul>
+        <p class="small">
+          The third tunnel here is chosen independently for each room; in <code>wump.c</code> some of those
+          random tunnels also link back. Checked by playing it in the Scratch engine (<code>npm run check</code>):
+          the tunnels follow the formula, every new cave is one ring, and bad deltas break into exactly
+          gcd(n, delta + 1) loops.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1989, 1993 The Regents of the University of California (code by Dave Taylor, Intuitive
+      Systems), BSD licence (see <code>ATTRIBUTION.md</code>). The block editor is built on the open-source
+      Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the Scratch Foundation. Blocks
+      drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

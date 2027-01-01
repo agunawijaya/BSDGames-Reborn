@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>worm · the worm that never moves its body · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 2 · <code>worm</code> (Michael Toy, UC Berkeley, 1980)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>The worm that never moves its body</h1>
+        <p>
+          In <code>worm</code> you steer a worm around the screen, eating digits. Eat a <b>7</b> and the
+          worm grows seven squares longer. Run into a wall or into yourself and the game is over.
+        </p>
+        <p>
+          Here is the surprise: when the worm moves, its body does not move at all. A long worm would
+          be slow to redraw square by square on a 1980 terminal, so the program only ever touches
+          <b>two squares</b> per step, however long the worm is.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=worm">▶ Open in the block editor</a>
+          <a class="btn" href="worm.sb3" download>Download worm.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Draw a new head</b> one square ahead. The old head becomes an ordinary body square.</li>
+          <li><b>Rub out the last tail square</b>, so the worm keeps its length. Every square in between
+            stays exactly where it was.</li>
+          <li><b>Growing?</b> Then skip step 2. Eating a digit <i>n</i> adds <i>n</i> to a counter called
+            <code>growing</code>; each step that finds it above zero keeps its tail and counts it down.
+            That is all "growing" is.</li>
+        </ol>
+        <p class="why">
+          The worm is stored as a chain of squares from tail to head. Moving = add one square at the
+          head end, remove one at the tail end. Programmers call this shape a <b>queue</b>: first in,
+          first out. The worm is a queue you can see.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>worm/worm.c</code>, function <code>process</code> (trimmed: the keys, the screen refresh and the timer are left out).</p>
+          <pre><code><mark>if (growing == 0)</mark> {
+    display(tail, ' ');        /* rub out the tail */
+    tail-&gt;next-&gt;prev = NULL;
+    nh = tail-&gt;next;
+    free(tail);
+    tail = nh;
+}
+else <mark>growing--;</mark>               /* keep it this time */
+display(head, BODY);           /* old head: 'o' */
+
+wmove(tv, y, x);
+if (isdigit(ch = winch(tv))) { /* food on the new square? */
+    <mark>growing += ch - '0';</mark>
+    prize();                   /* a new digit */
+    score += growing;
+}
+else if (ch != ' ')            /* a wall or the worm */
+    crash();
+
+nh = newlink();                /* the new head */
+nh-&gt;next = NULL;
+nh-&gt;prev = head;
+head-&gt;next = nh;
+nh-&gt;y = y;
+nh-&gt;x = x;
+display(nh, HEAD);             /* '@' */
+head = nh;</code></pre>
+          <p class="note">
+            The program does not keep a map of the board: <code>winch()</code> simply reads the
+            character already on the screen at the new square. The screen is the map.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>every step:
+  new square = head + direction
+
+  if growing is 0:
+      rub out the tail square
+      forget the tail
+  otherwise:
+      growing = growing - 1
+
+  draw the old head as body
+
+  if a digit n is on the new square:
+      growing = growing + n
+      score = score + growing
+      put a new digit somewhere empty
+  else if the new square is not empty:
+      crash — game over
+
+  remember the new square as the head
+  draw the head there</code></pre>
+          <p class="note">
+            A quirk worth noticing: the score goes up by <i>all</i> the growth still to come, not
+            just the digit you ate. Eat a 9 and then a 5 quickly and the second meal is worth more.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The worm's <i>step</i> script, shortened: <i>head x</i> and <i>tail x</i> stand for "the last / first item of the worm's list, as a screen position".</p>
+          <pre class="blocks">when I receive [step v]
+set [nx v] to ((head x) + (dx))
+set [ny v] to ((head y) + (dy))
+if &lt;(growing) = (0)&gt; then
+  switch costume to (ground v)
+  go to x: (tail x) y: (tail y)
+  stamp
+  delete (1) of [worm x v]
+  delete (1) of [worm y v]
+else
+  change [growing v] by (-1)
+end
+switch costume to (body v)
+go to x: (head x) y: (head y)
+stamp
+add (nx) to [worm x v]
+add (ny) to [worm y v]</pre>
+          <p class="note">
+            <i>stamp</i> (from the Pen extension) prints the worm's costume onto the stage and leaves
+            it there, just as the C program prints a character and leaves it. Rubbing out is stamping
+            the <i>ground</i> costume.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> (the original's) or the arrows. Wait a second and the worm moves by itself.</li>
+          <li><b>See the queue.</b> In the editor, tick the <i>worm x</i> list so it shows on the stage, and watch items leave from the top and arrive at the bottom.</li>
+          <li><b>Make food worth more.</b> What if a digit <i>n</i> added <i>2 × n</i> to <code>growing</code>?</li>
+          <li><b>Wrap around.</b> Instead of crashing into a wall, come out on the other side. Which two blocks need to change?</li>
+        </ul>
+        <p class="small">
+          This Scratch version uses a 20 × 15 board and starts, like the original, with a head and
+          7 body squares. Checked by playing it in the Scratch engine (<code>npm run check</code>): a step
+          only drops the tail and adds a head, eating <i>n</i> adds <i>n</i> to <code>growing</code> and
+          <code>growing</code> to the score, the next steps keep their tail, walls and the worm are fatal,
+          and a second without a key makes a step.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1980, 1993 The Regents of the University of California, BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7
+      (BSD 3-Clause) and is not affiliated with Scratch or the Scratch Foundation. Blocks drawn with
+      <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

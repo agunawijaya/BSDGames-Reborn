@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>fish · an opponent made of rules · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 21 · <code>fish</code> (Muffy Barkocy, 1990)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>An opponent made of rules</h1>
+        <p>
+          <code>fish</code> plays Go Fish: ask the other player for a rank, take all they have, or "go fish" from the deck; four
+          of a kind make a book. Run it as <code>fish -p</code> and the computer plays as a "pro".
+        </p>
+        <p>
+          The pro is not clever search or deep learning. It is <b>four rules, tried in order</b>, and the first one that fits
+          decides the move. One of them is a memory. One of them, astonishingly, is a cheat.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=fish">▶ Open in the block editor</a>
+          <a class="btn" href="fish.sb3" download>Download fish.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Remember.</b> If you once asked for a rank that the computer now holds, ask you for it: you must have at least one.
+            The memory is a list of 13 flags, <code>userasked</code>, set when you ask and cleared when used.</li>
+          <li><b>Go for the set.</b> One time in three, ask for the rank it holds the most of.</li>
+          <li><b>Peek.</b> One time in 1024, look at your hand and ask for something you have. (It is written as
+            <code>nrandom(1024) == 0723</code>, an octal number, as if to hide it.)</li>
+          <li><b>Otherwise,</b> ask for a rank it holds but has not asked for yet, remembered in a second list of flags,
+            <code>asked</code>. When every rank has been asked, start over.</li>
+        </ol>
+        <p class="why">
+          A short list of rules with priorities is still how many game opponents, chatbots of old and even washing machines
+          decide what to do. The order matters: the memory rule comes first, so the computer never wastes a question when it
+          knows the answer. Each hand is stored the simple way: 13 numbers, how many of each rank, and 4 means a finished book.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>fish/fish.c</code>: the whole of <code>promove()</code>.</p>
+          <pre><code>int
+promove()
+{
+    int i, max;
+
+    for (i = 0; i &lt; RANKS; ++i)        /* 1: memory */
+        if (<mark>userasked[i]</mark> &amp;&amp;
+            comphand[i] &gt; 0 &amp;&amp; comphand[i] &lt; CARDS) {
+            userasked[i] = 0;
+            return(i);
+        }
+    if (nrandom(3) == 1) {             /* 2: most */
+        for (i = 0;; ++i)
+            if (comphand[i] &amp;&amp; comphand[i] != CARDS) {
+                max = i;
+                break;
+            }
+        while (++i &lt; RANKS)
+            if (comphand[i] != CARDS &amp;&amp;
+                comphand[i] &gt; comphand[max])
+                max = i;
+        return(max);
+    }
+    if (<mark>nrandom(1024) == 0723</mark>) {       /* 3: peek! */
+        for (i = 0; i &lt; RANKS; ++i)
+            if (userhand[i] &amp;&amp; comphand[i])
+                return(i);
+    }
+    for (;;) {                         /* 4: not asked yet */
+        for (i = 0; i &lt; RANKS; ++i)
+            if (comphand[i] &amp;&amp; comphand[i] != CARDS &amp;&amp;
+                !<mark>asked[i]</mark>)
+                return(i);
+        for (i = 0; i &lt; RANKS; ++i)
+            asked[i] = 0;
+    }
+}</code></pre>
+          <p class="note">
+            <code>CARDS</code> is 4: a count of 4 means a book, which can no longer be asked for. Without <code>-p</code>,
+            <code>compmove()</code> simply asks for its ranks in turn.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>choose a rank to ask for:
+    rule 1: if you asked for a rank I hold:
+                forget that you asked
+                ask for it
+    rule 2: one time in 3:
+                ask for the rank I hold most of
+    rule 3: one time in 1024:
+                ask for a rank that we both hold
+    rule 4: ask for the first rank I hold that
+            I have not asked for yet
+            (if there is none, forget all my
+             questions and try again)
+
+after asking: remember that I asked it</code></pre>
+          <p class="note">
+            The "thinking" shown after each of the computer's questions on the stage is the rule that fired.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">Rule 1 in the Computer's My Block <i>promove</i>.</p>
+          <pre class="blocks">set [i v] to (0)
+set [r v] to (0)
+repeat (13)
+  change [i v] by (1)
+  if &lt;&lt;(r) = (0)&gt; and &lt;&lt;(item (i) of [userasked v]) = (1)&gt; and &lt;&lt;(item (i) of [comp v]) &gt; (0)&gt; and &lt;(item (i) of [comp v]) &lt; (4)&gt;&gt;&gt;&gt; then
+    set [r v] to (i)
+  end
+end
+if &lt;(r) &gt; (0)&gt; then
+  replace item (r) of [userasked v] with (0)
+  set [reason v] to [you asked for these before]
+else
+  try rules 2, 3 and 4 :: grey
+end</pre>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Click one of your ranks to ask for it. Read the log: the computer tells you which rule made it ask. <kbd>h</kbd> lets you peek at its hand, <kbd>n</kbd> deals a new game.</li>
+          <li><b>Be careful what you ask.</b> Ask for a rank, do not get it, and watch what the computer asks next time it holds one.</li>
+          <li><b>A forgetful pro.</b> Remove rule 1. Do you win more often?</li>
+          <li><b>Honest pro.</b> Find rule 3 and take it out. Could you ever have noticed it?</li>
+        </ul>
+        <p class="small">
+          When you go fish and draw the rank you asked for, you go again, as in <code>fish.c</code>. Checked by playing it in the Scratch
+          engine (<code>npm run check</code>): in 12 whole games, the 52 cards are always accounted for, and all of the computer's
+          decisions follow <code>promove()</code>'s rules in order from the hand it had at that moment (including, once, a peek).
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1990, 1993 The Regents of the University of California (code by Muffy Barkocy), BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated
+      with Scratch or the Scratch Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

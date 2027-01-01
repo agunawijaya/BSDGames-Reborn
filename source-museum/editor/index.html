@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BSD Blocks · block editor</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #e9f1fc; font-family: system-ui, sans-serif; }
+      #app { position: absolute; inset: 34px 0 0 0; }
+      .bsd-bar {
+        position: absolute; inset: 0 0 auto 0; height: 34px; display: flex; align-items: center; gap: 14px;
+        padding: 0 14px; background: #1b2436; color: #e8eefc; font-size: 14px; box-sizing: border-box;
+      }
+      .bsd-bar a { color: #ffd166; text-decoration: none; }
+      .bsd-bar .note { margin-left: auto; opacity: 0.7; font-size: 12px; }
+      /* Our editor is not Scratch: the Scratch logo stays out of it (scratch-gui TRADEMARK). */
+      [class*='menu-bar_scratch-logo'] { visibility: hidden; width: 0; }
+      /* ...and so does the Scratch Cat: our own plus sign on the add-sprite button */
+      [class*='sprite-selector_add-button'] [class*='action-menu_main-icon'] {
+        content: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 4v16M4 12h16' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>");
+      }
+      .bsd-missing { padding: 40px; max-width: 640px; margin: 0 auto; line-height: 1.5; }
+      .bsd-missing code { background: #fff; padding: 2px 6px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="bsd-bar">
+      <a id="back" href="../index.html">← Source museum</a>
+      <strong>BSD Blocks</strong>
+      <span id="title"></span>
+      <span class="note">Built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) by the Scratch Foundation · not affiliated with Scratch</span>
+    </div>
+    <div id="app"></div>
+    <script src="vendor/react.production.min.js"></script>
+    <script src="vendor/react-dom.production.min.js"></script>
+    <script src="vendor/scratch-gui/scratch-gui.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hangman · a quick random word that is not fair · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 12 · <code>hangman</code> (Ken Arnold, BSD)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>A quick random word that is not fair</h1>
+        <p>
+          Before every game, <code>hangman</code> needs a secret word from the system dictionary, a file with
+          tens of thousands of words, one per line. Counting the lines first would mean reading the whole file
+          every time. So <code>getword()</code> takes a shortcut.
+        </p>
+        <p>
+          It jumps to a <b>random byte</b> somewhere in the file, reads on to the end of that line, and takes
+          the <b>next</b> line as the word. One jump, no counting. But the shortcut has a hidden cost: some
+          words come up far more often than others.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=hangman">▶ Open in the block editor</a>
+          <a class="btn" href="hangman.sb3" download>Download hangman.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <p>
+          Imagine the file as a long shelf where every word takes up as much room as it has letters, plus one
+          for the end of the line. You throw a dart at the shelf. The word you hit does not count; the word
+          <b>after it</b> does. So a word is picked whenever the dart hits the word before it:
+        </p>
+        <ol class="passes">
+          <li>"kangaroo" comes after "extraordinarily" (15 letters + 1). It gets a big target: 16 bytes.</li>
+          <li>"elephant" comes after "ox" (2 + 1). It gets 3 bytes, a fifth of kangaroo's chance.</li>
+          <li>"aardvark" is the first line. Nothing comes before it, so it can <b>never</b> be picked.</li>
+        </ol>
+        <p class="why">
+          In this little dictionary, kangaroo is picked about 34% of the time, while a fair draw among the seven
+          usable words would give each one about 14%. Words shorter than six letters (<code>MINLEN</code>) and
+          words with capitals, like "Paris", are thrown back and the dart is thrown again. In a real dictionary
+          of 100,000 words nobody notices the bias, which is why the shortcut survived.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>hangman/getword.c</code>, the whole of <code>getword()</code> (showing the word as dashes left out).</p>
+          <pre><code>void
+getword()
+{
+    FILE *inf;
+    char *wp;
+    long pos;
+
+    inf = Dict;
+    for (;;) {
+        <mark>pos = (double) rand() / (RAND_MAX + 1.0)
+              * (double) Dict_size;</mark>
+        fseek(inf, pos, SEEK_SET);
+        if (fgets(Word, BUFSIZ, inf) == NULL)
+            continue;     /* rest of this line */
+        <mark>if (fgets(Word, BUFSIZ, inf) == NULL)</mark>
+            continue;     /* the next line */
+        Word[strlen(Word) - 1] = '\0';
+        if (strlen(Word) &lt; Minlen)
+            continue;
+        for (wp = Word; *wp; wp++)
+            if (!islower((unsigned char)*wp))
+                goto cont;
+        break;
+cont:   ;
+    }
+}</code></pre>
+          <p class="note">
+            <code>Dict_size</code> is the file's length in bytes. <code>fseek</code> jumps there, the first
+            <code>fgets</code> reads the rest of the line it landed in, and the second reads a whole line. If
+            the dart lands in the last line, there is no next line: try again.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>pick a word:
+    repeat:
+        pos = a random byte of the file
+        line = the line that contains pos
+        if line is the last one: try again
+        word = the line after it
+        if word is shorter than 6: try again
+        if word has a capital: try again
+        answer word
+
+chance of a word  =
+    (length of the word before it + 1)
+    ÷ (all those sizes, for usable words)</code></pre>
+          <p class="note">
+            A fair version would count the words once and pick a number from 1 to the count. Fair, but it needs
+            to know every line's position, or to read the whole file.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The heart of the Picker's <i>pick one</i>.</p>
+          <pre class="blocks">set [pos v] to (pick random (0) to ((size) - (1)))
+set [line v] to (1)
+repeat until &lt;&lt;(line) = (length of [words v])&gt; or &lt;(item ((line) + (1)) of [starts v]) &gt; (pos)&gt;&gt;
+  change [line v] by (1)
+end
+if &lt;(line) = (length of [words v])&gt; then
+  set [reason v] to [fell off the end]
+else
+  set [word v] to (item ((line) + (1)) of [words v])
+  if &lt;(length of (word)) &lt; (6)&gt; then
+    set [reason v] to [too short]
+  else
+    all small letters? :: custom
+  end
+end</pre>
+          <p class="note">
+            Scratch's "=" ignores capitals, so <i>all small letters?</i> uses a trick: costume names do not.
+            The Picker has costumes named only <i>a</i> to <i>z</i>; a letter with no costume is a capital.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>space</kbd> throws the dart and picks one word (watch it throw again when it must), <kbd>m</kbd> makes 1000 picks at once, <kbd>r</kbd> resets the counts.</li>
+          <li><b>Predict first.</b> Before pressing <kbd>m</kbd>, guess which word will win. Check the blue bars: each one is the target for the word below it.</li>
+          <li><b>Make it fair.</b> Change the order of the words in the <i>words</i> list so every usable word sits after a word of the same length. What happens to the percentages?</li>
+          <li><b>Rescue the aardvark.</b> What is the smallest change to the picker that gives the first word a chance?</li>
+        </ul>
+        <p class="small">
+          The dictionary here has 14 words so the bias is easy to see; <code>hangman</code> uses the system's word
+          list. Checked by playing it in the Scratch engine (<code>npm run check</code>): over 2,000 picks, every word
+          comes up within a few points of the share the previous word's length predicts, the first word never, and
+          short or capitalised words never.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1983, 1993 The Regents of the University of California, BSD licence (see <code>ATTRIBUTION.md</code>).
+      The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch or the
+      Scratch Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

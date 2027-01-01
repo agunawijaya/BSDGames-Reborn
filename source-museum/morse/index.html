@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>morse · look it up, or search for it · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 7 · <code>morse</code> (BSD, 1988)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Look it up, or search for it</h1>
+        <p>
+          <code>morse</code> turns text into Morse code, printed as <i>dit</i> and <i>daw</i> (BSD spells it
+          "daw"). Run it as <code>morse -d</code> and it works the other way round, reading dots and dashes
+          back into letters.
+        </p>
+        <p>
+          Both directions use the same table, but they use it in two very different ways. One direction
+          <b>jumps straight</b> to the answer. The other direction has to <b>search</b> for it. That
+          difference is one of the most important ideas in programming.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=morse">▶ Open in the block editor</a>
+          <a class="btn" href="morse.sb3" download>Download morse.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Sending: look it up.</b> The codes for A to Z are stored in order in the table
+            <code>alph</code>. Letters are numbers inside a computer, so <code>c - 'A'</code> is 0 for A, 1 for B,
+            18 for S. The letter itself says where its code is: <code>alph[18]</code> is
+            <code>...</code>. One step, however big the table.</li>
+          <li><b>Reading back: search.</b> A code like <code>--..</code> says nothing about where it is
+            stored. So <code>decode()</code> compares it with every entry in turn, digits first, until one
+            matches. Z is the 36th comparison.</li>
+          <li><b>No match?</b> Then the signal was garbled, and <code>decode()</code> prints <code>x</code>.
+            The comment in the source calls it "line noise".</li>
+        </ol>
+        <p class="why">
+          Looking something up by its position takes the same time for 10 entries or 10 million. Searching
+          one by one gets slower as the table grows. Real programs work hard to turn searches into
+          look-ups: dictionaries, hash tables and indexes in databases all exist for that.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>morse/morse.c</code>: sending a character, and <code>decode()</code> (punctuation left out).</p>
+          <pre><code>void
+morse(int c)
+{
+    if (isalpha(c))
+        <mark>show(alph[c - (isupper(c) ? 'A' : 'a')]);</mark>
+    else if (isdigit(c))
+        <mark>show(digit[c - '0']);</mark>
+    else if (isspace(c))
+        show("");    /* a pause between words */
+}
+
+void
+decode(const char *s)
+{
+    int i;
+
+    for (i = 0; i &lt; 10; i++)
+        <mark>if (strcmp(digit[i], s) == 0)</mark> {
+            putchar('0' + i);
+            return;
+        }
+    for (i = 0; i &lt; 26; i++)
+        <mark>if (strcmp(alph[i], s) == 0)</mark> {
+            putchar('A' + i);
+            return;
+        }
+    putchar('x');    /* line noise */
+}</code></pre>
+          <p class="note">
+            <code>show()</code> prints each <code>.</code> as <i>dit</i> and each <code>-</code> as
+            <i>daw</i>. With <code>-s</code> it prints the dots and dashes themselves.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>send a letter:
+    position = where the letter is in A..Z
+    code = codes[position]      (one step)
+    for each symbol in code:
+        key down for 1 unit (dit) or 3 (daw)
+        key up for 1 unit
+    wait 2 more units
+
+read a code back:
+    for i from 1 to 36:
+        if codes[i] = code:
+            answer letters[i], stop
+    answer "x"                  (line noise)
+
+a letter is finished when the key
+has been quiet for a moment</code></pre>
+          <p class="note">
+            Scratch has no "letter minus 'A'", so the project finds the position with
+            <i>item # of</i>, which quietly does a search. In C, the letter <b>is</b> the position.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Tape sprite's My Block <i>decode</i>: compare, entry by entry.</p>
+          <pre class="blocks">define decode
+set [i v] to (0)
+set [found v] to (0)
+set [comparisons v] to (0)
+repeat until &lt;&lt;(found) = (1)&gt; or &lt;(i) = (36)&gt;&gt;
+  change [i v] by (1)
+  change [comparisons v] by (1)
+  if &lt;(item (i) of [codes v]) = (code)&gt; then
+    set [found v] to (1)
+  end
+end
+if &lt;(found) = (1)&gt; then
+  set [letter v] to (item (i) of [letters v])
+else
+  set [letter v] to [x]
+end</pre>
+          <p class="note">
+            Pressing the key: the project times how long you hold <kbd>space</kbd>. Under 0.22 seconds
+            is a dit, longer is a daw.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>t</kbd> types a message to send. Be the telegraph operator: tap <kbd>space</kbd> for a dit, hold it for a daw, then pause; or use <kbd>←</kbd> (dit) and <kbd>→</kbd> (daw). <kbd>c</kbd> clears the tape. The <i>comparisons</i> counter shows how hard <i>decode</i> had to search.</li>
+          <li><b>Which letters are quick to find?</b> E is one dit, yet it takes 15 comparisons. Why? What order would make the common letters fastest?</li>
+          <li><b>Make noise on purpose.</b> Key six dits. What comes out, and why?</li>
+          <li><b>Build a tree.</b> Morse has a cleverer way to read: start at the top; a dit goes left, a daw goes right; where you stop is the letter. How many steps does Z take now?</li>
+        </ul>
+        <p class="small">
+          <code>morse.c</code> also sends punctuation, and its <code>-d</code> mode reads typed dots and dashes
+          rather than a key; here a pause ends the letter. Checked by playing it in the Scratch engine
+          (<code>npm run check</code>): the tables match <code>morse.c</code>, a typed message sends the right codes,
+          keyed codes decode with the right number of comparisons, and holding the space bar really keys dits and daws.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1988, 1993 The Regents of the University of California, BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7 (BSD
+      3-Clause) and is not affiliated with Scratch or the Scratch Foundation. Blocks drawn with
+      <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>arithmetic · extra tickets for what you got wrong · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 14 · <code>arithmetic</code> (Eamonn McManus, Trinity College Dublin, 1989)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Extra tickets for what you got wrong</h1>
+        <p>
+          <code>arithmetic</code> is a drill: it asks sums, waits for your answer, says <i>Right!</i> or
+          <i>What?</i>, and keeps asking until you get it. A plain random drill would ask 7 + 8 no more often
+          after you got it wrong than before.
+        </p>
+        <p>
+          This one pays attention. Every wrong answer gives the numbers in that problem <b>extra raffle
+          tickets</b>, so they come back sooner. And every time one of those extra tickets is drawn, it is used
+          up, so a number you have practised fades back to normal.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=arithmetic">▶ Open in the block editor</a>
+          <a class="btn" href="arithmetic.sb3" download>Download arithmetic.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>Normal draw.</b> The numbers 0 to 10 each have one ticket: 11 tickets, each number 1 chance in 11.</li>
+          <li><b>A wrong answer.</b> You say 5 × 2 = 12. Now 5 gets 5 gold tickets on the left board and 2 gets 5 on the right.
+            5 now holds 6 of the left's 16 tickets: its chance jumps from 9% to 37%.</li>
+          <li><b>Practice uses them up.</b> Each time a gold ticket is drawn, it is torn up. After five more
+            appearances, 5 is back to one ticket.</li>
+        </ol>
+        <p class="why">
+          The trick in <code>getrandom()</code> is to draw one number from a range that is <b>longer</b> than 0 to 10:
+          0 to 10 plus one place for every gold ticket. A draw below 11 is used as it is; a bigger draw is a position
+          in the list of gold tickets. No weights, no fractions, just a longer range. It is the same idea that powers
+          flashcard apps which show you your mistakes more often.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>arithmetic/arithmetic.c</code>: <code>penalise()</code> and <code>getrandom()</code> (shortened).</p>
+          <pre><code>#define WRONGPENALTY 5
+
+void
+penalise(int value, int op, int operand)
+{
+    struct penalty *p = malloc(sizeof(*p));
+    p-&gt;next = penlist[op][operand];     /* in front */
+    penlist[op][operand] = p;
+    penalty[op][operand] += <mark>p-&gt;penalty = WRONGPENALTY;</mark>
+    p-&gt;value = value;
+}
+
+int
+getrandom(int maxval, int op, int operand)
+{
+    value = <mark>random() % (maxval + penalty[op][operand]);</mark>
+    if (value &lt; maxval)
+        return(value);             /* a normal number */
+    value -= maxval;               /* a ticket */
+    for (pp = &amp;penlist[op][operand]; (p = *pp) != NULL;
+         pp = &amp;p-&gt;next) {
+        if (p-&gt;penalty &gt; value) {
+            value = p-&gt;value;
+            penalty[op][operand]--;
+            <mark>if (--(p-&gt;penalty) &lt;= 0)</mark> {  /* used up */
+                p = p-&gt;next;
+                free((char *)*pp);
+                *pp = p;
+            }
+            return(value);
+        }
+        value -= p-&gt;penalty;
+    }
+    errx(1, "arithmetic: bug: inconsistent penalties.");
+}</code></pre>
+          <p class="note">
+            After a wrong answer, <code>problem()</code> penalises the right operand and, for + and ×, the left one
+            (for − and ÷, the result). Each operation has its own two lists. The last line only runs if the totals
+            ever disagree with the list: "an obscure message", says the comment.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>penalise(value):
+    put (value, 5 tickets) at the front
+    total = total + 5
+
+get random (0 .. max-1):
+    r = random from 0 to max - 1 + total
+    if r &lt; max:  answer r
+    r = r - max
+    for each entry in the list:
+        if entry.tickets &gt; r:
+            total = total - 1
+            entry.tickets = entry.tickets - 1
+            if entry.tickets = 0: remove it
+            answer entry.value
+        r = r - entry.tickets</code></pre>
+          <p class="note">
+            Walking the list and subtracting each entry's tickets is how you find "the r-th ticket" without laying
+            all the tickets out in a row.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Teacher's My Block <i>get random</i>, finding the ticket.</p>
+          <pre class="blocks">set [value v] to (pick random (0) to (((maxval) + (tickets)) - (1)))
+if &lt;(value) &lt; (maxval)&gt; then
+  set [got v] to (value)
+else
+  change [value v] by ((0) - (maxval))
+  set [i v] to (0)
+  set [got v] to (-1)
+  repeat until &lt;(got) &gt; (-1)&gt;
+    change [i v] by (1)
+    if &lt;(item (i) of [penalty side v]) = (side)&gt; then
+      if &lt;(item (i) of [penalty tickets v]) &gt; (value)&gt; then
+        set [got v] to (item (i) of [penalty value v])
+      else
+        change [value v] by ((0) - (item (i) of [penalty tickets v]))
+      end
+    end
+  end
+  use up one ticket of entry (i) :: grey
+end</pre>
+          <p class="note">
+            Scratch cannot pick a list by name at run time, so instead of four separate lists the project keeps one
+            table with a <i>side</i> column. The walk simply skips the other side's entries.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>space</kbd> starts ten times-table problems. Type your answer in the box. Get one wrong on purpose and watch the gold tickets appear, then shrink as the number comes back.</li>
+          <li><b>How much more likely?</b> After one wrong answer, one number has 6 of 16 tickets. What is its chance after two wrong answers with the same number?</li>
+          <li><b>Harsher teacher.</b> Change the 5 in <i>penalise</i> to 20. Is that better practice, or just annoying?</li>
+          <li><b>Remember for good.</b> The tickets are forgotten when you press the green flag. How could the project keep them between sessions?</li>
+        </ul>
+        <p class="small">
+          <code>arithmetic</code> asks + and − by default (and can do × and ÷), with numbers up to 10; this project drills ×.
+          It also times your answers. Checked by playing it in the Scratch engine (<code>npm run check</code>): a wrong answer
+          gives both numbers 5 tickets, and over 300 answered problems all 10 tickets are drawn once each and used up, with the
+          totals always matching the table.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1989, 1993 The Regents of the University of California (code by Eamonn McManus), BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated
+      with Scratch or the Scratch Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

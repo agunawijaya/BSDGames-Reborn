@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>atc · collisions in three dimensions · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 24 · <code>atc</code> (BSD, 1987)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Collisions in three dimensions</h1>
+        <p>
+          In <code>atc</code> you are an air traffic controller. Planes drift across a grid of squares, each with a heading and
+          an altitude from 0 to 9, and you give them orders: turn, climb, descend. You lose when two planes get too close.
+        </p>
+        <p>
+          "Too close" is one small function, <code>too_close()</code>. It does not measure a distance at all. It asks three
+          separate questions, one per dimension, and only if all three answers are yes are the planes in trouble.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=atc">▶ Open in the block editor</a>
+          <a class="btn" href="atc.sb3" download>Download atc.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <ol class="passes">
+          <li><b>A heading is a number.</b> 0 is north, then clockwise round to 7, north-west. A table,
+            <code>displacement[]</code>, turns each number into one step across and one step down: heading 3 means +1, +1.</li>
+          <li><b>Each tick, every plane:</b> climbs or descends one level towards its new altitude (<code>SGN</code> gives
+            −1, 0 or +1), turns the short way round towards its new heading but never more than 90 degrees, and takes one step.</li>
+          <li><b>Then every pair is checked.</b> Columns within 1, rows within 1 <i>and</i> altitudes within 1: loss of separation.
+            It is a small box round each plane, 3 × 3 × 3, not a sphere.</li>
+        </ol>
+        <p class="why">
+          Two planes can pass through the very same square if they are two levels apart. That is why controllers separate
+          traffic by height. The same box test, with 4 instead of 1, decides where a new plane may enter: nowhere within 4
+          squares and 4 levels of another plane. Games still test collisions this way, with boxes lined up on the axes,
+          because three comparisons are much cheaper than a square root.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>atc/update.c</code>: parts of <code>update()</code> and all of <code>too_close()</code>.</p>
+          <pre><code>pp-&gt;altitude += SGN(pp-&gt;new_altitude - pp-&gt;altitude);
+dir_diff = pp-&gt;new_dir - pp-&gt;dir;
+if (dir_diff &gt; MAXDIR/2)
+    dir_diff -= MAXDIR;
+else if (dir_diff &lt; -(MAXDIR/2))
+    dir_diff += MAXDIR;
+if (dir_diff &gt; 2)
+    dir_diff = 2;
+else if (dir_diff &lt; -2)
+    dir_diff = -2;
+pp-&gt;dir += dir_diff;
+/* ... wrap dir into 0..7 ... */
+pp-&gt;xpos += displacement[pp-&gt;dir].dx;
+pp-&gt;ypos += displacement[pp-&gt;dir].dy;
+/* ... */
+for (p1 = air.head; p1 != NULL; p1 = p1-&gt;next)
+    for (p2 = p1-&gt;next; p2 != NULL; p2 = p2-&gt;next)
+        if (<mark>too_close(p1, p2, 1)</mark>)
+            loser(p1, buf);
+
+int
+too_close(p1, p2, dist)
+    const PLANE *p1, *p2;
+    int dist;
+{
+    if (<mark>ABS(p1-&gt;altitude - p2-&gt;altitude) &lt;= dist &amp;&amp;
+        ABS(p1-&gt;xpos - p2-&gt;xpos) &lt;= dist &amp;&amp;
+        ABS(p1-&gt;ypos - p2-&gt;ypos) &lt;= dist</mark>)
+        return (1);
+    else
+        return (0);
+}</code></pre>
+          <p class="note">
+            From <code>extern.c</code>: <code>displacement[8] = { {0,-1}, {1,-1}, {1,0}, {1,1}, {0,1}, {-1,1}, {-1,0}, {-1,-1} }</code>.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>every tick, for each plane:
+    altitude += sign of (wanted − altitude)
+    turn = wanted heading − heading
+    if turn > 4: turn −= 8     (go the short way)
+    if turn < −4: turn += 8
+    limit turn to −2 .. 2      (at most 90°)
+    heading = (heading + turn) mod 8
+    column += step across[heading]
+    row    += step down[heading]
+
+then for each pair of planes a, b:
+    if |a.alt − b.alt| ≤ 1
+    and |a.col − b.col| ≤ 1
+    and |a.row − b.row| ≤ 1:
+        loss of separation</code></pre>
+          <p class="note">
+            "sign of" is −1, 0 or +1, so a plane changes height by one level per tick at most.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">The Radar's turn and its box test.</p>
+          <pre class="blocks">set [diff v] to ((item (m) of [ndir v]) - (item (m) of [dir v]))
+if &lt;(diff) &gt; (4)&gt; then
+  change [diff v] by (-8)
+end
+if &lt;(diff) &gt; (2)&gt; then
+  set [diff v] to (2)
+end
+replace item (m) of [dir v] with (((item (m) of [dir v]) + (diff)) mod (8))
+
+if &lt;&lt;not &lt;([abs v] of ((item (ba) of [alt v]) - (item (bb) of [alt v]))) &gt; (gap)&gt;&gt; and &lt;&lt;not &lt;([abs v] of ((item (ba) of [px v]) - (item (bb) of [px v]))) &gt; (gap)&gt;&gt; and &lt;not &lt;([abs v] of ((item (ba) of [py v]) - (item (bb) of [py v]))) &gt; (gap)&gt;&gt;&gt;&gt; then
+  set [lost v] to (1)
+end</pre>
+          <p class="note">
+            Scratch has no "≤", so "not &gt;" stands in for it. The same test runs with <i>gap</i> 1 for collisions and 4 for new planes.
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: click a plane to select it, <kbd>←</kbd> / <kbd>→</kbd> ask for a new heading one point over, <kbd>↑</kbd> / <kbd>↓</kbd> a new
+            altitude, <kbd>p</kbd> pauses, <kbd>u</kbd> steps one tick, <kbd>n</kbd> starts again. The panel shows each plane's height and
+            the closest pair, gap by gap.</li>
+          <li><b>Watch the first crossing.</b> A at 7 and B at 5 fly through nearly the same square. Pause and read "height 2". Now climb B by
+            one level: what happens?</li>
+          <li><b>Make it a sphere.</b> Replace the three tests with one: across² + down² + height² ≤ 1. Which near misses stop counting?</li>
+          <li><b>Faster turns.</b> Change the 2 limit to 4. Is the game easier, and does it still feel like flying?</li>
+        </ul>
+        <p class="small">
+          The real <code>atc</code> also has airports, beacons, fuel, slow propeller planes that move every other tick, and a command language
+          typed one letter at a time. Checked by playing it in the Scratch engine (<code>npm run check</code>): over 500 ticks of random orders
+          every plane's square, heading and altitude match <code>update()</code>; the box test catches corner cases and lets planes two levels
+          apart share a square; and every new plane enters at an edge with no plane within 4.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt by Ed James: © 1987 Ed James, UC Berkeley; © 1990, 1993 The Regents of the University of California, BSD licence (see
+      <code>ATTRIBUTION.md</code>). The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated
+      with Scratch or the Scratch Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>

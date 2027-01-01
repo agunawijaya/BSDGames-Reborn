@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ppt · letters are numbers, numbers are holes · Source museum</title>
+    <link rel="stylesheet" href="../museum.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Source museum</a>
+      <span>Exhibit 10 · <code>ppt</code> (BSD, 1988)</span>
+    </header>
+
+    <main class="exhibit">
+      <section class="intro">
+        <h1>Letters are numbers, numbers are holes</h1>
+        <p>
+          Before disks, programs and messages were stored on <b>paper tape</b>: a long ribbon of paper with
+          rows of holes punched across it. <code>ppt</code> prints what the tape would look like for any text
+          you give it, and <code>ppt -d</code> reads such a picture back into text.
+        </p>
+        <p>
+          It takes two ideas to get from a letter to holes. First, a computer stores every character as a
+          <b>number</b>, its ASCII code: <i>H</i> is 72, <i>e</i> is 101. Second, every number can be written
+          with just <b>eight yes-or-no answers</b>, one for each of 128, 64, 32, 16, 8, 4, 2 and 1. Yes is a
+          hole.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="../editor/index.html?project=ppt">▶ Open in the block editor</a>
+          <a class="btn" href="ppt.sb3" download>Download ppt.sb3</a>
+        </div>
+      </section>
+
+      <section class="idea">
+        <h2>The idea in one picture</h2>
+        <table class="turns">
+          <thead><tr><th>character</th><th>code</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead>
+          <tbody>
+            <tr><td><b>H</b></td><td>72 = 64 + 8</td><td></td><td>●</td><td></td><td></td><td>●</td><td></td><td></td><td></td></tr>
+            <tr><td><b>e</b></td><td>101 = 64 + 32 + 4 + 1</td><td></td><td>●</td><td>●</td><td></td><td></td><td>●</td><td></td><td>●</td></tr>
+            <tr><td><b>!</b></td><td>33 = 32 + 1</td><td></td><td></td><td>●</td><td></td><td></td><td></td><td></td><td>●</td></tr>
+          </tbody>
+        </table>
+        <p class="why">
+          Every weight is double the one after it, so each number has exactly one way to be written: this is
+          <b>binary</b>. Look at <i>A</i> (65) and <i>a</i> (97): they differ only in the 32 hole. ASCII was
+          designed so that small letters are capitals plus 32. The small dot in every row is not data at all:
+          it is the <b>feed hole</b>, where the gear wheel grips the tape and pulls it along.
+        </p>
+      </section>
+
+      <section class="three">
+        <article>
+          <h3>1 · The original C</h3>
+          <p class="src">From <code>ppt/ppt.c</code>: <code>putppt()</code> punches one row; <code>getppt()</code> reads one back (shortened).</p>
+          <pre><code>static void
+putppt(int c)
+{
+    int i;
+
+    putchar('|');
+    for (i = 7; i &gt;= 0; i--) {
+        if (i == 2)
+            putchar('.');      /* feed hole */
+        if (<mark>(c&amp;(1&lt;&lt;i)) != 0</mark>)
+            putchar('o');
+        else
+            putchar(' ');
+    }
+    putchar('|');
+    putchar('\n');
+}
+
+int
+getppt(const char *buf)
+{
+    const char *p = strchr(buf, '.');
+    int c = 0;
+
+    if (p[ 3] != ' ') <mark>c |= 0001;</mark>
+    if (p[ 2] != ' ') c |= 0002;
+    if (p[ 1] != ' ') c |= 0004;
+    if (p[-1] != ' ') c |= 0010;
+    /* ... and so on up to 0200 ... */
+    return (c);
+}</code></pre>
+          <p class="note">
+            <code>1 &lt;&lt; i</code> is 1 shifted left i places, which is 2 to the power i. <code>c &amp; …</code>
+            keeps only that bit, so the test asks "is there a <i>2<sup>i</sup></i> in c?". <code>getppt()</code> finds
+            the feed hole first and measures every hole from it. Its numbers are written in
+            <b>octal</b>: 0010 is eight, 0200 is 128.
+          </p>
+        </article>
+
+        <article>
+          <h3>2 · Pseudocode</h3>
+          <pre class="pseudo"><code>punch a character:
+    code = the character's ASCII number
+    for i from 7 down to 0:
+        if i = 2: punch the small feed hole
+        if (code div 2^i) is odd:
+            punch a hole
+        else:
+            leave paper
+
+read a row back:
+    code = 0
+    for i from 0 to 7:
+        if there is a hole at place i:
+            code = code + 2^i
+    answer the character with that code</code></pre>
+          <p class="note">
+            "(code div 2<sup>i</sup>) is odd" is how you test a bit without the <code>&amp;</code> operator, and it
+            is what the Scratch project does.
+          </p>
+        </article>
+
+        <article>
+          <h3>3 · Blocks</h3>
+          <p class="src">Part of the Punch sprite's <i>draw</i>: the eight holes of one character.</p>
+          <pre class="blocks">set [i v] to (8)
+repeat (8)
+  change [i v] by (-1)
+  if &lt;(([floor v] of ((item (col) of [codes v]) / (item ((i) + (1)) of [powers v]))) mod (2)) = (1)&gt; then
+    switch costume to (hole v)
+    go to x: (cx) y: (row of hole (i) :: grey)
+    stamp
+  end
+end</pre>
+          <p class="note">
+            Scratch has no ASCII block, and it treats <i>a</i> and <i>A</i> as equal in lists. But costume names
+            <b>are</b> case-sensitive. So the Punch sprite has 95 costumes named " ", "!", … "~": switching to the
+            costume named <i>e</i> and reading the costume number gives e's code (number + 31).
+          </p>
+        </article>
+      </section>
+
+      <section class="try">
+        <h2>Try it, then change it</h2>
+        <ul>
+          <li>Keys: <kbd>t</kbd> punches your own text, <kbd>c</kbd> clears the tape. <b>Click the eight switches</b> to build a character from bits, then <kbd>p</kbd> punches it.</li>
+          <li><b>Capitals and small letters.</b> Build <i>A</i> (64 + 1). Now flip the 32. What changed, and which other switch changes every letter in the same way?</li>
+          <li><b>Digits.</b> Build 48. Then 49, 50… Which switches hold the digit's value?</li>
+          <li><b>Never used.</b> No character here ever punches the 128 hole. Why did tape still have room for it?</li>
+        </ul>
+        <p class="small">
+          The tape here runs across the screen, so each character is a column; on real tape, and in
+          <code>ppt</code>'s output, each character is a row. Checked by playing it in the Scratch engine
+          (<code>npm run check</code>): typed text is punched as its exact ASCII codes, small and capital letters apart,
+          and the switches build and punch codes bit by bit.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      C excerpt © 1988, 1993 The Regents of the University of California, BSD licence (see <code>ATTRIBUTION.md</code>).
+      The block editor is built on the open-source Scratch GUI 4.1.7 (BSD 3-Clause) and is not affiliated with Scratch
+      or the Scratch Foundation. Blocks drawn with <a href="https://github.com/scratchblocks/scratchblocks">scratchblocks</a> (MIT).
+    </footer>
+
+    <script src="../lib/scratchblocks/scratchblocks.min.js"></script>
+    <script>
+      scratchblocks.renderMatching('pre.blocks', { style: 'scratch3', languages: ['en'], scale: 0.55 });
+    </script>
+  </body>
+</html>
