@@ -18,10 +18,12 @@ export const wolfMats = {
   claws: paint({ roughness: 0.25, clearcoat: 0.6 }, `col=vec3(.020,.018,.020);H=vn(vW*300.)*.0005;`),
 };
 // hair: tens of thousands of tapering strands, rooted in the skin and lying the way each part says
-export function fur(geos, count, seed = 1) {
-  let r = seed * 7919;
+const WOLF = { parts: /body|head|paws/, dark: 'vec3(.014,.015,.021)', mid: 'vec3(.044,.052,.080)', light: 'vec3(.150,.175,.245)', width: 1 };
+
+export function fur(geos, count, { parts, dark, mid, light, width } = WOLF) {
+  let r = 7919;
   const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
-  const src = geos.filter((g) => /body|head|paws/.test(g.name)),
+  const src = geos.filter((g) => parts.test(g.name)),
     tris = [];
   let area = 0;
   const a = new THREE.Vector3(),
@@ -87,7 +89,7 @@ export function fur(geos, count, seed = 1) {
   g.setAttribute('iD', new THREE.InstancedBufferAttribute(D, 4));
   g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 1));
   const VS = `attribute vec3 iR;attribute vec3 iN;attribute vec4 iD;attribute float iA;uniform float uT;varying float vT;varying float vAO;varying float vRn;vec3 hairAt(float t){vec3 n=normalize(iN);vec3 c=iD.xyz;float L=length(c)*(.65+.7*iD.w);vec3 d=c/max(length(c),1e-4);d=normalize(d-n*dot(d,n)*.8);float h1=fract(iD.w*57.3)-.5,h2=fract(iD.w*131.7)-.5;vec3 sd=cross(d,n);float cl=sin(dot(iR,vec3(61.,43.,57.)))*.5;d=normalize(d+sd*(h1*.55+cl*.35)+n*h2*.25);vec3 p=iR+n*(L*.50*t*(1.-.45*t))+d*(L*t*(.55+.45*t))-vec3(0.,1.,0.)*L*.22*t*t;p+=sd*sin(uT*1.3+iR.y*5.+iD.w*3.)*L*.03*t*t;return p;}`;
-  const begin = `vT=position.y;vAO=iA;vRn=iD.w;vec3 hp=hairAt(position.y),hq=hairAt(position.y+.05);vec3 tg=normalize(hq-hp);vec3 vw=normalize((inverse(modelViewMatrix)*vec4(0.,0.,0.,1.)).xyz-hp);vec3 sdw=normalize(cross(tg,vw));float wd=min(.00165,.00026+.0190*length(iD.xyz))*(1.-vT*vT*.94);vec3 transformed=hp+sdw*position.x*wd;`;
+  const begin = `vT=position.y;vAO=iA;vRn=iD.w;vec3 hp=hairAt(position.y),hq=hairAt(position.y+.05);vec3 tg=normalize(hq-hp);vec3 vw=normalize((inverse(modelViewMatrix)*vec4(0.,0.,0.,1.)).xyz-hp);vec3 sdw=normalize(cross(tg,vw));float wd=${width.toFixed(2)}*min(.00165,.00026+.0190*length(iD.xyz))*(1.-vT*vT*.94);vec3 transformed=hp+sdw*position.x*wd;`;
   const m = new THREE.MeshPhysicalMaterial({ roughness: 0.48, side: THREE.DoubleSide, sheen: 0 });
   m.onBeforeCompile = (s) => {
     s.uniforms.uT = time;
@@ -100,16 +102,14 @@ export function fur(geos, count, seed = 1) {
       .replace('#include <begin_vertex>', begin);
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying float vT;varying float vAO;varying float vRn;')
-      .replace(
-        '#include <color_fragment>',
-        `float gy=fract(vRn*17.3);diffuseColor.rgb=mix(vec3(.014,.015,.021),mix(vec3(.044,.052,.080),vec3(.150,.175,.245),gy*gy*gy),vT*(.55+.45*gy));`,
-      )
+      .replace('#include <color_fragment>', `float gy=fract(vRn*17.3);diffuseColor.rgb=mix(${dark},mix(${mid},${light},gy*gy*gy),vT*(.55+.45*gy));`)
       .replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')
       .replace(
         '#include <aomap_fragment>',
         'float oc=mix(vAO,1.,vT*.7)*mix(.35,1.,vT);reflectedLight.indirectDiffuse*=oc;reflectedLight.indirectSpecular*=oc*.5;reflectedLight.directDiffuse*=mix(.4,1.,oc);reflectedLight.directSpecular*=oc*.7;',
       );
   };
+  m.customProgramCacheKey = () => `hair${dark}${width}`;
   const mesh = new THREE.Mesh(g, m);
   mesh.frustumCulled = false;
   mesh.receiveShadow = true;

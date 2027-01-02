@@ -10,6 +10,7 @@ browser; the game loads the finished `models/*.pak`.
 | `count.h`, `poses.h` | Count Nachtvorn and his poses (`lunge`, `rise`, `grip`, `strike`, `hand`), and the `skull` |
 | `wolf.h` | The werewolf (`wstand`, `whowl`, `wsnarl`, `wthroat`) |
 | `captain.h` | Captain Blackrot (`klamp`, `kstartle`, `khug`, `kreach`, `ksink`, `kbow`) and his hat (`khat`) |
+| `doktor.h` | Doktor Formalin (`dpour`, `drecoil`, `dshield`, `dcough`, `dkneel`, `dfaint`, `dtoast`) |
 | `main.cpp` | `bake <name>` writes `out/<name>.bin` |
 | `pack.mjs` | Thins, quantises and compresses a `.bin` into a `.pak` (needs `npm i meshoptimizer`; `Q` is the share of triangles kept) |
 
@@ -19,5 +20,5 @@ g++ -O3 -ffast-math -std=c++17 -pthread -DWOLF main.cpp -o bake
 ./bake klamp && Q=.42 node pack.mjs out/klamp.bin && cp out/klamp.pak ../models/
 ```
 
-`Q` is .5 for the crypt's figures and .42 for the captain. The hair of the werewolf is grown in the browser
+`Q` is .5 for the crypt's figures and .42 for the captain and the Doktor. The werewolf's coat and the Doktor's hair are grown in the browser
 (`src/stage/werewolf.mjs`), not baked.

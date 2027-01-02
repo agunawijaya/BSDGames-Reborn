@@ -1,7 +1,8 @@
 // The stage's paints: one physical material whose colour, gloss and relief come from a shader snippet.
 import * as THREE from '../../vendor/three/three.mjs';
 export const time = { value: 0 },
-  open = { value: 1 }; // open: the Count's mouth is open in this pose
+  open = { value: 1 },
+  glow = { value: 0 }; // open: the Count's mouth is open in this pose
 export const NOISE = `
 float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -32,6 +33,7 @@ export function paint(opts, code, vert = '') {
   m.onBeforeCompile = (s) => {
     s.uniforms.uT = time;
     s.uniforms.uOpen = open;
+    s.uniforms.uGlow = glow;
     soak(s);
     s.vertexShader = s.vertexShader
       .replace(
@@ -42,7 +44,9 @@ export function paint(opts, code, vert = '') {
     s.fragmentShader = s.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nvarying vec3 vL;varying float vAO;varying vec3 vW;uniform float uT;uniform float uOpen;' + NOISE + FLOOD,
+        '#include <common>\nvarying vec3 vL;varying float vAO;varying vec3 vW;uniform float uT;uniform float uOpen;uniform float uGlow;' +
+          NOISE +
+          FLOOD,
       )
       .replace(
         '#include <normal_fragment_maps>',

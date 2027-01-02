@@ -2,9 +2,10 @@
 // the next picture. Where WebGL 2 is missing, the drawn room in the page stays as it was.
 import { crypt } from './crypt.mjs';
 import { hold } from './hold.mjs';
+import { lab } from './lab.mjs';
 import { Stage } from './engine.mjs';
 
-const ROOMS = { pirate: hold, crypt };
+const ROOMS = { pirate: hold, lab, crypt };
 const MORNING = 7;
 
 export function joinStage(root) {

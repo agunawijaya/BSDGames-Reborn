@@ -10,28 +10,36 @@ const vec = (a) => new THREE.Vector3(...a);
 
 // Light in the air: walk along each line of sight and ask the beam's own shadow map what is lit.
 const AIR = `#include <packing>
-varying vec2 v;uniform sampler2D tDepth,tShadow;uniform mat4 uShadow,uUnproject;uniform vec3 uEye,uColor;uniform float uAmount,uT,uBack;${NOISE}
+varying vec2 v;uniform sampler2D tDepth,tShadow;uniform mat4 uShadow,uUnproject;uniform vec3 uEye,uColor;uniform float uAmount,uT,uBack;
+uniform float uGas,uGasTop;uniform vec3 uGasColor,uGlowAt,uGlowColor;${NOISE}
 void main(){
   vec4 w=uUnproject*vec4(vec3(v,texture2D(tDepth,v).r)*2.-1.,1.);
   vec3 d=w.xyz/w.w-uEye;float far=min(length(d),14.);d=normalize(d);
   if(d.z<0.)far=min(far,(uBack-uEye.z)/d.z);
   float jitter=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
-  const int N=30;float sum=0.,pace=far/float(N);
+  const int N=30;float sum=0.,pace=far/float(N);vec3 cloud=vec3(0.);float clear=1.;
   for(int i=0;i<N;i++){
     vec3 q=uEye+d*pace*(float(i)+jitter);vec4 s=uShadow*vec4(q,1.);vec3 c=s.xyz/s.w;
-    if(c.x<.001||c.x>.999||c.y<.001||c.y>.999)continue;
-    sum+=step(c.z,unpackRGBAToDepth(texture2D(tShadow,c.xy)))*smoothstep(-.1,.5,q.y)*mix(1.,.45,smoothstep(-6.,2.,q.z));
+    float lit=c.x<.001||c.x>.999||c.y<.001||c.y>.999?0.:step(c.z,unpackRGBAToDepth(texture2D(tShadow,c.xy)));
+    sum+=clear*lit*smoothstep(-.1,.5,q.y)*mix(1.,.45,smoothstep(-6.,2.,q.z));
+    // a heavy gas, rolling, thick at the floor
+    if(uGas>0.){
+      vec3 r=q*vec3(1.5,2.2,1.5)+vec3(uT*.10,-uT*.06,uT*.05);float n=vn(r)*.56+vn(r*2.3+4.)*.29+vn(r*5.3+9.)*.15;
+      float body=smoothstep(.45,-.35,q.y-uGasTop-(n-.5)*1.3)*(.10+1.25*smoothstep(.34,.66,n));
+      float thick=body*uGas*pace*smoothstep(.15,1.5,distance(q,uEye));float glow=1./(1.+2.2*dot(q-uGlowAt,q-uGlowAt));
+      cloud+=clear*thick*(uGasColor*(.16+.95*lit)*mix(vec3(.72,1.,.9),vec3(1.5,1.12,.7),n)+uGlowColor*glow);clear*=exp(-thick*1.5);
+    }
   }
   float drift=.55+.9*fb(vec3(v*3.+uT*.02,uT*.03));
-  gl_FragColor=vec4(uColor*sum*pace*.034*drift*uAmount,1.);
+  gl_FragColor=vec4(uColor*sum*pace*.034*drift*uAmount+cloud,clear);
 }`;
 
 // The air is drawn at half size; it is softened as it is laid over the picture.
 const JOIN = `varying vec2 v;uniform sampler2D tPicture,tAir;uniform vec2 uTexel;
 void main(){
-  vec3 air=vec3(0.);
-  for(int y=-1;y<=2;y++)for(int x=-1;x<=2;x++)air+=texture2D(tAir,v+(vec2(x,y)-.5)*uTexel).rgb;
-  gl_FragColor=vec4(min(texture2D(tPicture,v).rgb,vec3(24.))+air/16.,1.);
+  vec4 air=vec4(0.);
+  for(int y=-1;y<=2;y++)for(int x=-1;x<=2;x++)air+=texture2D(tAir,v+(vec2(x,y)-.5)*uTexel);
+  air/=16.;gl_FragColor=vec4(min(texture2D(tPicture,v).rgb,vec3(24.))*air.a+air.rgb,1.);
 }`;
 
 // Exposure, vignette, a cool or warm shade, film curve, grain.
@@ -91,6 +99,11 @@ export class Stage {
         uColor: { value: new THREE.Color() },
         uAmount: { value: 1 },
         uBack: { value: -6.25 },
+        uGas: { value: 0 },
+        uGasTop: { value: 0 },
+        uGasColor: { value: new THREE.Color() },
+        uGlowAt: { value: new THREE.Vector3() },
+        uGlowColor: { value: new THREE.Color(0) },
         uT: time,
       },
     });
@@ -128,6 +141,7 @@ export class Stage {
     this.close();
     const turn = (this.turn = Symbol(room.name));
     this.room = room;
+    this.air.uniforms.uGas.value = 0;
     this.set = await room.build(this);
     if (this.turn !== turn) return false;
     this.finish.uniforms.uShade.value.set(...(room.shade ?? [0.9, 0.97, 1.12]));

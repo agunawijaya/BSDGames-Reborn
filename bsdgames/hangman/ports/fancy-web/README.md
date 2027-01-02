@@ -8,7 +8,7 @@
 > The Reborn-side docs, ADRs and screenshots are kept in `docs/reborn/`. The previous version of
 > this port is in git history (last commit before 2027-01-01).
 
-> **On the stage (2027-01-02).** The Pirate's Hold and the Vampire's Crypt now fill the window in 3D, one picture per
+> **On the stage (2027-01-02).** The Pirate's Hold, the Alchemist's Lab and the Vampire's Crypt now fill the window in 3D, one picture per
 > miss, every figure sculpted in code. This is this repo's own work, not in `/usr/games Reborn`. See
 > [`docs/stage.md`](docs/stage.md).
 
