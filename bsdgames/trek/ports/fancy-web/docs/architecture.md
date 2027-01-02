@@ -20,7 +20,7 @@ How the port is structured, layer by layer. Companion to
 ┌──────────────────────────────────────────────────────────────┐
 │  src/main.js — orchestration                                 │
 │  • DOM refs, input handling, view-toggle keybind             │
-│  • Asset loading (7 backdrops, 6 ship PNGs, star + blast SVG)│
+│  • Asset loading (7 backdrops, 6 ships, star, 2 blasts)     │
 │  • Backdrop picker (hash of qx,qy → one of seven images)     │
 │  • Render loop (bg, scene, HUD)                              │
 │  • Effect FX (phaser, torpedo, klingon fire, explosion)      │
@@ -133,9 +133,9 @@ How the port is structured, layer by layer. Companion to
 
 - Boots on `DOMContentLoaded`, fits canvases, buffers difficulty
   buttons, wires input handlers, installs the render loop.
-- **Asset loading:** seven backdrop images (`background_01..07`), one
+- **Asset loading:** seven backdrop images (`art/sky-1..7.webp`), one
   Enterprise sprite, four enemy sprites, the Starfleet base sprite,
-  the star SVG, and two blast SVGs. Each has an `onload`/`onerror`
+  the star, and two blast sprites. Each has an `onload`/`onerror`
   gate and a programmatic fallback (or "sit dark until ready") so a
   slow network never blocks gameplay.
 - **Backdrop picker (`currentBgState()`):** given the current
@@ -219,11 +219,11 @@ canvas:
    flash-on-hull look.
 2. **Radial white/gold flash** — radial gradient peaking around frame
    10, expanding as `0.4 → 1.2 × targetWidth`.
-3. **Blast SVG sprite** — one of `references/blast_01.svg` or
-   `blast_02.svg`, chosen deterministically per cell. Scale 0.35 → 1.25
+3. **Blast sprite** — one of `art/blast-1.webp` or
+   `blast-2.webp`, chosen deterministically per cell. Scale 0.35 → 1.25
    over the tail, slight spin, fades from `alpha=1` (life<0.5) to `0`
-   (life=1.0). Both SVGs have their black background rects set to
-   `fill-opacity: 0` so they composite cleanly.
+   (life=1.0). Both are transparent around the fire, so they
+   composite cleanly.
 4. **Twelve orbiting debris sparks** — small warm-tinted dots
    spiralling outward from the impact.
 

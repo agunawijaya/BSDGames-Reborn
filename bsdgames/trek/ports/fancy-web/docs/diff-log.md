@@ -46,18 +46,18 @@ Feature-by-feature narrative of what was **preserved**, **changed**,
 
 ### Rendering
 **BSD:** curses text mode, ASCII grid, letters for ship types.
-**Port:** Canvas 2D cinematic space scene — painted nebula backdrop
-image with subtle sine-drift "camera float", detailed painted PNG
+**Port:** Canvas 2D cinematic space scene — nebula backdrop
+image with subtle sine-drift "camera float", detailed
 sprites (Enterprise, four Klingon variants), phaser beam FX with
 glow + impact flash, photon torpedo particle trails, translucent
 shield bubbles sized to the sprite's true width, multi-layer
-explosion FX (fading ship + radial flash + SVG blast + debris
+explosion FX (fading ship + radial flash + blast sprite + debris
 sparks) that plays on kills.
 
 The initial MVP used programmatic vector sprites + a parallax star
-field; both were replaced with painted assets during iteration.
+field; both were replaced with images during iteration.
 Programmatic sprites are still present as a fallback path if the
-PNG assets fail to load.
+images fail to load.
 
 Rationale: user pushback on coordinate-grid-only visuals — needed
 richer "actual space" imagery to feel like a space game rather than
@@ -92,16 +92,16 @@ strict BSD behaviour.
 ## Added (not in BSD original)
 
 ### Cinematic space visuals
-- Painted deep-space nebula backdrop (`references/background_01.jpg`)
+- Deep-space nebula backdrop (`art/sky-1.webp`)
   with a slow sine-based camera drift for life
-- Detailed painted PNG sprites
-  (`references/uss_enterprise_top_01.png`) + four Klingon variants
-  (`klingon_top_01.png`, `klingon_battlecruiser_top_01.png`,
-  `klingon_super_top_01.png`, `romulan_warbird_top_01.png`)
+- Detailed sprites
+  (`art/cruiser.webp`) + four Klingon variants
+  (`raider.webp`, `ram.webp`,
+  `crescent.webp`, `ray.webp`)
 - Weapons FX (phaser glow, torpedo particle trails, shield bubbles
   sized to sprite width, klingon return-fire flash)
 - Multi-layer explosion FX on kills (fading enemy silhouette,
-  radial white/gold flash, blast SVG sprite scaled up + rotated,
+  radial white/gold flash, blast sprite sprite scaled up + rotated,
   orbiting debris sparks)
 
 ### HUD panels
@@ -126,24 +126,23 @@ Stardate randomised 3200-3699 at start (classic Trek stardate
 range). USS Enterprise NCC-1701 registry on ship + top bezel.
 Federation-generic terminology throughout (no IP references).
 
-### Painted starbase sprite
-`references/starfleet_base.png` replaces the programmatic gold cross
+### Starbase sprite
+`art/starbase.webp` replaces the programmatic gold cross
 that stood in for a Federation refuel station. The station renders
 at ~6 cells wide (capital-class scale — visibly dwarfs Klingon warships
 in the same quadrant) with a warm gold drop-glow, and a
 `STARFLEET BASE` label offset clear of the sprite footprint.
-Programmatic cross kept as a fallback path in case the PNG fails to
+Programmatic cross kept as a fallback path in case the image fails to
 load.
 
-### Painted star sprite (SVG)
+### Star sprite
 Stars in the current quadrant now render from
-`references/star_yellow.svg` — a bespoke lens-flare-style vector
-(halo + four bright cardinal rays + four dim diagonal rays + hot white
-core). Same file loaded once, drawn at the caller's target radius per
+`art/star.webp` — a granulated disc in its corona,
+seen close. Same file loaded once, drawn at the caller's target radius per
 star. Programmatic radial gradient kept as a fallback path.
 
 ### Per-quadrant backdrops
-`background_01..07` are all preloaded. The picked backdrop is chosen
+`sky-1..7` are all preloaded. The picked backdrop is chosen
 deterministically from `hash(qx, qy) mod 7`, so:
 - warping to a new quadrant visibly changes the sky
 - returning to a previously-visited quadrant restores the same sky
@@ -157,15 +156,15 @@ navy fill.
 
 | Object (`CELL`) | Meaning | Visual |
 |---|---|---|
-| ENTERPRISE | Your ship | Painted PNG (federation cruiser) |
-| KLINGON × 4 | Warship / Battlecruiser / Super / Warbird | Painted PNGs per type |
-| STARBASE | Federation refuel + repair station | Painted PNG (`starfleet_base.png`, 6-cell scale) |
-| STAR | Navigation obstacle (blocks torpedoes) | Painted SVG (`star_yellow.svg`) |
+| ENTERPRISE | Your ship | Image (federation cruiser) |
+| KLINGON × 4 | Warship / Battlecruiser / Super / Warbird | One image per type |
+| STARBASE | Federation refuel + repair station | Image (`starbase.webp`, 6-cell scale) |
+| STAR | Navigation obstacle (blocks torpedoes) | Image (`star.webp`) |
 | EMPTY | Vacuum | — |
 
 Non-cell visual layers (weapons + effects): phaser beams, torpedo
 projectiles, shield bubbles, klingon return-fire beams, explosion
-FX (4-layer: fading ship + flash + blast SVG + debris).
+FX (4-layer: fading ship + flash + blast sprite + debris).
 
 ### Enemy roster (four types, not one)
 BSD trek treated all Klingons identically. This port distinguishes
@@ -180,7 +179,7 @@ and attack ranges:
 | Klingon Super-Commander | 3 % | 900–1200 | 70–130 dmg |
 
 Each enemy sprite is rotated so its bow points at the Enterprise,
-regardless of the source PNG's native orientation (per-type
+regardless of the source image's native orientation (per-type
 `bowOffset` in the render meta table). This makes fights feel
 engaged even though the engine underneath is turn-based and
 stationary.

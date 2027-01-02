@@ -123,8 +123,8 @@ ports/fancy-web/
 ├── package.json                 # Project manifest & test script
 ├── AGENTS.md, CLAUDE.md         # Multi-model instruction thin pointers
 ├── README.md                    # This document
-├── assets/                      # Luminous Durin gate, wind gusts, moss, cave textures
 ├── src/
+│   ├── art.js                   # Draws the gates, rock, ivy, moss and wind: no image files
 │   └── engine.js                # Pure, decoupled WumpGame engine (Node & browser compatible)
 ├── tests/
 │   └── wump.test.js             # Automated unit tests covering all spec invariants

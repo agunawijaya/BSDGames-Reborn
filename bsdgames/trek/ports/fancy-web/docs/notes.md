@@ -6,45 +6,41 @@ the diff-log.
 
 ---
 
-## Asset naming convention
+## Where the art comes from
 
-All art lives under `references/` and follows:
+Everything in `art/` is drawn by the shaders in `art/src/`:
 
-- **Ship sprites**: `<faction>_<class>_top_<seq>.<ext>` — e.g.
-  `klingon_battlecruiser_top_01.png`. `top` = top-down orientation.
-  `<seq>` allows multiple candidates so we can A/B without renaming.
-- **Backdrops**: `background_<NN>.<ext>` — currently NN = 01..07,
-  all loaded and picked per quadrant.
-- **Effects**: `blast_<NN>.svg` — vector so they scale cleanly.
-- **Stations**: `<faction>_<type>.<ext>` — `starfleet_base.png`.
-- **Environment sprites**: `<object>_<colour>.svg` — e.g.
-  `star_yellow.svg`. SVG for anything drawn many times per frame at
-  varying sizes (stars in every populated quadrant); PNG for anything
-  one-shot at a fixed size (ship sprites, starbase).
+| Shader | Draws |
+|---|---|
+| `ships.glsl` | The cruiser, four enemy classes and the starbase, as signed distance shapes |
+| `sky.glsl` | Seven backdrops |
+| `fire.glsl` | The star and two explosions |
+| `common.glsl` | Noise and the film curve they share |
 
-The loader in `main.js` hard-codes the exact filename it uses. Adding
-a second option isn't automatic — deliberate choice, so we don't ship
-a mystery sprite pick per-play. To swap in a variant, edit the `.src`
-assignment.
+`CHROME=/path/to/chrome node art/src/draw.mjs [name ...]` redraws all of them, or the
+ones named (needs `playwright-core`). The game only loads the finished images.
+Every ship points right, so `bowOffset` is 0.
+
+Until 2027-01-02 the port used collected images in a `references/` folder. They were
+replaced by this art and removed from the repository.
 
 ## Backdrop-per-quadrant
 
-Ships as of 2026-09-22: all seven backdrops (`background_01..07`) are
+Ships as of 2026-09-22: all seven backdrops (`sky-1..7`) are
 preloaded. `currentBgState()` picks one via
 `hash(qx, qy) mod 7`, so every quadrant has its own sky and revisiting
 a quadrant restores the same one. `drawSpaceImage` reads from the
 picked state; if that pick isn't loaded yet it falls back to whichever
-backdrop *is* loaded (typically 01, the first to arrive).
+backdrop *is* loaded (typically 1, the first to arrive).
 
 The picker is intentionally content-agnostic — it varies by quadrant
 identity, not by whether the quadrant is hostile / safe / dense. That
-was a deliberate first step: I couldn't pre-classify the seven images
-without seeing them, and identity-based variety already fixes the
+was a deliberate first step: identity-based variety already fixes the
 "my sky never changes" complaint.
 
 For a v2 refinement — content-aware mapping — the change site is
-`currentBgState()`. Introduce a mood table (`background_02` = hostile,
-`background_03` = starbase, etc.) and pick based on
+`currentBgState()`. Introduce a mood table (`sky-2` = hostile,
+`sky-7` = starbase, etc.) and pick based on
 `game.galaxy.quadrants[qy][qx]` contents. Cross-fade over ~15 frames on
 warp would sell the transition cinematically.
 
@@ -89,10 +85,10 @@ pass because they share the sector-cell centre. Draw order matters:
 1. Fading enemy silhouette (background — appears "underneath" the
    flash)
 2. Radial white/gold flash
-3. Blast SVG (foreground, spins)
+3. Blast sprite (foreground, spins)
 4. Debris sparks (topmost)
 
-The blast SVG index is chosen deterministically per cell — `((cx +
+The blast sprite index is chosen deterministically per cell — `((cx +
 cy) / 50) % 2` — so re-entering a quadrant where a klingon just died
 doesn't randomly change which blast is playing on a subsequent hit.
 
@@ -126,7 +122,7 @@ regression.
 | Klingon AI variety (aggressive / cloaked / runner) | M | Engine cheat re-tuning |
 | Web Audio ambience + weapon SFX | M | User audio-consent gesture |
 | Bridge cutaway scenes on major events | L | New illustration set |
-| Damaged Enterprise sprite variants | L | Painted asset set |
+| Damaged Enterprise sprite variants | L | `art/src/ships.glsl` |
 | `computer` verb — trajectory calculator | S | Small UI panel |
 | Deploy to live URL | S | Static host account |
 

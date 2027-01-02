@@ -60,20 +60,12 @@ let cmdText = '';
 let selectedDifficulty = 'standard';
 let animT = 0;
 
-// Space backdrops — seven painted nebulae. Each quadrant deterministically
+// Space backdrops — seven skies, drawn by art/src/sky.glsl. Each quadrant deterministically
 // picks one via a hash of (qx, qy), so warping to a new quadrant visibly
 // changes the sky and re-entering the same quadrant restores the same
 // backdrop. If the current pick isn't loaded yet, we fall back to
 // whichever backdrop *is* loaded (usually 01) rather than showing a blank.
-const BG_SRCS = [
-  'references/background_01.jpg',
-  'references/background_02.jpg',
-  'references/background_03.jpg',
-  'references/background_04.jpg',
-  'references/background_05.jpeg',
-  'references/background_06.jpg',
-  'references/background_07.webp',
-];
+const BG_SRCS = [1, 2, 3, 4, 5, 6, 7].map(n => `art/sky-${n}.webp`);
 const bgImages = BG_SRCS.map(src => {
   const img = new Image();
   const state = { img, loaded: false };
@@ -94,36 +86,30 @@ function currentBgState() {
   return bgImages.find(b => b.loaded) || pick;
 }
 
-// Star sprite — painted SVG loaded once and reused for every in-quadrant
-// star. Falls back to a programmatic radial gradient if the SVG fails.
+// Star sprite — loaded once and reused for every in-quadrant
+// star. Falls back to a programmatic radial gradient if it fails.
 const starImage = new Image();
 let starLoaded = false;
 starImage.onload = () => { starLoaded = true; };
 starImage.onerror = () => { starLoaded = false; };
-starImage.src = 'references/star_yellow.svg';
+starImage.src = 'art/star.webp';
 
-// USS Enterprise top-down PNG sprite (transparent background).
+// The cruiser, seen from above (transparent background).
 const shipImage = new Image();
 let shipLoaded = false;
 shipImage.onload = () => { shipLoaded = true; };
 shipImage.onerror = () => { shipLoaded = false; };
-shipImage.src = 'references/uss_enterprise_top_01.png';
+shipImage.src = 'art/cruiser.webp';
 
 // Enemy ships — each type has its own sprite, bow-offset (radians),
 // and preferred render size (multiplier applied to base cell width).
-// bowOffset = the direction the bow naturally points in the raw
-// image, used so `angle` in drawKlingon can be interpreted as "point
-// bow at this direction" regardless of source orientation.
-//   0        = bow points +X (right / East)
-//  -π/2      = bow points -Y (up / North in image)
-//   π        = bow points -X (left / West)
-//   π/2      = bow points +Y (down / South in image)
-// Verified against the 2026-09-22 refreshed sprite set.
+// bowOffset = the direction the bow points in the raw image. Everything
+// drawn by art/src/ships.glsl points right, so it is 0 throughout.
 const ENEMY_SPRITE_META = {
-  warship:       { src: 'references/klingon_top_01.png',               bowOffset: Math.PI,      widthMult: 2.0 },
-  battlecruiser: { src: 'references/klingon_battlecruiser_top_01.png', bowOffset: Math.PI,      widthMult: 2.5 },
-  super:         { src: 'references/klingon_super_top_01.png',         bowOffset: -Math.PI / 2, widthMult: 2.8 },
-  warbird:       { src: 'references/romulan_warbird_top_01.png',       bowOffset: Math.PI,      widthMult: 2.6 },
+  warship:       { src: 'art/raider.webp',   bowOffset: 0, widthMult: 2.0 },
+  battlecruiser: { src: 'art/ram.webp',      bowOffset: 0, widthMult: 2.5 },
+  super:         { src: 'art/crescent.webp', bowOffset: 0, widthMult: 2.8 },
+  warbird:       { src: 'art/ray.webp',      bowOffset: 0, widthMult: 2.6 },
 };
 const enemySprites = {};
 for (const [type, meta] of Object.entries(ENEMY_SPRITE_META)) {
@@ -135,17 +121,15 @@ for (const [type, meta] of Object.entries(ENEMY_SPRITE_META)) {
   enemySprites[type] = state;
 }
 
-// Starfleet base sprite — refuel / repair station. Painted top-down PNG.
+// Starfleet base sprite — refuel / repair station. Seen from a little above.
 const starbaseImage = new Image();
 let starbaseLoaded = false;
 starbaseImage.onload = () => { starbaseLoaded = true; };
 starbaseImage.onerror = () => { starbaseLoaded = false; };
-starbaseImage.src = 'references/starfleet_base.png';
+starbaseImage.src = 'art/starbase.webp';
 
-// Explosion sprites — two SVG variants used interchangeably. The
-// original files had a black background rect; we set fill-opacity: 0
-// on it so the explosion blends over the space backdrop.
-const BLAST_SRCS = ['references/blast_01.svg', 'references/blast_02.svg'];
+// Explosion sprites — two, used interchangeably.
+const BLAST_SRCS = ['art/blast-1.webp', 'art/blast-2.webp'];
 const blastImages = BLAST_SRCS.map(src => {
   const img = new Image();
   const state = { img, loaded: false };
@@ -245,7 +229,7 @@ const ENTERPRISE_FALLBACK_NATIVE_WIDTH = 140;
  */
 function drawEnterprise(cx, cy, targetWidth, angle = 0) {
   const c = sceneCtx;
-  // Preferred: the PNG sprite (transparent background)
+  // Preferred: the sprite (transparent background)
   if (shipLoaded) {
     const iw = shipImage.naturalWidth;
     const ih = shipImage.naturalHeight;
@@ -263,7 +247,7 @@ function drawEnterprise(cx, cy, targetWidth, angle = 0) {
     return;
   }
 
-  // Fallback: programmatic vector ship (used while PNG loads or if it
+  // Fallback: programmatic vector ship (used while the image loads or if it
   // fails to load). Uses the original numeric coordinates; targetWidth
   // is converted to a scale factor.
   const scale = targetWidth / ENTERPRISE_FALLBACK_NATIVE_WIDTH;
@@ -346,7 +330,7 @@ function drawKlingon(cx, cy, targetWidth, type = 'warship', angle = Math.PI) {
     return;
   }
 
-  // Fallback: programmatic vector Klingon (used while PNGs load or if
+  // Fallback: programmatic vector Klingon (used while images load or if
   // they fail). Scale programmatic native-width (~70px) to targetWidth.
   const KLINGON_FALLBACK_NATIVE_WIDTH = 70;
   const scale = targetWidth / KLINGON_FALLBACK_NATIVE_WIDTH;
@@ -388,7 +372,7 @@ function drawKlingon(cx, cy, targetWidth, type = 'warship', angle = Math.PI) {
  *   1. A vanishing enemy silhouette so the ship isn't gone before the
  *      shot appears to land (fades over frames 0..18).
  *   2. A bright radial flash that peaks at frame ~10.
- *   3. One of the two blast SVGs, scaling from 0.3 → 1.15 and fading
+ *   3. One of the two blast sprites, scaling from 0.3 → 1.15 and fading
  *      over the tail of the animation.
  *   4. Small debris sparks orbiting outward.
  *
@@ -434,7 +418,7 @@ function drawExplosion(cx, cy, targetWidth, type, tFrames, duration) {
     c.fill();
   }
 
-  // Layer 3: blast SVG sprite
+  // Layer 3: blast sprite
   const blastIdx = Math.abs(Math.floor((cx + cy) / 50)) % blastImages.length;
   const blast = blastImages[blastIdx];
   if (blast && blast.loaded && life > 0.05) {
@@ -481,14 +465,13 @@ function drawShield(cx, cy, r, alpha = 0.18) {
 
 function drawStar(cx, cy, r) {
   const c = sceneCtx;
-  // Preferred: painted SVG (halo + cross-rays + hot core). Size so the
-  // outer halo of the SVG (radius 55 in a 120-viewBox) maps to `r`.
+  // Preferred: the sprite, whose corona fades out at the edge of the image.
   if (starLoaded) {
-    const targetW = r * (120 / 55) * 2; // full sprite width matching desired halo radius r
+    const targetW = r * 3.2;
     c.drawImage(starImage, cx - targetW / 2, cy - targetW / 2, targetW, targetW);
     return;
   }
-  // Fallback: programmatic radial gradient (used while SVG loads or fails)
+  // Fallback: programmatic radial gradient (used while it loads or fails)
   const g = c.createRadialGradient(cx, cy, 0, cx, cy, r);
   g.addColorStop(0, 'rgba(255, 220, 160, 0.9)');
   g.addColorStop(0.3, 'rgba(255, 160, 100, 0.4)');
@@ -505,7 +488,7 @@ function drawStar(cx, cy, r) {
 
 function drawStarbase(cx, cy, targetWidth) {
   const c = sceneCtx;
-  // Preferred: painted PNG sprite
+  // Preferred: the sprite
   if (starbaseLoaded) {
     const img = starbaseImage;
     const s = targetWidth / img.naturalWidth;
@@ -519,7 +502,7 @@ function drawStarbase(cx, cy, targetWidth) {
     c.restore();
     return;
   }
-  // Fallback: gold framed cross (used while PNG loads or if it fails)
+  // Fallback: gold framed cross (used while the image loads or if it fails)
   const r = targetWidth * 0.35;
   c.strokeStyle = '#ffd76a';
   c.shadowColor = '#ffd76a';
@@ -610,7 +593,7 @@ function renderCombat(t) {
   }
 
   // Enterprise. Shield radius = 62% of sprite width so the bubble
-  // covers the full 2.28:1 sprite (nacelle-to-nacelle) with margin.
+  // covers the full sprite (tail fins to bow) with margin.
   if (snap.ship.shieldsUp) drawShield(ep.x, ep.y, enterpriseWidth * 0.62, 0.22);
   drawEnterprise(ep.x, ep.y, enterpriseWidth);
 

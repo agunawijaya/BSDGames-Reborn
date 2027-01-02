@@ -91,13 +91,13 @@ introduction of a new shortcut that collides with a command word.
 
 **Expected**
 
-- Enterprise renders as the `uss_enterprise_top_01.png` sprite,
-  saucer facing +X (right).
+- Enterprise renders as the `art/cruiser.webp` sprite,
+  bow facing +X (right).
 - Bow appears cleanly on the sector cell centre with a subtle cyan
   drop glow behind.
-- Shield bubble is roughly **the width of the sprite** (nacelle to
-  nacelle) — you should see the bubble edge outside both warp
-  nacelles, not just around the saucer.
+- Shield bubble is roughly **the width of the sprite** (bow to
+  stern) — you should see the bubble edge outside the tail fins and
+  the drive ring, not just around the hull.
 - Toggling `shields down` removes the bubble immediately.
 
 ---
@@ -156,7 +156,7 @@ introduction of a new shortcut that collides with a command word.
 - The moment the kill lands, the Klingon sprite is drawn **fading
   out with a brightness-boost** (not instantly disappearing).
 - A radial white/gold flash expands around the target.
-- One of `blast_01.svg` or `blast_02.svg` scales up and spins slightly.
+- One of `blast-1.webp` or `blast-2.webp` scales up and spins slightly.
 - 12 debris sparks radiate outward and fade.
 - Total explosion visible for ~1 s.
 - After the animation the sector cell is empty.
@@ -220,7 +220,7 @@ against the y-inversion regression documented in
 
 **Expected**
 
-- Starbase sprite is `starfleet_base.png`, rendered ~6 sector cells
+- Starbase sprite is `starbase.webp`, rendered ~6 sector cells
   wide (roughly 60 % of the quadrant's screen height).
 - Warm gold drop-glow around the sprite.
 - Label `STARFLEET BASE` in Orbitron 11px sits clearly below the
@@ -344,7 +344,7 @@ against the y-inversion regression documented in
   `drawEnterprise` fallback path).
 - Each Klingon draws as a programmatic vector fallback.
 - Starbase falls back to the gold framed cross.
-- Stars fall back to the radial-gradient orb (SVG failed → old path).
+- Stars fall back to the radial-gradient orb (image failed → old path).
 - The game is still playable — no JS errors.
 
 Restore network and refresh to verify sprites re-load.

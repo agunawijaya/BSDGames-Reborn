@@ -18,8 +18,8 @@ BSD source; core mechanics must not.
 they form the *BSD typed-command simulator* pair (atc = radar
 controller, trek = ship captain).
 
-Visual language: painted deep-space nebula backdrops (seven images,
-one per quadrant) + painted PNG ship sprites + painted SVG star +
+Visual language: deep-space backdrops drawn by shaders (seven images,
+one per quadrant) + ship sprites + star +
 capital-class Starfleet base sprite + cyan/amber/red palette. See
 [`docs/decisions/001-tech-stack.md`](./docs/decisions/001-tech-stack.md).
 
@@ -66,32 +66,34 @@ Full grammar in `src/parser.js`. Verbs + short aliases:
   gold `#ffd76a`, dark navy void. No pink/pastel.
 - **Fonts:** Orbitron for headings/HUD labels, Share Tech Mono for
   body text.
-- **Ship sprites** — painted PNG assets in `references/` (Enterprise +
+- **Ship sprites** — images in `art/`, drawn by `art/src/ships.glsl` (Enterprise +
   four Klingon variants). Each Klingon sprite has a per-type
   `bowOffset` in `ENEMY_SPRITE_META` so the ship rotates its bow at
-  the Enterprise regardless of the source PNG's natural orientation.
+  the Enterprise regardless of the image's natural orientation.
   Programmatic vector fallbacks kept for offline / asset-fail paths.
-- **Starbase sprite** — painted PNG `starfleet_base.png`, rendered
+- **Starbase sprite** — `starbase.webp`, rendered
   6-cell wide (capital-class scale, visibly dwarfs Klingon warships).
-- **Star sprite** — painted SVG `star_yellow.svg` (halo + cross rays
-  + hot core). Programmatic radial-gradient fallback kept.
+- **Star sprite** — `star.webp` (a granulated disc in its corona). Programmatic radial-gradient fallback kept.
 - **Weapons FX:** phaser = cyan beam with glow, torpedo = orange
   particle-trail projectile. Shield hits = translucent bubble sized
-  to the sprite's true width (nacelle-to-nacelle for Enterprise,
+  to the sprite's true width (bow to stern for Enterprise,
   proportional to `widthMult` for Klingons).
 - **Explosion FX on kills:** four visual layers (fading enemy
-  silhouette + radial gold flash + one of two blast SVGs
+  silhouette + radial gold flash + one of two blast sprites
   scaled + spinning + orbiting debris sparks). Deterministic per-cell
-  choice of blast_01 vs blast_02.
-- **Backdrops** — seven painted images `background_01..07`, all
+  choice of blast-1 vs blast-2.
+- **Backdrops** — seven images `sky-1..7.webp`, all
   preloaded. `currentBgState()` picks one via `hash(qx, qy) mod 7`
   so warping changes the sky and revisiting a quadrant restores the
-  same sky. Do not revert to programmatic nebulae or parallax
-  starfields — the painted backdrops are load-bearing for scene
+  same sky. Do not replace them with flat gradients or parallax
+  starfields — the backdrops are load-bearing for scene
   coherence.
 
 ## What NOT to do
 
+- Do not add art that was not made here. Every image in `art/` comes from
+  `art/src/`; change the shader and run `node art/src/draw.mjs <name>`.
+  The ships are this port's own designs: no saucers, no nacelles.
 - Do not add real Star Trek IP references (specific ships beyond
   Enterprise, real character names, official Federation insignia).
   Port uses generic terminology only, matching BSD trek's originals.
@@ -111,16 +113,13 @@ trek/ports/fancy-web/
 │   ├── parser.js       # command grammar parser
 │   ├── hints.js        # priority-sorted cheat hint computer
 │   └── main.js         # DOM + canvas rendering + input orchestration
-├── references/
-│   ├── background_01..07.*         # painted quadrant backdrops
-│   ├── uss_enterprise_top_01.png
-│   ├── klingon_top_01.png          # warship
-│   ├── klingon_battlecruiser_top_01.png
-│   ├── klingon_super_top_01.png
-│   ├── romulan_warbird_top_01.png
-│   ├── starfleet_base.png
-│   ├── star_yellow.svg             # painted star sprite
-│   └── blast_01.svg, blast_02.svg  # explosion sprites
+├── art/
+│   ├── sky-1..7.webp               # quadrant backdrops
+│   ├── cruiser.webp                # your ship
+│   ├── raider, ram, crescent, ray  # warship, battlecruiser, super, warbird
+│   ├── starbase.webp, star.webp
+│   ├── blast-1.webp, blast-2.webp  # explosion sprites
+│   └── src/                        # the shaders that draw all of the above, and draw.mjs
 ├── tests/
 │   ├── engine.test.js              # 17 tests
 │   ├── parser.test.js              # 11 tests

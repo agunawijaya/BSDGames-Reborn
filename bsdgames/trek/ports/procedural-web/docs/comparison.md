@@ -4,6 +4,10 @@
 no sprites, no audio files — equal or beat a port built on painted
 assets, for the same game?
 
+> **2027-01-02.** The painted port's collected images were replaced by art drawn for it
+> ([how](../../fancy-web/docs/notes.md)), and the "painted" pictures below were taken again.
+> The text and verdicts are about the earlier images.
+
 **Method.** Both ports run the same engine ([`diff-log.md`](./diff-log.md) §1).
 `scripts/compare.mjs` opens each at 1600 × 900 under Playwright's fake
 clock. fancy-web has no seed option, so its first `Math.random()` is

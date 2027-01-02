@@ -103,18 +103,18 @@ port preserves the same generic terminology used by BSD trek.
 
 - **Vanilla JavaScript** (ES modules, no framework, no bundler)
 - **Canvas 2D** for cinematic space rendering:
-  - Seven painted deep-space nebulae, one per quadrant (subtle camera
+  - Seven deep-space nebulae, one per quadrant (subtle camera
     drift) — warping visibly changes the sky
-  - Painted PNG sprites for USS Enterprise, four Klingon ship types
+  - Sprites for USS Enterprise, four Klingon ship types
     (warship, battlecruiser, super-commander, Romulan warbird), and
     the Starfleet base (capital-class 6-cell scale)
-  - Painted SVG star (halo + cross rays + hot core)
+  - The star, a granulated disc in its corona
   - Phaser beam glow + impact flash
   - Photon torpedo particle trails
   - Translucent shield bubbles sized to the ship's true width
   - Multi-layer explosion FX on kills (fading silhouette + radial
-    flash + SVG blast + orbiting debris)
-  - Programmatic vector fallbacks if any PNG fails to load
+    flash + blast sprite + orbiting debris)
+  - Programmatic vector fallbacks if any image fails to load
 - **CSS 3** for HUD overlays with backdrop-blur
 - **Google Fonts:** Orbitron (sci-fi headings) + Share Tech Mono (body)
 - **No dependencies.** No build step.
@@ -151,11 +151,11 @@ At [`../../docs/`](../../docs/) — same for every port of `trek`.
 
 **v1 (current):**
 - ✅ Headless engine (galaxy + quadrant + ship + combat)
-- ✅ Cinematic combat scene: painted PNG ship sprites, painted SVG
+- ✅ Cinematic combat scene: ship sprites,
   star, weapons FX, multi-layer explosion animations
 - ✅ Painted Enterprise + four Klingon variants + capital-class
   6-cell Starfleet base
-- ✅ Seven painted deep-space backdrops, one per quadrant — warping
+- ✅ Seven deep-space backdrops, one per quadrant — warping
   visibly changes the sky
 - ✅ Strategic galaxy chart view (fog of war, klingon indicators)
 - ✅ Typed command grammar (phaser, torpedo, move, dock, shields, etc.)

@@ -629,6 +629,8 @@
 
   <!-- Load Core Wump Engine -->
   <script src="src/engine.js"></script>
+  <!-- Everything that is drawn: gates, rock, ivy, moss, cold air -->
+  <script src="src/art.js"></script>
 
   <script>
     /* =========================================================================
@@ -663,40 +665,14 @@
     }
     window.addEventListener('resize', resize);
 
-    // Assets
+    // Art, drawn once by src/art.js
     const assets = {
-      durinGate: null,
-      windGust: null,
-      hangingPlant: null,
-      moss: [],
-      caveTextures: []
+      gateStone: CaveArt.gateStone(),
+      gateGlow: CaveArt.gateGlow(),
+      windGust: CaveArt.gust(),
+      vines: [1, 2, 3].map(CaveArt.vine),
+      moss: [1, 2, 3, 4].map(CaveArt.moss)
     };
-
-    function loadAssets() {
-      const g = new Image();
-      g.src = 'assets/durin_gate_luminous.png';
-      g.onload = () => { assets.durinGate = g; renderStaticLayers(); };
-
-      const w = new Image();
-      w.src = 'assets/wind_gust_white.png';
-      w.onload = () => { assets.windGust = w; };
-
-      const p = new Image();
-      p.src = 'assets/hanging_plant_04.png';
-      p.onload = () => { assets.hangingPlant = p; renderStaticLayers(); };
-
-      ['moss_01.svg', 'moss_02.svg', 'moss_04.svg', 'moss_05.svg'].forEach(file => {
-        const m = new Image();
-        m.src = 'assets/' + file;
-        m.onload = () => { assets.moss.push(m); renderStaticLayers(); };
-      });
-
-      ['cave_texture_01.svg', 'cave_texture_02.svg', 'cave_texture_08.svg', 'cave_texture_10.svg'].forEach(file => {
-        const t = new Image();
-        t.src = 'assets/' + file;
-        t.onload = () => { assets.caveTextures.push(t); renderStaticLayers(); };
-      });
-    }
 
     // --- Web Audio Synthesizer ---
     let audioCtx = null;
@@ -951,77 +927,21 @@
       bgCtx.clearRect(0, 0, W, H);
       const rng = makeSeededRng(seed || game.playerLoc);
 
-      const grad = bgCtx.createRadialGradient(W / 2, H * 0.25, 30, W / 2, H * 0.45, W * 0.85);
-      grad.addColorStop(0, '#0a101b');
-      grad.addColorStop(0.4, '#05080e');
-      grad.addColorStop(0.8, '#020306');
-      grad.addColorStop(1, '#000102');
-      bgCtx.fillStyle = grad;
-      bgCtx.fillRect(0, 0, W, H);
+      // The rock, lit by the gates
+      bgCtx.imageSmoothingQuality = 'high';
+      bgCtx.drawImage(CaveArt.wall(W, H, seed || game.playerLoc), 0, 0, W, H);
 
-      // Cave texture SVGs
-      if (assets.caveTextures.length > 0) {
-        bgCtx.save();
-        bgCtx.globalAlpha = 0.22;
-        bgCtx.filter = 'brightness(0.35) saturate(0.4)';
-        const count = 3 + Math.floor(rng() * 3);
-        for (let i = 0; i < count; i++) {
-          const tex = assets.caveTextures[Math.floor(rng() * assets.caveTextures.length)];
-          const tx = rng() * (W - 200);
-          const ty = 40 + rng() * (H * 0.5);
-          const tw = 220 + rng() * 180;
-          const th = tw * 0.8;
-          bgCtx.drawImage(tex, tx, ty, tw, th);
-        }
-        bgCtx.restore();
+      // Moss, on the ledges between the gates
+      bgCtx.save();
+      bgCtx.globalAlpha = 0.8;
+      bgCtx.filter = 'brightness(0.6)';
+      const mossCount = 5 + Math.floor(rng() * 4);
+      for (let m = 0; m < mossCount; m++) {
+        const moss = assets.moss[Math.floor(rng() * assets.moss.length)];
+        const mw = 90 + rng() * 110;
+        bgCtx.drawImage(moss, rng() * (W - 140), H * 0.3 + rng() * (H * 0.45), mw, mw * 0.69);
       }
-
-      // Jagged Boulders
-      const boulderLayers = [
-        { count: 6, baseY: H * 0.45, color: '#080c14', stroke: 'rgba(255,255,255,0.02)' },
-        { count: 8, baseY: H * 0.65, color: '#05080d', stroke: 'rgba(255,255,255,0.03)' }
-      ];
-
-      boulderLayers.forEach(layer => {
-        bgCtx.fillStyle = layer.color;
-        bgCtx.strokeStyle = layer.stroke;
-        bgCtx.lineWidth = 1.5;
-
-        for (let b = 0; b < layer.count; b++) {
-          const bx = (W / layer.count) * b + (rng() - 0.5) * 90;
-          const by = layer.baseY + (rng() - 0.5) * 70;
-          const bw = 150 + rng() * 110;
-          const bh = 110 + rng() * 80;
-
-          bgCtx.beginPath();
-          bgCtx.moveTo(bx, by);
-          bgCtx.lineTo(bx + bw * 0.3 + (rng() - 0.5) * 20, by - bh * 0.7);
-          bgCtx.lineTo(bx + bw * 0.7 + (rng() - 0.5) * 25, by - bh);
-          bgCtx.lineTo(bx + bw, by - bh * 0.4);
-          bgCtx.lineTo(bx + bw * 0.85, by + bh * 0.3);
-          bgCtx.lineTo(bx + bw * 0.2, by + bh * 0.4);
-          bgCtx.closePath();
-          bgCtx.fill();
-          bgCtx.stroke();
-        }
-      });
-
-      // Moss SVGs
-      if (assets.moss.length > 0) {
-        bgCtx.save();
-        bgCtx.globalAlpha = 0.5;
-        bgCtx.filter = 'brightness(0.65) hue-rotate(40deg)';
-        const mossCount = 4 + Math.floor(rng() * 4);
-        for (let m = 0; m < mossCount; m++) {
-          const moss = assets.moss[Math.floor(rng() * assets.moss.length)];
-          const mx = rng() * (W - 140);
-          const my = H * 0.3 + rng() * (H * 0.35);
-          const mw = 80 + rng() * 100;
-          const mh = mw * 0.7;
-          bgCtx.drawImage(moss, mx, my, mw, mh);
-        }
-        bgCtx.restore();
-      }
+      bgCtx.restore();
 
       // Ceiling Stalactites
       bgCtx.fillStyle = '#04060a';
@@ -1037,20 +957,17 @@
       bgCtx.closePath();
       bgCtx.fill();
 
-      // Hanging Plant
-      if (assets.hangingPlant) {
-        bgCtx.save();
-        bgCtx.globalAlpha = 0.8;
-        bgCtx.filter = 'brightness(0.55) saturate(0.65)';
-        const plantCount = 3 + Math.floor(rng() * 3);
-        for (let p = 0; p < plantCount; p++) {
-          const px = (W / (plantCount + 1)) * (p + 1) + (rng() - 0.5) * 120;
-          const pw = 160 + rng() * 110;
-          const ph = pw * 1.35;
-          bgCtx.drawImage(assets.hangingPlant, px - pw / 2, -10, pw, ph);
-        }
-        bgCtx.restore();
+      // Ivy
+      bgCtx.save();
+      bgCtx.filter = 'brightness(0.62)';
+      const vineCount = 3 + Math.floor(rng() * 3);
+      for (let p = 0; p < vineCount; p++) {
+        const vine = assets.vines[Math.floor(rng() * assets.vines.length)];
+        const px = (W / (vineCount + 1)) * (p + 1) + (rng() - 0.5) * 120;
+        const pw = 170 + rng() * 110;
+        bgCtx.drawImage(vine, px - pw / 2, 20, pw, pw * 1.357);
       }
+      bgCtx.restore();
     }
 
     // --- RENDER 2: SOLID CARVED STONE FLOOR WITH MOSS & PLINTHS (FROM POC) ---
@@ -1102,18 +1019,14 @@
       });
 
       // Scatter moss onto floor
-      if (assets.moss.length > 0) {
-        floorCtx.save();
-        floorCtx.globalAlpha = 0.45;
-        floorCtx.filter = 'brightness(0.65) hue-rotate(45deg)';
-        for (let m = 0; m < 4; m++) {
-          const moss = assets.moss[Math.floor(rng() * assets.moss.length)];
-          const mx = rng() * (W - 120);
-          const my = floorTopY + 10 + rng() * 60;
-          floorCtx.drawImage(moss, mx, my, 65, 40);
-        }
-        floorCtx.restore();
+      floorCtx.save();
+      floorCtx.globalAlpha = 0.85;
+      floorCtx.filter = 'brightness(0.6)';
+      for (let m = 0; m < 5; m++) {
+        const moss = assets.moss[Math.floor(rng() * assets.moss.length)];
+        floorCtx.drawImage(moss, rng() * (W - 120), floorTopY - 6 + rng() * 50, 84, 52);
       }
+      floorCtx.restore();
 
       function drawPortalPlinth(cx, w) {
         const plinthY = floorTopY - 8;
@@ -1162,17 +1075,10 @@
       ctx.closePath();
       ctx.fill();
 
-      // 2. Render the Reference Doors of Durin Image (Stretched to match cave opening!)
-      if (assets.durinGate) {
-        ctx.save();
-        const pulse = 0.82 + Math.sin(Date.now() * 0.003 + (tunnelNum || 0)) * 0.18;
-        ctx.globalAlpha = pulse;
-        ctx.shadowColor = '#67e8f9';
-        ctx.shadowBlur = 18;
-
-        ctx.drawImage(assets.durinGate, 0, 0, assets.durinGate.width, assets.durinGate.height, destX, destY, destW, destH);
-        ctx.restore();
-      }
+      // 2. The gate: stone first, then the light in it, breathing
+      ctx.drawImage(assets.gateStone, destX, destY, destW, destH);
+      ctx.globalAlpha = 0.78 + Math.sin(Date.now() * 0.003 + (tunnelNum || 0)) * 0.22;
+      ctx.drawImage(assets.gateGlow, destX, destY, destW, destH);
 
       ctx.restore();
     }
@@ -1839,7 +1745,6 @@
     }
 
     // --- Bootstrap ---
-    loadAssets();
     setupControls();
     resize();
     updateHUD();
