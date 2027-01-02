@@ -2,7 +2,9 @@
 import * as THREE from '../../vendor/three/three.mjs';
 export const time = { value: 0 },
   open = { value: 1 },
-  glow = { value: 0 }; // open: the Count's mouth is open in this pose
+  glow = { value: 0 },
+  watcher = { value: new THREE.Vector3() };
+// open: this pose has its mouth open. glow: how much the eyes, or the goggles, shine. watcher: where the Warden's eye hangs.
 export const NOISE = `
 float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -34,17 +36,22 @@ export function paint(opts, code, vert = '') {
     s.uniforms.uT = time;
     s.uniforms.uOpen = open;
     s.uniforms.uGlow = glow;
+    s.uniforms.uWatcher = watcher;
     soak(s);
     s.vertexShader = s.vertexShader
       .replace(
         '#include <common>',
-        '#include <common>\nattribute vec3 loc;attribute float ao;varying vec3 vL;varying float vAO;varying vec3 vW;uniform float uT;' + NOISE,
+        '#include <common>\nattribute vec3 loc;attribute float ao;varying vec3 vL;varying float vAO;varying vec3 vW;uniform float uT;' +
+          NOISE,
       )
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvL=loc;vAO=ao;' + vert + '\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvL=loc;vAO=ao;' + vert + '\nvW=(modelMatrix*vec4(transformed,1.)).xyz;',
+      );
     s.fragmentShader = s.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nvarying vec3 vL;varying float vAO;varying vec3 vW;uniform float uT;uniform float uOpen;uniform float uGlow;' +
+        '#include <common>\nvarying vec3 vL;varying float vAO;varying vec3 vW;uniform float uT;uniform float uOpen;uniform float uGlow;uniform vec3 uWatcher;' +
           NOISE +
           FLOOD,
       )
@@ -72,16 +79,18 @@ export function surface(code, { helpers = '', ...opts } = {}) {
   m.onBeforeCompile = (s) => {
     s.uniforms.uT = time;
     soak(s);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;varying vec3 vWN;varying vec3 vP;').replace(
-      '#include <project_vertex>',
-      `#include <project_vertex>
+    s.vertexShader = s.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vW;varying vec3 vWN;varying vec3 vP;')
+      .replace(
+        '#include <project_vertex>',
+        `#include <project_vertex>
   vP=position;
   #ifdef USE_INSTANCING
   vW=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;vWN=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*objectNormal);
   #else
   vW=(modelMatrix*vec4(transformed,1.)).xyz;vWN=normalize(mat3(modelMatrix)*objectNormal);
   #endif`,
-    );
+      );
     s.fragmentShader = s.fragmentShader
       .replace(
         '#include <common>',

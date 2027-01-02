@@ -1,11 +1,13 @@
-// Joins the game to the stage: the rooms that have one fill the whole window, and every miss cuts to
+// Joins the game to the stage: each room fills the whole window, and every miss cuts to
 // the next picture. Where WebGL 2 is missing, the drawn room in the page stays as it was.
 import { crypt } from './crypt.mjs';
 import { hold } from './hold.mjs';
 import { lab } from './lab.mjs';
+import { tomb } from './tomb.mjs';
+import { voidship } from './void.mjs';
 import { Stage } from './engine.mjs';
 
-const ROOMS = { pirate: hold, lab, crypt };
+const ROOMS = { pirate: hold, lab, temple: tomb, crypt, void: voidship };
 const MORNING = 7;
 
 export function joinStage(root) {

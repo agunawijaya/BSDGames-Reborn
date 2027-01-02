@@ -11,6 +11,8 @@ browser; the game loads the finished `models/*.pak`.
 | `wolf.h` | The werewolf (`wstand`, `whowl`, `wsnarl`, `wthroat`) |
 | `captain.h` | Captain Blackrot (`klamp`, `kstartle`, `khug`, `kreach`, `ksink`, `kbow`) and his hat (`khat`) |
 | `doktor.h` | Doktor Formalin (`dpour`, `drecoil`, `dshield`, `dcough`, `dkneel`, `dfaint`, `dtoast`) |
+| `tomb.h` | Amun-Rekh (`mpeek`, `mwalk`, `mgrab`), the priest (`pcalm`, `plook`, `pward`, `psink`, `ppraise`), the `jackal` and the `coffin` lid |
+| `astro.h` | The last of the crew (`stype`, `slook`, `sshield`, `scling`, `sdrift`, `ssalute`) |
 | `main.cpp` | `bake <name>` writes `out/<name>.bin` |
 | `pack.mjs` | Thins, quantises and compresses a `.bin` into a `.pak` (needs `npm i meshoptimizer`; `Q` is the share of triangles kept) |
 
@@ -20,5 +22,5 @@ g++ -O3 -ffast-math -std=c++17 -pthread -DWOLF main.cpp -o bake
 ./bake klamp && Q=.42 node pack.mjs out/klamp.bin && cp out/klamp.pak ../models/
 ```
 
-`Q` is .5 for the crypt's figures and .42 for the captain and the Doktor. The werewolf's coat and the Doktor's hair are grown in the browser
+`Q` is .5 for the crypt's figures and .42 for the captain, the Doktor and the spacesuit, .4 for the tomb. The werewolf's coat and the Doktor's hair are grown in the browser
 (`src/stage/werewolf.mjs`), not baked.

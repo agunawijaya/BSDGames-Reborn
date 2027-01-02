@@ -1,9 +1,9 @@
 # The stage
 
-Three of the five rooms, the **Pirate's Hold**, the **Alchemist's Laboratory** and the **Vampire's Crypt**, play
-on a full-window 3D stage.
-Each miss cuts to a new picture; a solved cipher ends in the room's morning. The other two rooms are still
-drawn in the page (`src/art/`), and so are these three where WebGL 2 is missing.
+All five rooms, the **Pirate's Hold**, the **Alchemist's Laboratory**, the **Pharaoh's Tomb**, the **Vampire's
+Crypt** and the **Void Vessel**, play on a full-window 3D stage.
+Each miss cuts to a new picture; a solved cipher ends in the room's morning. Where WebGL 2 is missing, the rooms
+drawn in the page (`src/art/`) take over.
 
 ```mermaid
 flowchart LR
@@ -12,15 +12,17 @@ flowchart LR
   engine --> crypt["crypt.mjs + crypt-room.mjs"]
   engine --> hold["hold.mjs + hold-room.mjs"]
   engine --> lab["lab.mjs + lab-room.mjs"]
+  engine --> tomb["tomb.mjs + tomb-room.mjs"]
+  engine --> void["void.mjs + void-room.mjs"]
   models["models/*.pak"] -->|sculpts.mjs| engine
   sculpt["sculpt/<br/>C++ sculpting kit"] -.->|baked once| models
 ```
 
 | Path | Holds |
 | --- | --- |
-| `src/stage/crypt.mjs`, `hold.mjs`, `lab.mjs` | The eight pictures of a room: camera, cast, light, water level, gas |
-| `src/stage/crypt-room.mjs`, `hold-room.mjs`, `lab-room.mjs` | The set: vaults, coffin, candles; planks, barrels, lanterns, the flood; glassware, the coil and its streamers |
-| `src/stage/count.mjs`, `werewolf.mjs`, `captain.mjs`, `doktor.mjs` | What each figure is made of |
+| `src/stage/crypt.mjs`, `hold.mjs`, `lab.mjs`, `tomb.mjs`, `void.mjs` | The eight pictures of a room: camera, cast, light, and how far its trap has come |
+| `src/stage/crypt-room.mjs`, `hold-room.mjs`, `lab-room.mjs`, `tomb-room.mjs`, `void-room.mjs` | The set: vaults, coffin, candles; planks, barrels, lanterns, the flood; glassware, the coil and its streamers; carved walls, the coffin, the rising sand; the bridge, the planet, the airlock and the Warden |
+| `src/stage/count.mjs`, `werewolf.mjs`, `captain.mjs`, `doktor.mjs`, `pharaoh.mjs`, `spacer.mjs` | What each figure is made of |
 | `src/stage/paint.mjs` | Shared shader paints; what water does to everything under it |
 | `src/stage/stage.css` | The page's look while a room is on the stage |
 | `vendor/three/` | three.js 0.180 with the passes and decoder used here, in one file (MIT) |
