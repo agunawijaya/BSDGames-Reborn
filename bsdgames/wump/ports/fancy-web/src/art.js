@@ -59,7 +59,7 @@
    * The cave's wall behind the gates. Lit from the gates' own cold light below and a little daylight above,
    * and worked out at a modest size: it is dark, and it is scaled up once.
    */
-  function wall(width, height, seed) {
+  function wall(width, height, seed, gates) {
     const w = Math.min(880, Math.max(320, Math.round(width * 0.6)));
     const h = Math.round((w * height) / width);
     const [canvas, pen] = sheet(w, h);
@@ -81,7 +81,7 @@
         const side = (dx * 0.2236) / long;
         const up = (dy * 0.2236) / long;
         const face = 1 / long;
-        const glow = gateLight((x / w) * width, y * (height / h), width, height);
+        const glow = gateLight((x / w) * width, y * (height / h), gates);
         const cold = Math.max(0, face * 0.5 - up * 0.75) * glow;
         const sky = Math.max(0, face * 0.35 + up * 0.8 + side * 0.35) * (1 - fall) * (1 - fall) * 0.55;
         const deep = 0.35 + 0.65 * Math.min(1, Math.max(0, (here - 0.2) * 0.85));
@@ -99,16 +99,12 @@
     return canvas;
   }
 
-  /** What the three gates throw on the rock around them. */
-  function gateLight(x, y, width, height) {
+  /** What the gates throw on the rock around them. */
+  function gateLight(x, y, gates) {
     let sum = 0;
-    for (const [at, rx, top] of [
-      [0.21, 165, 250],
-      [0.5, 205, 275],
-      [0.79, 165, 250],
-    ]) {
-      const dx = (x - width * at) / rx;
-      const dy = (y - (height - 85 - top)) / 255;
+    for (const gate of gates) {
+      const dx = (x - gate.x) / (gate.w * 0.61);
+      const dy = (y - (gate.ground - gate.h * 0.59)) / (gate.h * 0.58);
       const d = dx * dx + dy * dy;
       sum += 1 / (1 + d * d * 1.5);
     }

@@ -28,12 +28,14 @@
       overflow: hidden;
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
     }
 
     #game-container {
       position: relative;
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
       background: radial-gradient(circle at 50% 50%, #080d14 0%, #030508 100%);
     }
 
@@ -453,6 +455,98 @@
     }
     .outcome-victory h2 { color: #facc15; }
     .outcome-defeat h2 { color: #f87171; }
+
+    /* ---- Smaller windows ---- */
+    @media (max-width: 1340px) {
+      #top-hud { padding: 0 16px; gap: 12px; }
+      #top-hud .hud-badge { display: none; }
+      .hud-center { gap: 8px; }
+      .hud-right { gap: 8px; }
+      .status-pill { padding: 6px 10px; font-size: 0.75rem; white-space: nowrap; }
+      .hud-btn { padding: 8px 10px; }
+      .hud-btn .word { display: none; }
+      .hud-title { font-size: 1.15rem; white-space: nowrap; }
+      #bottom-bar { padding: 0 16px; gap: 12px; }
+      .action-group { gap: 10px; }
+      .action-btn { padding: 10px 16px; white-space: nowrap; }
+    }
+
+    /* A tablet held upright, or any phone: two rows above, and only the words that matter */
+    @media (max-width: 820px) {
+      .status-pill .word, .action-btn .word, .quiver-label { display: none; }
+      .status-pill { gap: 5px; }
+      .modal-dialog { padding: 24px 18px; }
+      .modal-dialog h2 { font-size: 1.25rem; padding: 0 28px; }
+      .modal-dialog p { font-size: 0.88rem; }
+      .modal-dialog label { flex-wrap: wrap; gap: 6px; }
+      .modal-dialog select { width: 100%; }
+      .modal-dialog select, .modal-dialog input { min-height: 42px; font-size: 1rem; }
+      .modal-dialog canvas { max-width: 100%; height: auto; }
+      .modal-close { top: 8px; right: 8px; width: 44px; height: 44px; }
+      .modal-actions { flex-wrap: wrap; gap: 10px; }
+      .trajectory-sequence { flex-wrap: wrap; }
+      .tunnel-chip { min-height: 44px; }
+    }
+    @media (max-width: 600px) {
+      #top-hud {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 10px 10px;
+        background: linear-gradient(180deg, rgba(4, 7, 12, 0.95) 0%, rgba(4, 7, 12, 0.8) 80%, rgba(4, 7, 12, 0.45) 100%);
+      }
+      .hud-right { gap: 6px; }
+      .hud-btn { width: 44px; height: 40px; padding: 0; justify-content: center; font-size: 1.05rem; }
+      .hud-center { order: 3; width: 100%; gap: 6px; }
+      .status-pill { flex: 1 1 auto; justify-content: center; padding: 5px 6px; font-size: 0.66rem; letter-spacing: 0; }
+      .door-nameplate { top: -30px; padding: 4px 10px; font-size: 0.75rem; letter-spacing: 1px; }
+      #bottom-bar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px; background: rgba(3, 5, 8, 0.94); }
+      .quiver-box { order: 2; flex: 1; gap: 8px; }
+      .quiver-count { font-size: 0.82rem; }
+      .action-group { display: contents; }
+      .action-btn { justify-content: center; min-height: 46px; padding: 8px 10px; font-size: 0.85rem; }
+      .action-btn:not(.shoot) { order: 1; flex: 1 1 28%; }
+      .action-btn.shoot { order: 3; flex: 1.3; }
+      .modal-dialog .action-btn { order: 0; flex: 1 1 auto; }
+      .modal-dialog .hud-btn { width: auto; height: 46px; padding: 0 14px; font-size: 0.82rem; }
+      #banner-notify { width: 92%; max-width: none; padding: 8px 14px; border-radius: 14px; font-size: 0.8rem; }
+    }
+    @media (max-width: 374px) {
+      .hud-title { font-size: 0.92rem; }
+      .hud-btn { width: 38px; }
+      .hud-right { gap: 5px; }
+      .status-pill { padding: 5px 4px; font-size: 0.6rem; }
+      .hud-center { gap: 4px; }
+    }
+    /* A phone on its side: the cave needs the height more than the bars do */
+    @media (max-height: 480px) {
+      #top-hud { height: 44px; flex-wrap: nowrap; padding: 0 12px; }
+      #top-hud .hud-center { order: 0; width: auto; }
+      .hud-title { font-size: 0.95rem; }
+      .hud-center { gap: 6px; }
+      .hud-btn { width: 40px; height: 36px; padding: 0; justify-content: center; }
+      .modal-dialog .hud-btn { width: auto; height: 40px; padding: 0 14px; }
+      .quiver-count { font-size: 0.85rem; white-space: nowrap; }
+      .trajectory-sequence, .tunnel-picker { margin: 8px 0; }
+      .modal-dialog p { margin-bottom: 8px; line-height: 1.4; }
+      .modal-actions { margin-top: 10px; }
+      .status-pill { padding: 4px 8px; font-size: 0.66rem; }
+      .status-pill .word, .action-btn .word, .quiver-label { display: none; }
+      .door-nameplate { top: -24px; padding: 2px 8px; font-size: 0.7rem; }
+      #bottom-bar { height: 54px; flex-wrap: nowrap; padding: 0 12px; }
+      .quiver-box { order: 0; flex: 0 1 auto; }
+      .action-group { display: flex; gap: 8px; }
+      .action-group .action-btn { order: 0; flex: 0 1 auto; }
+      .action-btn { padding: 7px 12px; min-height: 40px; font-size: 0.82rem; }
+      .modal-dialog { max-height: 94vh; padding: 16px 18px; }
+    }
+    @media (max-height: 480px) and (max-width: 720px) {
+      .hud-title, .arrow-icon { display: none; }
+      .action-btn { padding: 7px 10px; font-size: 0.78rem; }
+    }
+    @media (hover: none) {
+      .door-prompt { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -478,22 +572,22 @@
         </div>
         <div class="status-pill" id="pill-draft">
           <span>💨</span>
-          <span>COLD DRAFT</span>
+          <span><span class="word">COLD </span>DRAFT</span>
         </div>
         <div class="status-pill" id="pill-stench">
           <span>👃</span>
-          <span>WUMPUS STENCH</span>
+          <span><span class="word">WUMPUS </span>STENCH</span>
         </div>
         <div class="status-pill" id="pill-bats">
           <span>🦇</span>
-          <span>BAT FLUTTER</span>
+          <span>BAT<span class="word"> FLUTTER</span></span>
         </div>
       </div>
       <div class="hud-right">
-        <button class="hud-btn" id="btn-minimap" title="Minimap (M)">🗺️ Map</button>
-        <button class="hud-btn" id="btn-lore" title="Lore & Rules (H)">📜 Lore</button>
-        <button class="hud-btn" id="btn-settings" title="Settings">⚙️ Setup</button>
-        <button class="hud-btn" id="btn-audio" title="Moria Drone Sound">🔊 Drone</button>
+        <button class="hud-btn" id="btn-minimap" title="Minimap (M)" aria-label="Map">🗺️ <span class="word">Map</span></button>
+        <button class="hud-btn" id="btn-lore" title="Lore & Rules (H)" aria-label="Lore and rules">📜 <span class="word">Lore</span></button>
+        <button class="hud-btn" id="btn-settings" title="Settings" aria-label="Setup">⚙️ <span class="word">Setup</span></button>
+        <button class="hud-btn" id="btn-audio" title="Moria Drone Sound" aria-label="Cave sound">🔊 <span class="word">Drone</span></button>
       </div>
     </div>
 
@@ -524,10 +618,10 @@
         </div>
       </div>
       <div class="action-group">
-        <button class="action-btn" id="btn-move-left">◀ Move [1]</button>
-        <button class="action-btn" id="btn-move-center">▲ Move [2]</button>
-        <button class="action-btn" id="btn-move-right">Move [3] ▶</button>
-        <button class="action-btn shoot" id="btn-shoot-modal">🏹 Shoot Arrow [S]</button>
+        <button class="action-btn" id="btn-move-left">◀ Move <span class="word">[1]</span></button>
+        <button class="action-btn" id="btn-move-center">▲ Move <span class="word">[2]</span></button>
+        <button class="action-btn" id="btn-move-right">Move <span class="word">[3]</span> ▶</button>
+        <button class="action-btn shoot" id="btn-shoot-modal">🏹 Shoot Arrow <span class="word">[S]</span></button>
       </div>
     </div>
 
@@ -653,17 +747,49 @@
     let W = window.innerWidth;
     let H = window.innerHeight;
 
+    // The three gates: where each stands (its middle and the ground under it), and how large it is.
+    // k is its size beside the full-size side gate, for whatever comes out of it.
+    let gates = [];
+    let deck = 85;   // the floor in front of the gates, mostly under the bottom bar
+    let ceiling = 72; // where the top bar ends
+
+    function layOutGates() {
+      deck = document.getElementById('bottom-bar').offsetHeight + 5;
+      ceiling = document.getElementById('top-hud').offsetHeight;
+      const ground = H - deck;
+      const room = ground - ceiling;
+      const gate = (x, y, w, h) => ({ x, ground: y, w, h, k: w / 270 });
+
+      if (W < 1000 && room > W * 1.02) {
+        // A tall, narrow window: the middle gate stands on a gallery above the other two
+        const gap = Math.max(50, room * 0.1);
+        const h = Math.min((room - gap - 38) / 2.06, W * 0.62);
+        const w = Math.min(W * 0.43, h * 0.74);
+        const upper = ground - h - gap;
+        gates = [gate(W * 0.26, ground, w, h), gate(W * 0.5, upper, w * 1.1, h * 1.06), gate(W * 0.74, ground, w, h)];
+        return;
+      }
+      const k = Math.min(1, (W * 0.29) / 318, (room - 42) / 470);
+      gates = [gate(W * 0.21, ground, 270 * k, 420 * k), gate(W * 0.5, ground, 340 * k, 470 * k), gate(W * 0.79, ground, 270 * k, 420 * k)];
+    }
+
     function resize() {
       W = window.innerWidth;
       H = window.innerHeight;
-      [bgCanvas, chamberCanvas, floorCanvas, fxCanvas, overlayCanvas].forEach(c => {
-        c.width = W;
-        c.height = H;
+      // What stands still is drawn at the screen's own sharpness; what moves does not need it
+      const sharp = Math.min(window.devicePixelRatio || 1, 2);
+      [[bgCtx, sharp], [chamberCtx, sharp], [floorCtx, sharp], [fxCtx, 1], [overlayCtx, 1]].forEach(([pen, scale]) => {
+        pen.canvas.width = Math.round(W * scale);
+        pen.canvas.height = Math.round(H * scale);
+        pen.setTransform(scale, 0, 0, scale, 0, 0);
       });
+      layOutGates();
+      document.getElementById('banner-notify').style.bottom = (deck + 10) + 'px';
       positionDoorHotspots();
       renderStaticLayers();
     }
     window.addEventListener('resize', resize);
+    document.fonts?.ready.then(() => resize()); // the bars can change height when the lettering arrives
 
     // Art, drawn once by src/art.js
     const assets = {
@@ -929,13 +1055,13 @@
 
       // The rock, lit by the gates
       bgCtx.imageSmoothingQuality = 'high';
-      bgCtx.drawImage(CaveArt.wall(W, H, seed || game.playerLoc), 0, 0, W, H);
+      bgCtx.drawImage(CaveArt.wall(W, H, seed || game.playerLoc, gates), 0, 0, W, H);
 
       // Moss, on the ledges between the gates
       bgCtx.save();
       bgCtx.globalAlpha = 0.8;
       bgCtx.filter = 'brightness(0.6)';
-      const mossCount = 5 + Math.floor(rng() * 4);
+      const mossCount = Math.round((5 + rng() * 4) * Math.min(1, W / 900)) + 1;
       for (let m = 0; m < mossCount; m++) {
         const moss = assets.moss[Math.floor(rng() * assets.moss.length)];
         const mw = 90 + rng() * 110;
@@ -960,12 +1086,13 @@
       // Ivy
       bgCtx.save();
       bgCtx.filter = 'brightness(0.62)';
-      const vineCount = 3 + Math.floor(rng() * 3);
+      const small = Math.min(1, Math.max(0.55, W / 1000));
+      const vineCount = W < 700 ? 3 : 3 + Math.floor(rng() * 3);
       for (let p = 0; p < vineCount; p++) {
         const vine = assets.vines[Math.floor(rng() * assets.vines.length)];
-        const px = (W / (vineCount + 1)) * (p + 1) + (rng() - 0.5) * 120;
-        const pw = 170 + rng() * 110;
-        bgCtx.drawImage(vine, px - pw / 2, 20, pw, pw * 1.357);
+        const px = (W / (vineCount + 1)) * (p + 1) + (rng() - 0.5) * 120 * small;
+        const pw = (170 + rng() * 110) * small;
+        bgCtx.drawImage(vine, px - pw / 2, ceiling - 52, pw, pw * 1.357);
       }
       bgCtx.restore();
     }
@@ -974,7 +1101,7 @@
     function renderSolidStoneFloor(seed) {
       floorCtx.clearRect(0, 0, W, H);
       const rng = makeSeededRng((seed || game.playerLoc) + 999);
-      const floorTopY = H - 85;
+      const floorTopY = H - deck;
 
       const floorGrad = floorCtx.createLinearGradient(0, floorTopY, 0, H);
       floorGrad.addColorStop(0, '#0a0f18');
@@ -1028,23 +1155,50 @@
       }
       floorCtx.restore();
 
-      function drawPortalPlinth(cx, w) {
-        const plinthY = floorTopY - 8;
+      if (gates[1].ground < floorTopY) drawGallery(gates[1].ground, rng);
+
+      gates.forEach(({ x, ground, w, k }) => {
+        const over = 16 * Math.min(1, k);
+        const y = ground - 8;
         floorCtx.fillStyle = '#141c2c';
-        floorCtx.fillRect(cx - w / 2 - 16, plinthY, w + 32, 14);
+        floorCtx.fillRect(x - w / 2 - over, y, w + over * 2, 14);
 
         floorCtx.strokeStyle = 'rgba(103, 232, 249, 0.35)';
         floorCtx.lineWidth = 1.5;
-        floorCtx.strokeRect(cx - w / 2 - 16, plinthY, w + 32, 14);
+        floorCtx.strokeRect(x - w / 2 - over, y, w + over * 2, 14);
 
         floorCtx.fillStyle = 'rgba(0,0,0,0.75)';
-        floorCtx.fillRect(cx - w / 2 - 16, plinthY + 14, w + 32, 6);
-      }
+        floorCtx.fillRect(x - w / 2 - over, y + 14, w + over * 2, 6);
+      });
+    }
 
-      // Plinth widths aligned with stretched pillar bases
-      drawPortalPlinth(W * 0.21, 270);
-      drawPortalPlinth(W * 0.5, 340);
-      drawPortalPlinth(W * 0.79, 270);
+    /** The rock shelf the middle gate stands on when there is no room beside the others. */
+    function drawGallery(y, rng) {
+      const pen = floorCtx;
+      const shade = pen.createLinearGradient(0, y + 14, 0, y + 64);
+      shade.addColorStop(0, 'rgba(0,0,0,0.75)');
+      shade.addColorStop(1, 'rgba(0,0,0,0)');
+      pen.fillStyle = shade;
+      pen.fillRect(0, y + 14, W, 50);
+
+      const stone = pen.createLinearGradient(0, y, 0, y + 26);
+      stone.addColorStop(0, '#22303f');
+      stone.addColorStop(0.3, '#121b27');
+      stone.addColorStop(1, '#05080d');
+      pen.fillStyle = stone;
+      pen.beginPath();
+      pen.moveTo(0, y);
+      pen.lineTo(W, y);
+      for (let x = W; x > -20; x -= 14 + rng() * 16) pen.lineTo(x, y + 15 + rng() * 12);
+      pen.lineTo(0, y + 18);
+      pen.closePath();
+      pen.fill();
+      pen.strokeStyle = 'rgba(150, 215, 230, 0.28)';
+      pen.lineWidth = 1;
+      pen.beginPath();
+      pen.moveTo(0, y + 0.5);
+      pen.lineTo(W, y + 0.5);
+      pen.stroke();
     }
 
     // --- RENDER 3: AUTHENTIC DOORS OF DURIN WITH TUNNEL VOID (FROM POC) ---
@@ -1085,17 +1239,10 @@
 
     function renderOrnateChamber() {
       chamberCtx.clearRect(0, 0, W, H);
-      const groundY = H - 85;
       const tunnels = game.cave[game.playerLoc] || [1, 2, 3];
-
-      // Left Portal (West Gate I) - 270px wide cave opening
-      drawDurinDoorsOfMoria(chamberCtx, W * 0.21, groundY, 270, 420, tunnels[0] || 1, game.playerLoc);
-
-      // Center Portal (Great Doors of Durin II) - 340px wide cave opening
-      drawDurinDoorsOfMoria(chamberCtx, W * 0.5, groundY, 340, 470, tunnels[1] || 2, game.playerLoc + 1);
-
-      // Right Portal (East Delving III) - 270px wide cave opening
-      drawDurinDoorsOfMoria(chamberCtx, W * 0.79, groundY, 270, 420, tunnels[2] || 3, game.playerLoc + 2);
+      gates.forEach(({ x, ground, w, h }, i) => {
+        drawDurinDoorsOfMoria(chamberCtx, x, ground, w, h, tunnels[i] || i + 1, game.playerLoc + i);
+      });
     }
 
     function renderStaticLayers() {
@@ -1106,25 +1253,14 @@
 
     // --- Dynamic Door Hotspot Positioning ---
     function positionDoorHotspots() {
-      const groundY = H - 85;
-      const dLeft = document.getElementById('door-left');
-      const dCenter = document.getElementById('door-center');
-      const dRight = document.getElementById('door-right');
-
-      dLeft.style.width = '270px';
-      dLeft.style.height = '420px';
-      dLeft.style.left = (W * 0.21 - 135) + 'px';
-      dLeft.style.top = (groundY - 420) + 'px';
-
-      dCenter.style.width = '340px';
-      dCenter.style.height = '470px';
-      dCenter.style.left = (W * 0.5 - 170) + 'px';
-      dCenter.style.top = (groundY - 470) + 'px';
-
-      dRight.style.width = '270px';
-      dRight.style.height = '420px';
-      dRight.style.left = (W * 0.79 - 135) + 'px';
-      dRight.style.top = (groundY - 420) + 'px';
+      ['door-left', 'door-center', 'door-right'].forEach((id, i) => {
+        const { x, ground, w, h } = gates[i];
+        const { style } = document.getElementById(id);
+        style.width = w + 'px';
+        style.height = h + 'px';
+        style.left = (x - w / 2) + 'px';
+        style.top = (ground - h) + 'px';
+      });
     }
 
     // --- Arrow Particle System ---
@@ -1134,12 +1270,10 @@
     function triggerArrowAnimation(targetTunnelIndex, callback) {
       playSoundEffect('bow');
       const startX = W * 0.5;
-      const startY = H - 40;
-
-      let targetX = W * 0.5;
-      let targetY = H - 360;
-      if (targetTunnelIndex === 0) { targetX = W * 0.21; targetY = H - 320; }
-      else if (targetTunnelIndex === 2) { targetX = W * 0.79; targetY = H - 320; }
+      const startY = H - deck / 2;
+      const target = gates[targetTunnelIndex] || gates[1];
+      const targetX = target.x;
+      const targetY = target.ground - target.h * 0.56;
 
       activeArrow = {
         startX: startX,
@@ -1211,15 +1345,17 @@
       const cues = game.getSensoryCues(game.playerLoc);
 
       // 3. Toxic Miasma if Wumpus stench nearby
+      const mid = gates[1];
+      const puff = Math.min(1, mid.h / 470);
       if (cues.stench && Math.random() < 0.45) {
         toxicMiasma.push({
-          x: W * 0.5 + (Math.random() - 0.5) * 140,
-          y: H - 240,
+          x: mid.x + (Math.random() - 0.5) * mid.w * 0.41,
+          y: mid.ground - mid.h * 0.33,
           vx: (Math.random() - 0.5) * 0.8,
           vy: -0.8 - Math.random() * 0.9,
-          radius: 20 + Math.random() * 30,
+          radius: (20 + Math.random() * 30) * puff,
           alpha: 0.35 + Math.random() * 0.25,
-          maxRadius: 75 + Math.random() * 45
+          maxRadius: (75 + Math.random() * 45) * puff
         });
       }
 
@@ -1227,7 +1363,7 @@
         const tm = toxicMiasma[i];
         tm.x += tm.vx;
         tm.y += tm.vy;
-        tm.radius += 0.45;
+        tm.radius += 0.45 * puff;
         tm.alpha -= 0.005;
 
         const tGrad = fxCtx.createRadialGradient(tm.x, tm.y, 0, tm.x, tm.y, tm.radius);
@@ -1248,13 +1384,13 @@
       // 4. Fluttering Bats if bats nearby
       if (cues.flutter && Math.random() < 0.04 && bats.length < 12) {
         bats.push({
-          x: W * 0.21 + (Math.random() - 0.5) * 80,
-          y: H - 340,
+          x: gates[0].x + (Math.random() - 0.5) * gates[0].w * 0.3,
+          y: gates[0].ground - gates[0].h * 0.6,
           vx: (Math.random() - 0.5) * 2.8 + (Math.random() > 0.5 ? 2 : -2),
           vy: -1.2 - Math.random() * 1.8,
           flapSpeed: 0.12 + Math.random() * 0.05,
           flapAngle: Math.random() * Math.PI * 2,
-          scale: 1.1 + Math.random() * 0.7
+          scale: (1.1 + Math.random() * 0.7) * Math.max(0.6, Math.min(1, gates[0].k))
         });
       }
 
@@ -1326,12 +1462,11 @@
           elapsed = 0;
         }
 
-        const groundY = H - 85;
-        let originX = W * 0.5;
-        let originY = groundY - 210;
         const tunnels = game.cave[game.playerLoc] || [];
-        if (cues.draftTunnels.includes(tunnels[0])) { originX = W * 0.21 + 25; originY = groundY - 190; }
-        else if (cues.draftTunnels.includes(tunnels[2])) { originX = W * 0.79 - 25; originY = groundY - 190; }
+        const from = cues.draftTunnels.includes(tunnels[0]) ? 0 : cues.draftTunnels.includes(tunnels[2]) ? 2 : 1;
+        const k = gates[from].h / (from === 1 ? 470 : 420);
+        const originX = gates[from].x + [25, 0, -25][from] * k;
+        const originY = gates[from].ground - gates[from].h * 0.45;
 
         fxCtx.save();
         fxCtx.shadowColor = '#ffffff';
@@ -1357,9 +1492,9 @@
             return;
           }
 
-          let sx = originX + s.xOffset;
-          if (originX === W * 0.5) sx += (s.direction === 'left' ? -15 : 15);
-          renderWindSwirl(sx, originY + s.yOffset, s.w, s.h, s.direction, prog, alpha);
+          let sx = originX + s.xOffset * k;
+          if (from === 1) sx += (s.direction === 'left' ? -15 : 15) * k;
+          renderWindSwirl(sx, originY + s.yOffset * k, s.w * k, s.h * k, s.direction, prog, alpha);
         });
 
         fxCtx.restore();

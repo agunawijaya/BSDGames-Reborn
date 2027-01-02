@@ -72,6 +72,9 @@ Simply double-click or drag `index.html` into Chrome, Edge, Firefox, or Safari. 
    - **Classical Dodecahedron:** 20 chambers, 3 mutual tunnels per chamber.
    - **Dave Taylor Procedural Caves:** $10 \le R \le 250$ generated via GCD cycle search.
    - **Easy vs Hard:** Escalated bat colonies and bottomless pits with heightened Wumpus aggressiveness.
+7. **Fits Phones and Tablets:**
+   - Held upright, the middle gate stands on a rock gallery above the other two; on its side, all three shrink together.
+   - Tap a gate to walk through it. Nothing needs a keyboard.
 
 ---
 
