@@ -1082,6 +1082,7 @@
   /* Character silhouette shared */
   .character { position: absolute; z-index: 2; pointer-events: none; }
 </style>
+<link rel="stylesheet" href="./src/stage/stage.css">
 </head>
 <body data-theme="pirate">
 
@@ -1103,7 +1104,7 @@
   <div class="hud-sep">·</div>
   <div class="hud-item"><div class="hud-label">Trap</div><div class="hud-value danger" id="hud-trap">Rising Water</div></div>
   <div class="hud-sep">·</div>
-  <div class="hud-item"><div class="hud-label">Errors</div><div class="hud-value" id="hud-errors">0 / 6</div></div>
+  <div class="hud-item"><div class="hud-label">Errors</div><div class="hud-value" id="hud-errors">0 / 6</div><div class="pips" id="hud-pips" aria-hidden="true"></div></div>
   <div class="hud-sep">·</div>
   <div class="hud-item"><div class="hud-label">Word</div><div class="hud-value" id="hud-word">— letters</div></div>
   <button class="hud-pause" id="pause-btn" type="button" hidden>Pause <kbd>Esc</kbd></button>
@@ -1873,6 +1874,15 @@
       onCorrect: 'A stone slides. The tumbler holds.',
       onWrong: ['A wrong turn of the wheel. The tide creeps up.', 'Water climbs your knees. Choose carefully.', 'One more mistake. You can taste the salt.'],
       onLose: 'The water takes you.',
+      scenes: [
+        { title: 'The Leak', text: 'Four seams let go at once. The captain has seen this before.' },
+        { title: 'The Captain', text: 'Blackrot lifts his lantern. The water is already over his boots.' },
+        { title: 'The Barrel', text: 'Rum floats. So, for now, does the captain.' },
+        { title: 'The Hat', text: 'He lets go of it. He has never let go of it.' },
+        { title: 'The Last Air', text: 'A hand’s breadth between the water and the beams.' },
+        { title: 'The Deep', text: 'The sea takes the hold, the gold, and the captain of both.' },
+      ],
+      morning: { title: 'Low Tide', text: 'The lock turns, the pumps win, and the captain takes off his hat to you.' },
     },
     lab: {
       eyebrow: "Level 2 of 5 · The Alchemist's Laboratory",
@@ -2029,6 +2039,15 @@
       onCorrect: 'A tumbler falls. The Count pauses, curious.',
       onWrong: ['The Count takes a step closer. His cape catches the moonlight.', 'Fangs bare. The distance halves.', 'His breath is on your neck. Speak the word, mortal.'],
       onLose: 'The cape closes. The candles die.',
+      scenes: [
+        { title: 'The Hand', text: 'Stone grinds on stone. Something has pushed the lid aside from within.' },
+        { title: 'The Count', text: 'Count Nachtvorn rises, with the moon at his back.' },
+        { title: 'The Howl', text: 'The wolf steps between you and throws back his head.' },
+        { title: 'The Lunge', text: 'The Count has heard enough.' },
+        { title: 'The Grip', text: 'No beast has ever stopped him. One candle is left.' },
+        { title: 'The Cape', text: 'The last candle dies. There is nobody left between you.' },
+      ],
+      morning: { title: 'Morning', text: 'The last tumbler falls. Dawn finds the coffin shut, and the door open.' },
     },
     void: {
       eyebrow: "Level 5 of 5 · The Void Vessel",
@@ -2098,6 +2117,7 @@
   const hudBoss = document.getElementById('hud-boss');
   const hudTrap = document.getElementById('hud-trap');
   const hudErrors = document.getElementById('hud-errors');
+  const hudPips = document.getElementById('hud-pips');
   const hudWord = document.getElementById('hud-word');
   const eyebrowEl = document.getElementById('eyebrow');
   const trapEl = document.getElementById('trap');
@@ -2721,6 +2741,7 @@
 
   function renderHUD() {
     hudErrors.textContent = `${errors} / ${MAX_ERRORS}`;
+    hudPips.innerHTML = Array.from({ length: MAX_ERRORS }, (_, i) => `<i class="${i < errors ? 'out' : ''}"></i>`).join('');
     // The doktor gives a little more to the gas with every miss (src/art/alchemist.mjs).
     document.querySelector('.lab-character')?.setAttribute('data-slump', String(errors));
     // The captain and the people of the tomb fear the water and the sand a little more with
@@ -2734,8 +2755,16 @@
     }
   }
 
+  // A room on the stage (src/stage/) fills the window and has one picture, with its own line, for every miss.
+  const onTheStage = () => body.classList.contains('cinema') && Boolean(THEMES[currentTheme].scenes);
+
+  function tellScene({ title, text }) {
+    storyEl.innerHTML = `<b>${title}</b> ${text}`;
+  }
+
   // The hold and the tomb show their relief before the open door's overlay dims the room.
   function winOverlayDelay() {
+    if (onTheStage()) return 2600;
     return currentTheme === 'pirate' || currentTheme === 'temple' ? 1500 : 700;
   }
 
@@ -2796,14 +2825,15 @@
     else if (remaining === 1) storyEl.innerHTML = t.onWrong[2];
     else if (remaining <= 3) storyEl.innerHTML = t.onWrong[1];
     else storyEl.innerHTML = t.onWrong[0];
+    if (onTheStage()) tellScene(t.scenes[errors - 1]);
     storyEl.style.color = 'var(--danger)';
     setTimeout(() => storyEl.style.color = '', 1200);
   }
 
   function checkEnd() {
     const won = [...target].every(ch => guessed.has(ch));
-    if (won) { gameOver = true; setPanic('relief'); setTimeout(showWin, winOverlayDelay()); return; }
-    if (errors >= MAX_ERRORS) { gameOver = true; setTimeout(showLose, 500); }
+    if (won) { gameOver = true; setPanic('relief'); if (onTheStage()) tellScene(THEMES[currentTheme].morning); setTimeout(showWin, winOverlayDelay()); return; }
+    if (errors >= MAX_ERRORS) { gameOver = true; setTimeout(showLose, onTheStage() ? 2200 : 500); }
   }
 
   function announceEnd(outcome) {

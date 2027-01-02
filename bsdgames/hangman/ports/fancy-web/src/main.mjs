@@ -17,6 +17,7 @@ import { waterSurface } from './art/water.mjs';
 import { astronaut, bridge, showGasLevels, spaceBackdrop, spaceplane, trussStation, wheelStation } from './art/void.mjs';
 import { hostedInHall, leaveForHall, offerPoster, onHallMotion, onHallPause, onHallSound, reportCipher, setOnTitle } from './hall.mjs';
 import { bindSounds, sounds, synth } from './sound.mjs';
+import { joinStage } from './stage/cinema.mjs';
 import { MASTER_AT_HALL_DEFAULT } from './synth.mjs';
 
 const painters = {
@@ -51,6 +52,8 @@ const arcs = startArcs({
   layer: document.getElementById('labArcs'),
 });
 
+const stage = joinStage(root);
+
 function applyMotion() {
   root.classList.toggle('reduced-motion', reduced);
   root.classList.toggle('is-paused', paused || held);
@@ -60,6 +63,7 @@ function applyMotion() {
     else svgEl.unpauseAnimations?.();
   }
   arcs.setRunning(!still);
+  stage.setMotion(reduced, paused || held);
 }
 motionQuery?.addEventListener?.('change', (event) => {
   reduced = event.matches;
